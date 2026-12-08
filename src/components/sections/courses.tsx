@@ -1,0 +1,238 @@
+"use client";
+
+import { useState, type PointerEvent } from "react";
+import Image from "next/image";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { courses, coursesInProgress, type Course } from "@/data/resumeData";
+import { EASE_OUT, inViewOnce, reveal, stagger } from "@/lib/motion";
+import { SectionHeading } from "./section-heading";
+
+const BADGE_W = 1200;
+const BADGE_H = 819;
+
+function VerifyLink({ course, compact = false }: { course: Course; compact?: boolean }) {
+  return (
+    <a
+      href={course.verifyUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Verificar o selo ${course.name} na Claude Academy`}
+      className="group inline-flex items-center gap-1 rounded font-mono text-xs font-medium text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+    >
+      {compact ? "Verificar" : "Verificar selo"}
+      <ArrowUpRight
+        size={13}
+        className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+      />
+    </a>
+  );
+}
+
+// Large badge that leans slightly toward the pointer, like a card in hand.
+function BadgePreview({ course }: { course: Course }) {
+  const reduce = useReducedMotion();
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const spring = { stiffness: 180, damping: 22, mass: 0.6 };
+  const rotateY = useSpring(useTransform(px, [-0.5, 0.5], [-5, 5]), spring);
+  const rotateX = useSpring(useTransform(py, [-0.5, 0.5], [4, -4]), spring);
+
+  function handleMove(event: PointerEvent<HTMLDivElement>) {
+    if (reduce || event.pointerType !== "mouse") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    px.set((event.clientX - rect.left) / rect.width - 0.5);
+    py.set((event.clientY - rect.top) / rect.height - 0.5);
+  }
+
+  function handleLeave() {
+    px.set(0);
+    py.set(0);
+  }
+
+  return (
+    <div className="[perspective:1100px]" onPointerMove={handleMove} onPointerLeave={handleLeave}>
+      <motion.div
+        style={reduce ? undefined : { rotateX, rotateY }}
+        className="relative aspect-[1200/819] overflow-hidden rounded-xl border border-border shadow-2xl shadow-black/30"
+      >
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={course.slug}
+            initial={{ opacity: 0, scale: 1.03 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.45, ease: EASE_OUT }}
+            className="absolute inset-0"
+          >
+            <Image
+              src={course.image}
+              alt={`Selo de conclusão do curso ${course.name}, Claude Academy, emitido em ${course.date}`}
+              width={BADGE_W}
+              height={BADGE_H}
+              sizes="(min-width: 768px) 440px, 100vw"
+              className="h-full w-full object-cover"
+            />
+          </motion.div>
+        </AnimatePresence>
+      </motion.div>
+    </div>
+  );
+}
+
+function DesktopGallery() {
+  const [selected, setSelected] = useState(courses[0]);
+
+  return (
+    <div className="hidden grid-cols-[1.05fr_1fr] items-start gap-10 md:grid">
+      <motion.div variants={reveal}>
+        <BadgePreview course={selected} />
+        <div className="relative mt-5 min-h-[5.5rem]">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={selected.slug}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.25, ease: EASE_OUT }}
+            >
+              <h3 className="font-display text-lg font-semibold text-fg">{selected.name}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-fg-muted">{selected.description}</p>
+              <div className="mt-2 flex items-center gap-4">
+                <span className="font-mono text-xs text-fg-muted">{selected.date}</span>
+                <VerifyLink course={selected} />
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </motion.div>
+
+      <motion.ul variants={stagger(0.06)} className="space-y-1" aria-label="Cursos concluídos">
+        {courses.map((course) => {
+          const isActive = course.slug === selected.slug;
+          return (
+            <motion.li key={course.slug} variants={reveal}>
+              <button
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setSelected(course)}
+                onPointerEnter={(event) => {
+                  if (event.pointerType === "mouse") setSelected(course);
+                }}
+                className="group relative flex w-full items-center gap-4 rounded-lg p-2.5 text-left transition-colors hover:bg-bg-subtle/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="curso-ativo"
+                    transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                    className="absolute inset-0 rounded-lg border border-accent/40 bg-accent-soft/50"
+                  />
+                )}
+                <Image
+                  src={course.image}
+                  alt=""
+                  width={BADGE_W}
+                  height={BADGE_H}
+                  sizes="88px"
+                  className={`relative w-[88px] shrink-0 rounded-md border border-border transition-opacity duration-300 ${
+                    isActive ? "opacity-100" : "opacity-60 group-hover:opacity-90"
+                  }`}
+                />
+                <span className="relative min-w-0">
+                  <span
+                    className={`block text-sm font-semibold leading-snug transition-colors ${
+                      isActive ? "text-fg" : "text-fg-muted group-hover:text-fg"
+                    }`}
+                  >
+                    {course.name}
+                  </span>
+                  <span className="mt-0.5 block font-mono text-[11px] text-fg-muted">
+                    {course.date}
+                  </span>
+                </span>
+              </button>
+            </motion.li>
+          );
+        })}
+      </motion.ul>
+    </div>
+  );
+}
+
+function MobileCarousel() {
+  return (
+    <motion.ul
+      variants={stagger(0.07)}
+      aria-label="Cursos concluídos"
+      className="custom-scrollbar -mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-4 md:hidden"
+    >
+      {courses.map((course) => (
+        <motion.li key={course.slug} variants={reveal} className="w-[80%] shrink-0 snap-start">
+          <Image
+            src={course.image}
+            alt={`Selo de conclusão do curso ${course.name}, Claude Academy, emitido em ${course.date}`}
+            width={BADGE_W}
+            height={BADGE_H}
+            sizes="80vw"
+            className="w-full rounded-xl border border-border"
+          />
+          <h3 className="mt-3 font-display text-base font-semibold text-fg">{course.name}</h3>
+          <p className="mt-1 text-sm leading-relaxed text-fg-muted">{course.description}</p>
+          <div className="mt-2 flex items-center gap-4">
+            <span className="font-mono text-xs text-fg-muted">{course.date}</span>
+            <VerifyLink course={course} compact />
+          </div>
+        </motion.li>
+      ))}
+    </motion.ul>
+  );
+}
+
+export function Courses() {
+  return (
+    <section id="cursos" className="border-b border-border">
+      <div className="mx-auto max-w-4xl px-6 py-24">
+        <SectionHeading eyebrow="Aprendizado" title="Cursos concluídos" />
+        <motion.p
+          initial="hidden"
+          whileInView="show"
+          viewport={inViewOnce}
+          variants={reveal}
+          className="mt-3 max-w-lg text-sm leading-relaxed text-fg-muted"
+        >
+          Claude Academy, da Anthropic. Cada selo abre a página oficial de verificação com o meu
+          nome e a data de emissão.
+        </motion.p>
+
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={inViewOnce}
+          variants={stagger(0.08)}
+          className="mt-10"
+        >
+          <DesktopGallery />
+          <MobileCarousel />
+
+          <motion.p
+            variants={reveal}
+            className="mt-10 inline-flex items-center gap-2.5 text-sm text-fg-muted"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+            </span>
+            Em andamento: {coursesInProgress}
+          </motion.p>
+        </motion.div>
+      </div>
+    </section>
+  );
+}

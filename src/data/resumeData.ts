@@ -5,6 +5,7 @@ export interface HeroPoint {
 
 export interface PersonalInfo {
   name: string;
+  heroSub: string;
   title: string;
   location: string;
   email: string;
@@ -52,6 +53,7 @@ export interface Project {
   language: string;
   status: string;
   highlight?: boolean;
+  stats?: { value: number; label: string }[];
 }
 
 export interface Language {
@@ -61,6 +63,8 @@ export interface Language {
 
 export const personal: PersonalInfo = {
   name: "Álvaro Andrade",
+  heroSub:
+    "Estudante de Engenharia de Computação na UCP (5º período) e Auxiliar de TI II na Solidum Construtora, onde coloquei três sistemas web em produção.",
   title: "Engenharia de Computação · Desenvolvimento Full-Stack",
   location: "Petrópolis, RJ",
   email: "",
@@ -68,21 +72,21 @@ export const personal: PersonalInfo = {
   github: "",
   linkedin: "",
   summary:
-    "Estudante de Engenharia da Computação com atuação em desenvolvimento full-stack (Next.js, React, TypeScript, PostgreSQL) e suporte técnico corporativo. Projetei e implementei três sistemas web em produção para a Solidum Construtora: uma plataforma de notas fiscais com extração automatizada via IA, um portal interno corporativo e um sistema de pesquisa de satisfação com dashboards analíticos, todos com banco de dados relacional, autenticação, controle de acesso, deploy contínuo e uso pensado também para o celular.",
+    "Estudante de Engenharia de Computação que transforma processos feitos em planilha e papel em sistemas web confiáveis (Next.js, React, TypeScript, PostgreSQL). Projetei e coloquei em produção três sistemas para a Solidum Construtora: notas fiscais com leitura por IA, intranet corporativa e pesquisa de satisfação, todos com banco relacional, controle de acesso, testes automatizados e uso pensado para o celular.",
   heroIntro:
-    "Estudante de Engenharia da Computação focado no desenvolvimento de software full-stack e arquitetura de sistemas corporativos.",
+    "Transformo processos feitos em planilha e papel em sistemas web confiáveis, do banco de dados à tela do celular.",
   heroPoints: [
     {
-      label: "Sistemas em Produção",
-      text: "Desenvolvedor de plataformas web escaláveis com autenticação, permissões granulares e deploy contínuo.",
+      label: "Leitura de documentos com IA",
+      text: "XML lido direto; PDF e foto passam por IA com um segundo provedor de reserva e são conferidos por dígito verificador, QR code e código de barras.",
     },
     {
-      label: "Pipelines & IA",
-      text: "Experiência na criação de módulos com extração automatizada de dados via IA e dashboards analíticos.",
+      label: "Permissão no banco",
+      text: "Controle de acesso por perfil aplicado com Row Level Security, não só escondido na tela.",
     },
     {
-      label: "Web no Celular",
-      text: "Aplicações instaláveis (PWA) com leitura pela câmera, notificações push e funcionamento com internet instável.",
+      label: "Pensado para o celular",
+      text: "App instalável, leitor pela câmera e fila para quando a internet cai.",
     },
   ],
 };
@@ -102,12 +106,13 @@ export const skills: SkillCategory[] = [
   },
   {
     category: "IA, Mobile & Testes",
-    items: ["Gemini API", "OpenAI API", "PWA", "Web Push", "Vitest", "Playwright"],
+    items: ["Claude API", "Gemini API", "OpenAI API", "PWA", "Web Push", "Vitest", "Playwright"],
   },
   {
     category: "Tools & Infra",
     items: [
       "Git",
+      "Claude Code",
       "Vercel",
       "GitHub Actions",
       "Figma",
@@ -166,6 +171,11 @@ export const projects: Project[] = [
     approach:
       "Extração no servidor: XML é lido diretamente; PDFs e fotos passam por um modelo de IA, com um segundo provedor de reserva em caso de falha. Sobre a leitura rodam validações determinísticas, como dígitos verificadores e decodificação de QR code e código de barras, para deixar o campo em revisão em vez de salvar um valor incorreto.",
     stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Gemini API", "OpenAI API", "Vitest"],
+    stats: [
+      { value: 118, label: "arquivos de teste automatizado" },
+      { value: 265, label: "migrações de banco" },
+      { value: 233, label: "pull requests" },
+    ],
     details: [
       { label: "Permissões", value: "Controle de acesso por perfil e por obra, aplicado no banco com Row Level Security" },
       { label: "Revisão", value: "Documento ao lado dos campos, valores destacados no texto do PDF, atalhos de teclado e alerta de possível duplicata" },
@@ -245,4 +255,81 @@ export const languages: Language[] = [
   { name: "Libras", level: "Iniciante" },
 ];
 
-export const certifications: string[] = [];
+// Números copiados à mão do sistema em produção (sem API ligada ao site).
+// Para atualizar: trocar os valores e a data do registro.
+export const productionSnapshot = {
+  system: "solidum-nf",
+  recordedOn: "registro de 8 de dezembro de 2026",
+  rows: [
+    { label: "notas fiscais registradas", value: 3618 },
+    { label: "nos últimos 30 dias", value: 632 },
+    { label: "obras atendidas", value: 24 },
+    { label: "pessoas usando", value: 32 },
+  ],
+  since: "jul/2026",
+};
+
+export const howIWork =
+  "Uso o Claude Code no desenvolvimento. Eu levanto a regra de negócio com quem usa, decido o desenho, reviso, testo e coloco em produção.";
+
+export interface Course {
+  slug: string;
+  name: string;
+  issuer: string;
+  date: string;
+  description: string;
+  verifyUrl: string;
+  image: string;
+}
+
+const verify = (code: string) => `https://academy.claude.com/verify/${code}`;
+
+export const courses: Course[] = [
+  {
+    slug: "building-with-the-claude-api",
+    name: "Building with the Claude API",
+    issuer: "Claude Academy",
+    date: "8 dez 2026",
+    description: "Chamadas à API, uso de ferramentas, RAG, cache de prompt, MCP e agentes.",
+    verifyUrl: verify("b924cb837082997f599ad1ca44f7bb78"),
+    image: "/cursos/building-with-the-claude-api.webp",
+  },
+  {
+    slug: "building-effective-human-agent-teams",
+    name: "Building effective human-agent teams",
+    issuer: "Claude Academy",
+    date: "7 dez 2026",
+    description: "Como dividir o trabalho entre pessoas e agentes e revisar o que eles entregam.",
+    verifyUrl: verify("6426abdf9d892e98127140a6a9079408"),
+    image: "/cursos/building-effective-human-agent-teams.webp",
+  },
+  {
+    slug: "ai-fluency-framework-foundations",
+    name: "AI Fluency: Framework and foundations",
+    issuer: "Claude Academy",
+    date: "7 dez 2026",
+    description: "Delegação, descrição, discernimento e diligência no uso de IA.",
+    verifyUrl: verify("43455599934390f72569288fe43666e1"),
+    image: "/cursos/ai-fluency-framework-foundations.webp",
+  },
+  {
+    slug: "ai-capabilities-and-limitations",
+    name: "AI capabilities and limitations",
+    issuer: "Claude Academy",
+    date: "7 dez 2026",
+    description: "Onde o modelo acerta, onde inventa e como o contexto muda a resposta.",
+    verifyUrl: verify("6409ae92abe0450e7971849e0740293e"),
+    image: "/cursos/ai-capabilities-and-limitations.webp",
+  },
+  {
+    slug: "claude-101",
+    name: "Claude 101",
+    issuer: "Claude Academy",
+    date: "8 dez 2026",
+    description: "Prompts, projetos e skills no trabalho do dia a dia.",
+    verifyUrl: verify("0adc2b7ef191b7393ccd0985ff0681eb"),
+    image: "/cursos/claude-101.webp",
+  },
+];
+
+export const coursesInProgress = "Fortinet NSE 1: Cybersecurity and Cloud Fundamentals";

@@ -2,13 +2,14 @@
 
 import { motion } from "framer-motion";
 import { ThemeToggle } from "./theme-toggle";
-import { DownloadPdfButton } from "./download-pdf-button";
+import { DOWNLOAD_DISABLED, DownloadPdfButton } from "./download-pdf-button";
 import { useActiveSection } from "./use-active-section";
 
 const NAV_LINKS = [
   { id: "sobre", href: "#sobre", label: "Sobre" },
   { id: "experiencia", href: "#experiencia", label: "Experiência" },
   { id: "projetos", href: "#projetos", label: "Projetos" },
+  { id: "cursos", href: "#cursos", label: "Cursos" },
   { id: "formacao", href: "#formacao", label: "Formação" },
 ];
 
@@ -51,9 +52,11 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           <ThemeToggle />
-          <div className="hidden sm:block">
-            <DownloadPdfButton variant="ghost" />
-          </div>
+          {!DOWNLOAD_DISABLED && (
+            <div className="hidden sm:block">
+              <DownloadPdfButton variant="ghost" />
+            </div>
+          )}
         </div>
       </div>
     </header>

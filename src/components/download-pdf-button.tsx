@@ -5,7 +5,7 @@ import { ArrowRight, Download, Loader2 } from "lucide-react";
 import { personal } from "@/data/resumeData";
 
 // Temporariamente desativado para testes — reverter quando o download voltar a ser liberado.
-const DOWNLOAD_DISABLED = true;
+export const DOWNLOAD_DISABLED = true;
 
 interface DownloadPdfButtonProps {
   variant?: "primary" | "ghost" | "invert";
