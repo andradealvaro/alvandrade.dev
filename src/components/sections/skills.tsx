@@ -33,14 +33,14 @@ export function Skills() {
                     delay: index * 0.06,
                     ease: "easeOut",
                   }}
-                  className={`flex items-center justify-between gap-4 py-5 ${
+                  className={`flex flex-col gap-2 py-5 sm:flex-row sm:items-center sm:gap-4 ${
                     index !== 0 ? "border-t border-border" : ""
                   }`}
                 >
                   <p className="min-w-[160px] shrink-0 text-base font-bold text-fg">
                     {group.category}
                   </p>
-                  <p className="font-mono text-xs uppercase tracking-wider text-fg-muted">
+                  <p className="flex-1 font-mono text-xs uppercase leading-relaxed tracking-wider text-fg-muted sm:text-balance sm:text-right">
                     {group.items.join(", ")}
                   </p>
                 </motion.div>
