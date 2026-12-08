@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { inViewOnce, reveal } from "@/lib/motion";
 
 interface SectionHeadingProps {
   eyebrow: string;
@@ -10,10 +11,10 @@ interface SectionHeadingProps {
 export function SectionHeading({ eyebrow, title }: SectionHeadingProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.4, ease: "easeOut" }}
+      initial="hidden"
+      whileInView="show"
+      viewport={inViewOnce}
+      variants={reveal}
     >
       <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent">
         <span>■</span>
