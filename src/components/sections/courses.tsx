@@ -200,16 +200,6 @@ export function Courses() {
     <section id="cursos" className="border-b border-border">
       <div className="mx-auto max-w-4xl px-6 py-24">
         <SectionHeading eyebrow="Aprendizado" title="Cursos concluídos" />
-        <motion.p
-          initial="hidden"
-          whileInView="show"
-          viewport={inViewOnce}
-          variants={reveal}
-          className="mt-3 max-w-lg text-sm leading-relaxed text-fg-muted"
-        >
-          Claude Academy, da Anthropic. Cada selo abre a página oficial de verificação com o meu
-          nome e a data de emissão.
-        </motion.p>
 
         <motion.div
           initial="hidden"

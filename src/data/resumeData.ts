@@ -64,7 +64,7 @@ export interface Language {
 export const personal: PersonalInfo = {
   name: "Álvaro Andrade",
   heroSub:
-    "Cursando o 5º período na UCP e Auxiliar de TI II na Solidum Construtora, onde coloquei três sistemas web em produção.",
+    "Cursando o 5º período na UCP e Auxiliar de TI na Solidum Construtora, onde coloquei três sistemas web em produção.",
   title: "Engenharia de Computação · Desenvolvimento Full-Stack",
   location: "Petrópolis, RJ",
   email: "",
@@ -127,7 +127,7 @@ export const skills: SkillCategory[] = [
 export const experience: Experience[] = [
   {
     company: "Solidum Construtora",
-    role: "Auxiliar de TI II",
+    role: "Auxiliar de TI",
     period: "2026 — atual",
     location: "Petrópolis, RJ",
     bullets: [
