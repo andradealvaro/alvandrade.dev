@@ -34,7 +34,15 @@ function CardTop({ project }: { project: Project }) {
   );
 }
 
-function CardBottom({ project, onOpen }: { project: Project; onOpen: () => void }) {
+function CardBottom({
+  project,
+  onOpen,
+  label = "Ver detalhes",
+}: {
+  project: Project;
+  onOpen: () => void;
+  label?: string;
+}) {
   return (
     <div className="mt-auto flex items-center justify-between gap-3 pt-4">
       <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-fg-muted">
@@ -47,9 +55,9 @@ function CardBottom({ project, onOpen }: { project: Project; onOpen: () => void 
       <button
         type="button"
         onClick={onOpen}
-        className="group inline-flex items-center gap-1.5 rounded font-mono text-xs font-medium text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        className="group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded font-mono text-xs font-medium text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
-        Ver arquitetura &amp; detalhes
+        {label}
         <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-0.5" />
       </button>
     </div>
@@ -100,7 +108,7 @@ function FeaturedProject({ project, onOpen }: { project: Project; onOpen: () => 
         ))}
       </div>
 
-      <CardBottom project={project} onOpen={onOpen} />
+      <CardBottom project={project} onOpen={onOpen} label="Ver arquitetura & detalhes" />
     </motion.article>
   );
 }

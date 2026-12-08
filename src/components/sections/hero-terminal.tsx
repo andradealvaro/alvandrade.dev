@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import { productionSnapshot } from "@/data/resumeData";
 import { reveal, stagger } from "@/lib/motion";
 import { CountUp } from "../count-up";
@@ -21,6 +22,11 @@ export function HeroTerminal({ startDelayMs }: { startDelayMs: number }) {
     startDelayMs,
   });
   const typed = command.text === COMMAND[0];
+  // On phones the terminal sits below the fold: hold the output until it is
+  // actually on screen so the count-up is seen instead of finishing unseen.
+  const outputRef = useRef<HTMLDivElement>(null);
+  const outputVisible = useInView(outputRef, { once: true, margin: "-40px" });
+  const play = typed && outputVisible;
 
   return (
     <div className="w-full overflow-hidden rounded-xl border border-border bg-panel/90 shadow-2xl backdrop-blur">
@@ -41,8 +47,9 @@ export function HeroTerminal({ startDelayMs }: { startDelayMs: number }) {
         </p>
 
         <motion.div
+          ref={outputRef}
           initial="hidden"
-          animate={typed ? "show" : "hidden"}
+          animate={play ? "show" : "hidden"}
           variants={stagger(STEP_S, LEAD_S)}
           className="mt-3"
         >
@@ -55,7 +62,7 @@ export function HeroTerminal({ startDelayMs }: { startDelayMs: number }) {
               >
                 <dt className="text-fg-muted">{row.label}</dt>
                 <dd className="font-display text-lg font-semibold leading-none text-accent">
-                  <CountUp value={row.value} start={typed} delay={LEAD_S + i * STEP_S} />
+                  <CountUp value={row.value} start={play} delay={LEAD_S + i * STEP_S} />
                 </dd>
               </motion.div>
             ))}

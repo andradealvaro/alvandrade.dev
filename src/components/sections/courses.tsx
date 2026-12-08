@@ -171,7 +171,7 @@ function MobileCarousel() {
     <motion.ul
       variants={stagger(0.07)}
       aria-label="Cursos concluídos"
-      className="custom-scrollbar -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 md:hidden"
+      className="custom-scrollbar -mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-4 md:hidden"
     >
       {courses.map((course) => (
         <motion.li key={course.slug} variants={reveal} className="w-[80%] shrink-0 snap-start">
