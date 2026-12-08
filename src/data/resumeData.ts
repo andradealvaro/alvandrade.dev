@@ -64,7 +64,7 @@ export interface Language {
 export const personal: PersonalInfo = {
   name: "Álvaro Andrade",
   heroSub:
-    "Estudante de Engenharia de Computação na UCP (5º período) e Auxiliar de TI II na Solidum Construtora, onde coloquei três sistemas web em produção.",
+    "Cursando o 5º período na UCP e Auxiliar de TI II na Solidum Construtora, onde coloquei três sistemas web em produção.",
   title: "Engenharia de Computação · Desenvolvimento Full-Stack",
   location: "Petrópolis, RJ",
   email: "",
@@ -72,9 +72,9 @@ export const personal: PersonalInfo = {
   github: "",
   linkedin: "",
   summary:
-    "Estudante de Engenharia de Computação que transforma processos feitos em planilha e papel em sistemas web confiáveis (Next.js, React, TypeScript, PostgreSQL). Projetei e coloquei em produção três sistemas para a Solidum Construtora: notas fiscais com leitura por IA, intranet corporativa e pesquisa de satisfação, todos com banco relacional, controle de acesso, testes automatizados e uso pensado para o celular.",
+    "Estudante de Engenharia da Computação com atuação em desenvolvimento full-stack (Next.js, React, TypeScript, PostgreSQL) e suporte técnico corporativo. Projetei e implementei três sistemas web em produção para a Solidum Construtora: uma plataforma de notas fiscais com extração automatizada via IA, um portal interno corporativo e um sistema de pesquisa de satisfação com dashboards analíticos, todos com banco de dados relacional, autenticação, controle de acesso, deploy contínuo e uso pensado também para o celular.",
   heroIntro:
-    "Transformo processos feitos em planilha e papel em sistemas web confiáveis, do banco de dados à tela do celular.",
+    "Estudante de Engenharia da Computação focado no desenvolvimento de software full-stack e arquitetura de sistemas corporativos.",
   heroPoints: [
     {
       label: "Leitura de documentos com IA",
