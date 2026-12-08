@@ -67,9 +67,9 @@ export const personal: PersonalInfo = {
     "Cursando o 5º período na UCP e Auxiliar de TI na Solidum Construtora, onde coloquei três sistemas web em produção.",
   title: "Engenharia de Computação · Desenvolvimento Full-Stack",
   location: "Petrópolis, RJ",
-  email: "",
+  email: "alvaro.andrade@solidum.com.br",
   phone: "(24) 99917-1876",
-  github: "",
+  github: "https://github.com/andradealvaro",
   linkedin: "",
   summary:
     "Estudante de Engenharia da Computação com atuação em desenvolvimento full-stack (Next.js, React, TypeScript, PostgreSQL) e suporte técnico corporativo. Projetei e implementei três sistemas web em produção para a Solidum Construtora: uma plataforma de notas fiscais com extração automatizada via IA, um portal interno corporativo e um sistema de pesquisa de satisfação com dashboards analíticos, todos com banco de dados relacional, autenticação, controle de acesso, deploy contínuo e uso pensado também para o celular.",

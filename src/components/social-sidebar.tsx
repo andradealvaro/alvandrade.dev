@@ -6,14 +6,10 @@ import { personal } from "@/data/resumeData";
 type IconComponent = ComponentType<{ size?: number }>;
 
 const LINKS: { href: string; Icon: IconComponent; label: string }[] = [
-  { href: personal.github || "#", Icon: GithubIcon, label: "GitHub" },
-  { href: personal.linkedin || "#", Icon: LinkedinIcon, label: "LinkedIn" },
-  {
-    href: personal.email ? `mailto:${personal.email}` : "#",
-    Icon: Mail,
-    label: "E-mail",
-  },
-];
+  { href: personal.github, Icon: GithubIcon, label: "GitHub" },
+  { href: personal.linkedin, Icon: LinkedinIcon, label: "LinkedIn" },
+  { href: personal.email && `mailto:${personal.email}`, Icon: Mail, label: "E-mail" },
+].filter((link) => link.href); // an empty field hides its icon instead of linking nowhere
 
 export function SocialSidebar() {
   return (

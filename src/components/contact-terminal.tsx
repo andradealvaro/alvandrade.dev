@@ -3,20 +3,23 @@
 import { useState } from "react";
 import { Check, Copy, Mail } from "lucide-react";
 import { personal } from "@/data/resumeData";
-
-const COMMAND = "curl -s https://alvandradedev.vercel.app/contact";
+import { GithubIcon } from "./icons/brand-icons";
 
 export function ContactTerminal() {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
-    await navigator.clipboard.writeText(`$ ${COMMAND}`);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
+    try {
+      await navigator.clipboard.writeText(personal.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch (e) {
+      console.error("[ContactTerminal] copy:", e);
+    }
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-6 pb-4">
+    <div id="contato" className="mx-auto max-w-4xl scroll-mt-24 px-6 pb-4">
       <div className="overflow-hidden rounded-xl border border-border bg-panel/70">
         <div className="flex items-center gap-1.5 border-b border-border bg-bg-subtle px-4 py-2.5">
           <span className="h-2.5 w-2.5 rounded-full bg-red-500/80" />
@@ -26,8 +29,8 @@ export function ContactTerminal() {
         </div>
 
         <div className="flex flex-col items-start justify-between gap-4 p-5 sm:flex-row sm:items-center">
-          <p className="font-mono text-xs text-fg-muted sm:text-sm">
-            <span className="text-accent">$</span> {COMMAND}
+          <p className="break-all font-mono text-xs text-fg-muted sm:text-sm">
+            <span className="text-accent">$</span> echo {personal.email}
           </p>
 
           <div className="flex items-center gap-2">
@@ -40,7 +43,16 @@ export function ContactTerminal() {
               {copied ? "copiado" : "copiar"}
             </button>
             <a
-              href={personal.email ? `mailto:${personal.email}` : "#contato"}
+              href={personal.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 font-mono text-xs text-fg transition-colors hover:border-accent hover:text-accent"
+            >
+              <GithubIcon size={13} />
+              github
+            </a>
+            <a
+              href={`mailto:${personal.email}`}
               className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 font-mono text-xs font-medium text-accent-fg transition-opacity hover:opacity-90"
             >
               <Mail size={13} />
