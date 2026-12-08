@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import { motion } from "framer-motion";
 import { skills } from "@/data/resumeData";
 import { DOWNLOAD_DISABLED, DownloadPdfButton } from "../download-pdf-button";
@@ -41,7 +42,14 @@ export function Skills() {
                     {group.category}
                   </p>
                   <p className="flex-1 font-mono text-xs uppercase leading-relaxed tracking-wider text-fg-muted sm:text-balance sm:text-right">
-                    {group.items.join(", ")}
+                    {group.items.map((item, i) => (
+                      <Fragment key={item}>
+                        <span className="whitespace-nowrap">
+                          {item}
+                          {i < group.items.length - 1 && ","}
+                        </span>{" "}
+                      </Fragment>
+                    ))}
                   </p>
                 </motion.div>
               ))}
