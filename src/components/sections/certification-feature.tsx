@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Check, Copy, FileText } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowUpRight, FileText } from "lucide-react";
 import type { Certification } from "@/data/resumeData";
 import { EASE_OUT, reveal, stagger } from "@/lib/motion";
 import { useTilt } from "../use-tilt";
@@ -57,54 +56,6 @@ function Badge({ cert }: { cert: Certification }) {
   );
 }
 
-function CopyNumber({ value }: { value: string }) {
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => () => {
-    if (timer.current) clearTimeout(timer.current);
-  }, []);
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopied(true);
-      if (timer.current) clearTimeout(timer.current);
-      timer.current = setTimeout(() => setCopied(false), 1800);
-    } catch (error) {
-      console.error("[Certificacao] copiar número de validação:", error);
-    }
-  }
-
-  return (
-    <button
-      type="button"
-      onClick={copy}
-      aria-label={copied ? "Número de validação copiado" : `Copiar o número de validação ${value}`}
-      className="group inline-flex items-center gap-2 rounded-md font-mono text-sm font-semibold text-fg transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-    >
-      {value}
-      <span className="relative inline-flex h-4 w-4 items-center justify-center text-fg-muted group-hover:text-accent">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span
-            key={copied ? "ok" : "copy"}
-            initial={{ opacity: 0, scale: 0.6 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.6 }}
-            transition={{ duration: 0.16 }}
-            className={`absolute inset-0 inline-flex items-center justify-center ${copied ? "text-accent" : ""}`}
-          >
-            {copied ? <Check size={14} strokeWidth={2.5} /> : <Copy size={13} />}
-          </motion.span>
-        </AnimatePresence>
-      </span>
-      <span aria-live="polite" className="sr-only">
-        {copied ? "Copiado" : ""}
-      </span>
-    </button>
-  );
-}
-
 export function CertificationFeature({ cert }: { cert: Certification }) {
   return (
     <motion.article
@@ -127,7 +78,6 @@ export function CertificationFeature({ cert }: { cert: Certification }) {
               <span className="h-1.5 w-1.5 rounded-full bg-accent" />
               Ativa
             </span>
-            <span className="text-fg-muted">Certificação com prova</span>
           </motion.p>
 
           <motion.h3
@@ -147,7 +97,7 @@ export function CertificationFeature({ cert }: { cert: Certification }) {
 
           <motion.dl
             variants={reveal}
-            className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-5 sm:grid-cols-[auto_auto_1fr]"
+            className="mt-6 flex gap-10 border-t border-border pt-5"
           >
             <div>
               <dt className="text-xs text-fg-muted">Conquistada em</dt>
@@ -156,12 +106,6 @@ export function CertificationFeature({ cert }: { cert: Certification }) {
             <div>
               <dt className="text-xs text-fg-muted">Válida até</dt>
               <dd className="mt-1 text-sm font-semibold text-fg">{cert.validUntil}</dd>
-            </div>
-            <div className="col-span-2 sm:col-span-1">
-              <dt className="text-xs text-fg-muted">Número de validação</dt>
-              <dd className="mt-1">
-                <CopyNumber value={cert.validationNumber} />
-              </dd>
             </div>
           </motion.dl>
 
@@ -192,28 +136,21 @@ export function CertificationFeature({ cert }: { cert: Certification }) {
               Ver certificado
             </motion.a>
           </motion.div>
-          <motion.p variants={reveal} className="mt-3 text-xs text-fg-muted">
-            Na página da Fortinet, informe o número de validação.
-          </motion.p>
         </motion.div>
       </div>
 
       <motion.div
-        variants={reveal}
-        className="relative border-t border-border bg-bg-subtle/50 px-6 py-5 sm:px-8"
+        variants={stagger(0.08, 0.1)}
+        className="relative grid gap-8 border-t border-border bg-bg-subtle/40 px-6 py-7 sm:px-8 md:grid-cols-2 md:gap-10"
       >
-        <h4 className="text-xs font-semibold text-fg">O que a prova cobriu</h4>
-        <motion.ul variants={stagger(0.035, 0.15)} className="mt-3 flex flex-wrap gap-2">
-          {cert.topics.map((topic) => (
-            <motion.li
-              key={topic}
-              variants={reveal}
-              className="rounded-md border border-border bg-panel px-2.5 py-1 text-xs text-fg-muted"
-            >
-              {topic}
-            </motion.li>
-          ))}
-        </motion.ul>
+        <motion.div variants={reveal}>
+          <h4 className="font-display text-sm font-semibold text-fg">O que a prova cobriu</h4>
+          <p className="mt-2.5 text-sm leading-relaxed text-fg-muted">{cert.covered}</p>
+        </motion.div>
+        <motion.div variants={reveal}>
+          <h4 className="font-display text-sm font-semibold text-fg">Como isso aparece no meu trabalho</h4>
+          <p className="mt-2.5 text-sm leading-relaxed text-fg-muted">{cert.applied}</p>
+        </motion.div>
       </motion.div>
     </motion.article>
   );

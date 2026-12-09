@@ -113,6 +113,7 @@ export const skills: SkillCategory[] = [
     items: [
       "Git",
       "Claude Code",
+      "Codex",
       "Vercel",
       "GitHub Actions",
       "Figma",
@@ -269,8 +270,49 @@ export const productionSnapshot = {
   since: "jul/2026",
 };
 
+export interface AboutLayer {
+  key: string;
+  title: string;
+  body: string;
+  evidence: string;
+}
+
+export const aboutLead =
+  "Trabalho nas duas pontas da TI: cuido da infraestrutura e desenvolvo os sistemas que as pessoas usam no dia a dia. Por isso penso o software inteiro, da rede até a tela.";
+
+const nfStats = projects.find((p) => p.slug === "solidum-nf")?.stats ?? [];
+const nfStat = (label: string) => nfStats.find((s) => s.label.includes(label))?.value;
+
+// Read top to bottom as the stack is built: network first, screen last.
+export const aboutLayers: AboutLayer[] = [
+  {
+    key: "rede",
+    title: "Infraestrutura",
+    body: "Suporte a hardware, redes, Active Directory e Office 365 no escritório e nas obras, com o acesso de cada conta dado pela função.",
+    evidence: "Fortinet NSE 1",
+  },
+  {
+    key: "dados",
+    title: "Banco de dados",
+    body: "Modelagem relacional, migrações versionadas e permissão aplicada no próprio banco com Row Level Security.",
+    evidence: `${nfStat("migra") ?? 0} migrações`,
+  },
+  {
+    key: "regra",
+    title: "Regra de negócio",
+    body: "Levantada com quem usa e coberta por teste antes de virar tela. Planilha e rotina manual viram sistema com trilha de auditoria.",
+    evidence: `${nfStat("teste") ?? 0} arquivos de teste`,
+  },
+  {
+    key: "tela",
+    title: "Interface",
+    body: "Pensada para o computador e para o celular, com app instalável, leitor pela câmera e uso sem internet.",
+    evidence: "3 sistemas em produção",
+  },
+];
+
 export const howIWork =
-  "Uso o Claude Code no desenvolvimento. Eu levanto a regra de negócio com quem usa, decido o desenho, reviso, testo e coloco em produção.";
+  "Uso Claude Code, Codex e outras ferramentas de IA na apuração do problema e no desenvolvimento. O desenho é meu: levanto a regra de negócio com quem vai usar, defino a solução e, a partir dela, construo, reviso, testo e coloco em produção.";
 
 export interface Course {
   slug: string;
@@ -339,11 +381,11 @@ export interface Certification {
   summary: string;
   earnedOn: string;
   validUntil: string;
-  validationNumber: string;
   verifyUrl: string;
   certificateUrl: string;
   image: string;
-  topics: string[];
+  covered: string;
+  applied: string;
 }
 
 // Vendor certification earned through an exam, shown above the courses.
@@ -355,22 +397,15 @@ export const certifications: Certification[] = [
     issuer: "Fortinet Training Institute",
     summary:
       "Primeira certificação do programa NSE da Fortinet, obtida com prova. Valida a base de segurança de redes e nuvem exigida em funções de entrada.",
-    earnedOn: "9 dez 2026",
-    validUntil: "9 dez 2028",
-    validationNumber: "9904561226AA",
+    earnedOn: "dez 2026",
+    validUntil: "dez 2028",
     verifyUrl: "https://training.fortinet.com/admin/tool/certificate/index.php",
     certificateUrl: "/certificados/fortinet-nse-1-certificado.pdf",
     image: "/certificados/fortinet-nse-1.webp",
-    topics: [
-      "Zero Trust e menor privilégio",
-      "Segmentação e microssegmentação",
-      "Firewalls stateful e NGFW",
-      "Segurança de switch e 802.1X",
-      "NAC e controle de acesso",
-      "Sandbox, EPP e EDR",
-      "Segurança em nuvem e CASB",
-      "Segurança de OT",
-    ],
+    covered:
+      "Modelo Zero Trust (assumir violação, menor privilégio, microssegmentação e o método Kipling para escrever política), a evolução do firewall do filtro de pacotes ao stateful, UTM e NGFW com inspeção profunda e sandbox, segurança de switch (tabela CAM, MAC flooding, port security e 802.1X), NAC e controle de acesso por atributo, proteção de endpoint com EPP e EDR, segurança em nuvem com CASB e as diferenças de prioridade entre IT e OT.",
+    applied:
+      "Nos sistemas que mantenho, o acesso é decidido no banco com Row Level Security por perfil e por obra, e não só escondido na tela; há 2FA por TOTP, uma política de CSP que limita para onde o navegador pode enviar dados e backup diário criptografado com chave pública, cuja chave privada fica fora do servidor. No suporte, o mesmo princípio vale para contas e grupos do Active Directory: cada pessoa recebe só o acesso que a função pede.",
   },
 ];
 
