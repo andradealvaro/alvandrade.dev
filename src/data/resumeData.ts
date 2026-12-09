@@ -378,6 +378,7 @@ export interface Certification {
   slug: string;
   level: string;
   name: string;
+  exam: string;
   earnedOn: string;
   validUntil: string;
   certificateUrl: string;
@@ -414,6 +415,9 @@ export const fortinetTrack: CertificationTrack = {
   skills: [
     "Cybersecurity",
     "Network Security",
+    "Firewalls",
+    "Next Generation Firewall",
+    "Iptables",
     "Cloud Infrastructure",
     "Threat Detection",
     "Threat Intelligence",
@@ -426,6 +430,7 @@ export const fortinetTrack: CertificationTrack = {
       slug: "fortinet-nse-2",
       level: "NSE 2",
       name: "Fortinet NSE 2 Certified in Cybersecurity",
+      exam: "Introduction to the NextGen Firewall",
       earnedOn: "dez 2026",
       validUntil: "dez 2028",
       certificateUrl: "/certificados/fortinet-nse-2-certificado.pdf",
@@ -435,6 +440,7 @@ export const fortinetTrack: CertificationTrack = {
       slug: "fortinet-nse-1",
       level: "NSE 1",
       name: "Fortinet NSE 1 Certified in Cybersecurity",
+      exam: "Cybersecurity and Cloud Fundamentals",
       earnedOn: "dez 2026",
       validUntil: "dez 2028",
       certificateUrl: "/certificados/fortinet-nse-1-certificado.pdf",

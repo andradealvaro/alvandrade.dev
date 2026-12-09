@@ -8,7 +8,7 @@ import type { Certification, CertificationTrack } from "@/data/resumeData";
 import { EASE_OUT, reveal, stagger } from "@/lib/motion";
 import { useTilt } from "../use-tilt";
 
-const BADGE_SIZE = 800;
+const BADGE_SIZE = 1000;
 const SWAP = { type: "spring", stiffness: 260, damping: 26 } as const;
 
 function badgeAlt(cert: Certification, issuer: string) {
@@ -75,7 +75,7 @@ function BadgeStack({
               animate={
                 isFront
                   ? { x: "6%", y: "6%", rotate: 0, scale: 1, zIndex: 2 }
-                  : { x: "-6%", y: "-6%", rotate: -6, scale: 0.9, zIndex: 1 }
+                  : { x: "-9%", y: "-8%", rotate: -8, scale: 0.9, zIndex: 1 }
               }
               transition={SWAP}
               className={`absolute inset-[6%] block rounded-[4px_4px_22%_4px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
@@ -145,6 +145,9 @@ function CertRow({
           />
           <span className="min-w-0">
             <span className="block text-sm font-semibold leading-snug text-fg">{cert.name}</span>
+            <span className="mt-0.5 block text-xs text-fg-muted">
+              Prova {cert.exam}
+            </span>
             <span className="mt-0.5 block text-xs text-fg-muted">
               {cert.earnedOn} até {cert.validUntil}
             </span>
@@ -260,7 +263,7 @@ export function CertificationFeature({ track }: { track: CertificationTrack }) {
           variants={reveal}
           className="mt-7 border-t border-border pt-5 text-xs leading-relaxed text-fg-muted"
         >
-          <span className="font-semibold text-fg">Competências registradas no Credly: </span>
+          <span className="font-semibold text-fg">Competências que a Fortinet registrou no Credly: </span>
           {track.skills.join(", ")}.
         </motion.p>
       </motion.div>
