@@ -32,20 +32,25 @@ function Badge({ cert }: { cert: Certification }) {
           className="h-auto w-full [filter:drop-shadow(0_22px_34px_rgb(0_0_0/0.35))]"
         />
         {!tilt.reduce && (
-          <motion.span
+          // The mask stays put on the outer layer; only the light moves inside it.
+          <span
             aria-hidden
-            initial={{ x: "-110%" }}
-            whileInView={{ x: "110%" }}
-            viewport={{ once: true, margin: "-120px" }}
-            transition={{ duration: 1.15, delay: 0.45, ease: EASE_OUT }}
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(105deg,transparent_38%,rgb(255_255_255/0.38)_50%,transparent_62%)]"
+            className="pointer-events-none absolute inset-0 overflow-hidden"
             style={{
               maskImage: `url(${cert.image})`,
               WebkitMaskImage: `url(${cert.image})`,
               maskSize: "100% 100%",
               WebkitMaskSize: "100% 100%",
             }}
-          />
+          >
+            <motion.span
+              initial={{ x: "-110%" }}
+              whileInView={{ x: "110%" }}
+              viewport={{ once: true, margin: "-120px" }}
+              transition={{ duration: 1.15, delay: 0.45, ease: EASE_OUT }}
+              className="absolute inset-0 bg-[linear-gradient(105deg,transparent_38%,rgb(255_255_255/0.38)_50%,transparent_62%)]"
+            />
+          </span>
         )}
       </motion.div>
     </div>
