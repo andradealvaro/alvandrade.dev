@@ -122,8 +122,8 @@ export function Hero() {
                 className="h-7 w-7 shrink-0"
               />
               <span className="text-fg-muted">
-                <span className="font-semibold text-fg">Certificado Fortinet NSE 1</span>{" "}
-                em Cybersecurity
+                <span className="font-semibold text-fg">Certificado Fortinet NSE 1</span>
+                <span className="hidden sm:inline"> em Cybersecurity</span>
               </span>
               <ArrowDown
                 size={13}
