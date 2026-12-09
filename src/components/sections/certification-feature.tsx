@@ -144,7 +144,9 @@ function CertRow({
             className="h-10 w-10 shrink-0"
           />
           <span className="min-w-0">
-            <span className="block text-sm font-semibold leading-snug text-fg">{cert.name}</span>
+            <span className="block text-sm font-semibold leading-snug text-fg">
+              {cert.name.replace(/^Fortinet /, "")}
+            </span>
             <span className="mt-0.5 block text-xs text-fg-muted">
               Prova {cert.exam}
             </span>
