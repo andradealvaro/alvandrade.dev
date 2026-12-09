@@ -5,7 +5,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import {
-  certifications,
+  fortinetTrack,
   courses,
   coursesInProgress,
   type Course,
@@ -189,11 +189,9 @@ export function Courses() {
           whileInView="show"
           viewport={inViewOnce}
           variants={stagger(0.08)}
-          className="mt-10 space-y-6"
+          className="mt-10"
         >
-          {certifications.map((cert) => (
-            <CertificationFeature key={cert.slug} cert={cert} />
-          ))}
+          <CertificationFeature track={fortinetTrack} />
         </motion.div>
 
         <motion.div

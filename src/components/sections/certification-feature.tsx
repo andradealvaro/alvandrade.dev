@@ -1,156 +1,268 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight, FileText } from "lucide-react";
-import type { Certification } from "@/data/resumeData";
+import type { Certification, CertificationTrack } from "@/data/resumeData";
 import { EASE_OUT, reveal, stagger } from "@/lib/motion";
 import { useTilt } from "../use-tilt";
 
 const BADGE_SIZE = 800;
+const SWAP = { type: "spring", stiffness: 260, damping: 26 } as const;
 
-// The badge leans toward the pointer and, once, a band of light crosses it
-// when the card first comes into view. The light is masked by the badge's
-// own alpha, so it follows the rounded corner exactly.
-function Badge({ cert }: { cert: Certification }) {
+function badgeAlt(cert: Certification, issuer: string) {
+  return `Selo ${cert.name}, emitido pelo ${issuer} em ${cert.earnedOn}`;
+}
+
+// A band of light crosses the badge once, when the card first comes into
+// view. The mask stays put on the outer layer and only the light moves, so
+// it follows the badge's rounded corner exactly.
+function Sheen({ image }: { image: string }) {
+  return (
+    <span
+      aria-hidden
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+      style={{
+        maskImage: `url(${image})`,
+        WebkitMaskImage: `url(${image})`,
+        maskSize: "100% 100%",
+        WebkitMaskSize: "100% 100%",
+      }}
+    >
+      <motion.span
+        initial={{ x: "-110%" }}
+        whileInView={{ x: "110%" }}
+        viewport={{ once: true, margin: "-120px" }}
+        transition={{ duration: 1.15, delay: 0.45, ease: EASE_OUT }}
+        className="absolute inset-0 bg-[linear-gradient(105deg,transparent_38%,rgb(255_255_255/0.38)_50%,transparent_62%)]"
+      />
+    </span>
+  );
+}
+
+// The badges sit on top of each other like cards in hand; the one behind
+// comes forward when it, or its row in the list, is chosen.
+function BadgeStack({
+  track,
+  front,
+  onFront,
+}: {
+  track: CertificationTrack;
+  front: string;
+  onFront: (slug: string) => void;
+}) {
   const tilt = useTilt(7, 6);
+  const firstSlug = track.items[0].slug;
 
   return (
     <div className="[perspective:900px]" {...tilt.handlers}>
       <motion.div
         style={tilt.style}
-        className="relative mx-auto w-40 sm:w-48 md:w-full"
+        className="relative mx-auto aspect-square w-48 sm:w-52 md:w-full"
       >
-        <Image
-          src={cert.image}
-          alt={`Selo ${cert.name}, emitido pelo ${cert.issuer} em ${cert.earnedOn}`}
-          width={BADGE_SIZE}
-          height={BADGE_SIZE}
-          sizes="(min-width: 768px) 208px, 192px"
-          priority={false}
-          className="h-auto w-full [filter:drop-shadow(0_22px_34px_rgb(0_0_0/0.35))]"
-        />
-        {!tilt.reduce && (
-          // The mask stays put on the outer layer; only the light moves inside it.
-          <span
-            aria-hidden
-            className="pointer-events-none absolute inset-0 overflow-hidden"
-            style={{
-              maskImage: `url(${cert.image})`,
-              WebkitMaskImage: `url(${cert.image})`,
-              maskSize: "100% 100%",
-              WebkitMaskSize: "100% 100%",
-            }}
-          >
-            <motion.span
-              initial={{ x: "-110%" }}
-              whileInView={{ x: "110%" }}
-              viewport={{ once: true, margin: "-120px" }}
-              transition={{ duration: 1.15, delay: 0.45, ease: EASE_OUT }}
-              className="absolute inset-0 bg-[linear-gradient(105deg,transparent_38%,rgb(255_255_255/0.38)_50%,transparent_62%)]"
-            />
-          </span>
-        )}
+        {track.items.map((cert) => {
+          const isFront = cert.slug === front;
+          return (
+            <motion.button
+              key={cert.slug}
+              type="button"
+              onClick={() => onFront(cert.slug)}
+              tabIndex={isFront ? -1 : 0}
+              aria-label={isFront ? undefined : `Mostrar o selo ${cert.level} na frente`}
+              aria-hidden={isFront || undefined}
+              initial={false}
+              animate={
+                isFront
+                  ? { x: "6%", y: "6%", rotate: 0, scale: 1, zIndex: 2 }
+                  : { x: "-6%", y: "-6%", rotate: -6, scale: 0.9, zIndex: 1 }
+              }
+              transition={SWAP}
+              className={`absolute inset-[6%] block rounded-[4px_4px_22%_4px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
+                isFront ? "cursor-default" : "cursor-pointer"
+              }`}
+            >
+              <Image
+                src={cert.image}
+                alt={badgeAlt(cert, track.issuer)}
+                width={BADGE_SIZE}
+                height={BADGE_SIZE}
+                sizes="(min-width: 768px) 190px, 180px"
+                className={`h-full w-full transition-[filter] duration-500 ${
+                  isFront
+                    ? "[filter:drop-shadow(0_22px_30px_rgb(0_0_0/0.4))]"
+                    : "[filter:brightness(0.72)_drop-shadow(0_10px_16px_rgb(0_0_0/0.3))]"
+                }`}
+              />
+              {!tilt.reduce && cert.slug === firstSlug && <Sheen image={cert.image} />}
+            </motion.button>
+          );
+        })}
       </motion.div>
     </div>
   );
 }
 
-export function CertificationFeature({ cert }: { cert: Certification }) {
+function CertRow({
+  cert,
+  issuer,
+  active,
+  onActivate,
+}: {
+  cert: Certification;
+  issuer: string;
+  active: boolean;
+  onActivate: () => void;
+}) {
+  return (
+    <li
+      className="relative"
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") onActivate();
+      }}
+    >
+      {active && (
+        <motion.span
+          layoutId="certificacao-ativa"
+          transition={{ type: "spring", stiffness: 420, damping: 36 }}
+          className="absolute inset-0 rounded-lg border border-accent/30 bg-accent-soft/40"
+        />
+      )}
+      <div className="relative flex items-center gap-3.5 rounded-lg p-2.5">
+        <button
+          type="button"
+          onClick={onActivate}
+          aria-pressed={active}
+          className="flex min-w-0 flex-1 items-center gap-3.5 rounded-md text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          <Image
+            src={cert.image}
+            alt=""
+            width={BADGE_SIZE}
+            height={BADGE_SIZE}
+            sizes="40px"
+            className="h-10 w-10 shrink-0"
+          />
+          <span className="min-w-0">
+            <span className="block text-sm font-semibold leading-snug text-fg">{cert.name}</span>
+            <span className="mt-0.5 block text-xs text-fg-muted">
+              {cert.earnedOn} até {cert.validUntil}
+            </span>
+          </span>
+        </button>
+        <a
+          href={cert.certificateUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Abrir o certificado ${cert.name} (PDF), ${issuer}`}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-fg transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          <FileText size={13} />
+          <span className="hidden sm:inline">Certificado</span>
+          <span className="sm:hidden">PDF</span>
+        </a>
+      </div>
+    </li>
+  );
+}
+
+export function CertificationFeature({ track }: { track: CertificationTrack }) {
+  const [front, setFront] = useState(track.items[0].slug);
+
   return (
     <motion.article
       variants={reveal}
-      aria-labelledby={`cert-${cert.slug}`}
+      aria-labelledby={`cert-${track.slug}`}
       className="relative overflow-hidden rounded-2xl border border-border bg-panel"
     >
-      {/* Teal wash taken from the badge, kept behind it only. */}
+      {/* Teal-blue wash taken from the badges, kept behind them only. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#1f9ea3]/15 blur-3xl"
+        className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#1f8fa3]/15 blur-3xl"
       />
 
       <div className="relative grid gap-8 p-6 sm:p-8 md:grid-cols-[208px_1fr] md:gap-10">
-        <Badge cert={cert} />
+        <BadgeStack track={track} front={front} onFront={setFront} />
 
         <motion.div variants={stagger(0.06, 0.1)} className="min-w-0">
-          <motion.p variants={reveal} className="flex flex-wrap items-center gap-3 text-xs">
+          <motion.p variants={reveal} className="text-xs">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent-soft/60 px-2.5 py-1 font-medium text-accent">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              Ativa
+              Ativas
             </span>
           </motion.p>
 
           <motion.h3
             variants={reveal}
-            id={`cert-${cert.slug}`}
+            id={`cert-${track.slug}`}
             className="mt-4 font-display text-2xl font-bold leading-tight tracking-tight text-fg sm:text-[1.7rem]"
           >
-            {cert.name}
+            {track.name}
           </motion.h3>
           <motion.p variants={reveal} className="mt-1 text-sm font-medium text-fg-muted">
-            {cert.issuer}
+            {track.issuer}
           </motion.p>
 
           <motion.p variants={reveal} className="mt-4 max-w-prose text-sm leading-relaxed text-fg-muted">
-            {cert.summary}
+            {track.summary}
           </motion.p>
 
-          <motion.dl
+          <motion.ul
             variants={reveal}
-            className="mt-6 flex gap-10 border-t border-border pt-5"
+            aria-label="Certificações"
+            className="-mx-2.5 mt-5 space-y-1 border-t border-border pt-4"
           >
-            <div>
-              <dt className="text-xs text-fg-muted">Conquistada em</dt>
-              <dd className="mt-1 text-sm font-semibold text-fg">{cert.earnedOn}</dd>
-            </div>
-            <div>
-              <dt className="text-xs text-fg-muted">Válida até</dt>
-              <dd className="mt-1 text-sm font-semibold text-fg">{cert.validUntil}</dd>
-            </div>
-          </motion.dl>
-
-          <motion.div variants={reveal} className="mt-6 flex flex-wrap items-center gap-3">
-            <motion.a
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.97 }}
-              href={cert.verifyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-fg transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              Verificar na Fortinet
-              <ArrowUpRight
-                size={15}
-                className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            {track.items.map((cert) => (
+              <CertRow
+                key={cert.slug}
+                cert={cert}
+                issuer={track.issuer}
+                active={cert.slug === front}
+                onActivate={() => setFront(cert.slug)}
               />
-            </motion.a>
-            <motion.a
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.97 }}
-              href={cert.certificateUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-md border border-border px-4 py-2 text-sm font-medium text-fg transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              <FileText size={15} />
-              Ver certificado
-            </motion.a>
-          </motion.div>
+            ))}
+          </motion.ul>
+
+          <motion.a
+            variants={reveal}
+            href={track.verifyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-4 inline-flex items-center gap-1 rounded text-xs font-medium text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          >
+            Verificar na Fortinet
+            <ArrowUpRight
+              size={13}
+              className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
+          </motion.a>
         </motion.div>
       </div>
 
       <motion.div
         variants={stagger(0.08, 0.1)}
-        className="relative grid gap-8 border-t border-border bg-bg-subtle/40 px-6 py-7 sm:px-8 md:grid-cols-2 md:gap-10"
+        className="relative border-t border-border bg-bg-subtle/40 px-6 py-7 sm:px-8"
       >
-        <motion.div variants={reveal}>
-          <h4 className="font-display text-sm font-semibold text-fg">O que a prova cobriu</h4>
-          <p className="mt-2.5 text-sm leading-relaxed text-fg-muted">{cert.covered}</p>
-        </motion.div>
-        <motion.div variants={reveal}>
-          <h4 className="font-display text-sm font-semibold text-fg">Como isso aparece no meu trabalho</h4>
-          <p className="mt-2.5 text-sm leading-relaxed text-fg-muted">{cert.applied}</p>
-        </motion.div>
+        <div className="grid gap-8 md:grid-cols-2 md:gap-10">
+          <motion.div variants={reveal}>
+            <h4 className="font-display text-sm font-semibold text-fg">O que as provas cobriram</h4>
+            <p className="mt-2.5 text-sm leading-relaxed text-fg-muted">{track.covered}</p>
+          </motion.div>
+          <motion.div variants={reveal}>
+            <h4 className="font-display text-sm font-semibold text-fg">
+              Como isso aparece no meu trabalho
+            </h4>
+            <p className="mt-2.5 text-sm leading-relaxed text-fg-muted">{track.applied}</p>
+          </motion.div>
+        </div>
+
+        <motion.p
+          variants={reveal}
+          className="mt-7 border-t border-border pt-5 text-xs leading-relaxed text-fg-muted"
+        >
+          <span className="font-semibold text-fg">Competências registradas no Credly: </span>
+          {track.skills.join(", ")}.
+        </motion.p>
       </motion.div>
     </motion.article>
   );

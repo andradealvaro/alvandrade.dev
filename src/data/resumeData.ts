@@ -289,7 +289,7 @@ export const aboutLayers: AboutLayer[] = [
     key: "rede",
     title: "Infraestrutura",
     body: "Suporte a hardware, redes, Active Directory e Office 365 no escritório e nas obras, com o acesso de cada conta dado pela função.",
-    evidence: "Fortinet NSE 1",
+    evidence: "Fortinet NSE 1 e 2",
   },
   {
     key: "dados",
@@ -376,40 +376,73 @@ export const courses: Course[] = [
 
 export interface Certification {
   slug: string;
+  level: string;
+  name: string;
+  earnedOn: string;
+  validUntil: string;
+  certificateUrl: string;
+  image: string;
+}
+
+export interface CertificationTrack {
+  slug: string;
   name: string;
   issuer: string;
   summary: string;
-  earnedOn: string;
-  validUntil: string;
   verifyUrl: string;
-  certificateUrl: string;
-  image: string;
   covered: string;
   applied: string;
+  // Skills Fortinet attaches to the badges on Credly.
+  skills: string[];
+  items: Certification[];
 }
 
-// Vendor certification earned through an exam, shown above the courses.
-// Dates come from the certificate itself (Fortinet Training Institute).
-export const certifications: Certification[] = [
-  {
-    slug: "fortinet-nse-1",
-    name: "Fortinet NSE 1 Certified in Cybersecurity",
-    issuer: "Fortinet Training Institute",
-    summary:
-      "Primeira certificação do programa NSE da Fortinet, obtida com prova. Valida a base de segurança de redes e nuvem exigida em funções de entrada.",
-    earnedOn: "dez 2026",
-    validUntil: "dez 2028",
-    verifyUrl: "https://training.fortinet.com/admin/tool/certificate/index.php",
-    certificateUrl: "/certificados/fortinet-nse-1-certificado.pdf",
-    image: "/certificados/fortinet-nse-1.webp",
-    covered:
-      "Modelo Zero Trust (assumir violação, menor privilégio, microssegmentação e o método Kipling para escrever política), a evolução do firewall do filtro de pacotes ao stateful, UTM e NGFW com inspeção profunda e sandbox, segurança de switch (tabela CAM, MAC flooding, port security e 802.1X), NAC e controle de acesso por atributo, proteção de endpoint com EPP e EDR, segurança em nuvem com CASB e as diferenças de prioridade entre IT e OT.",
-    applied:
-      "Nos sistemas que mantenho, o acesso é decidido no banco com Row Level Security por perfil e por obra, e não só escondido na tela; há 2FA por TOTP, uma política de CSP que limita para onde o navegador pode enviar dados e backup diário criptografado com chave pública, cuja chave privada fica fora do servidor. No suporte, o mesmo princípio vale para contas e grupos do Active Directory: cada pessoa recebe só o acesso que a função pede.",
-  },
-];
+// Vendor certifications earned through exams, shown above the courses.
+// Dates come from each certificate (Fortinet Training Institute). The newest
+// level goes first: it is the badge shown in front.
+export const fortinetTrack: CertificationTrack = {
+  slug: "fortinet-nse",
+  name: "Fortinet NSE 1 e NSE 2",
+  issuer: "Fortinet Training Institute",
+  summary:
+    "As duas primeiras certificações do programa NSE da Fortinet, obtidas com prova. Validam a base de segurança de redes, endpoint e nuvem exigida em funções de entrada.",
+  verifyUrl: "https://training.fortinet.com/admin/tool/certificate/index.php",
+  covered:
+    "Modelo Zero Trust (assumir violação, menor privilégio, microssegmentação e o método Kipling para escrever política), a evolução do firewall do filtro de pacotes ao stateful, UTM e NGFW com inspeção profunda e sandbox, segurança de switch (tabela CAM, MAC flooding, port security e 802.1X), NAC e modelos de controle de acesso (DAC, RBAC e ABAC), SSO com Kerberos, SAML e OAuth, proteção de endpoint com EPP e EDR, DLP, WAF e filtro de e-mail contra phishing e ransomware, virtualização e segurança em nuvem com CASB e as diferenças de prioridade entre IT e OT.",
+  applied:
+    "Nos sistemas que mantenho, o acesso é decidido no banco com Row Level Security por perfil e por obra, e não só escondido na tela; há 2FA por TOTP, uma política de CSP que limita para onde o navegador pode enviar dados e backup diário criptografado com chave pública, cuja chave privada fica fora do servidor. No suporte, o mesmo princípio vale para contas e grupos do Active Directory: cada pessoa recebe só o acesso que a função pede.",
+  skills: [
+    "Cybersecurity",
+    "Network Security",
+    "Cloud Infrastructure",
+    "Threat Detection",
+    "Threat Intelligence",
+    "Threat Management",
+    "Information Security Management",
+    "Security Awareness",
+  ],
+  items: [
+    {
+      slug: "fortinet-nse-2",
+      level: "NSE 2",
+      name: "Fortinet NSE 2 Certified in Cybersecurity",
+      earnedOn: "dez 2026",
+      validUntil: "dez 2028",
+      certificateUrl: "/certificados/fortinet-nse-2-certificado.pdf",
+      image: "/certificados/fortinet-nse-2.webp",
+    },
+    {
+      slug: "fortinet-nse-1",
+      level: "NSE 1",
+      name: "Fortinet NSE 1 Certified in Cybersecurity",
+      earnedOn: "dez 2026",
+      validUntil: "dez 2028",
+      certificateUrl: "/certificados/fortinet-nse-1-certificado.pdf",
+      image: "/certificados/fortinet-nse-1.webp",
+    },
+  ],
+};
 
 export const coursesInProgress = [
-  "Fortinet NSE 2",
   "Cisco Networking Devices and Initial Configuration",
 ];
