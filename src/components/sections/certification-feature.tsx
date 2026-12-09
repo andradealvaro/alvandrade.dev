@@ -41,8 +41,15 @@ function Sheen({ image }: { image: string }) {
   );
 }
 
-// The badges sit on top of each other like cards in hand; the one behind
-// comes forward when it, or its row in the list, is chosen.
+// Where the badges behind the front one rest, in the order they are listed:
+// fanned out up and to the left, like cards in hand.
+const BACK_SLOTS = [
+  { x: "-9%", y: "-7%", rotate: -8, scale: 0.9 },
+  { x: "-1%", y: "-11%", rotate: 4, scale: 0.84 },
+] as const;
+
+// The badges sit on top of each other like cards in hand; the ones behind
+// come forward when one of them, or its row in the list, is chosen.
 function BadgeStack({
   track,
   front,
@@ -63,6 +70,8 @@ function BadgeStack({
       >
         {track.items.map((cert) => {
           const isFront = cert.slug === front;
+          const backIndex = track.items.filter((c) => c.slug !== front).indexOf(cert);
+          const slot = BACK_SLOTS[Math.min(Math.max(backIndex, 0), BACK_SLOTS.length - 1)];
           return (
             <motion.button
               key={cert.slug}
@@ -74,8 +83,8 @@ function BadgeStack({
               initial={false}
               animate={
                 isFront
-                  ? { x: "6%", y: "6%", rotate: 0, scale: 1, zIndex: 2 }
-                  : { x: "-9%", y: "-8%", rotate: -8, scale: 0.9, zIndex: 1 }
+                  ? { x: "6%", y: "6%", rotate: 0, scale: 1, zIndex: 10 }
+                  : { ...slot, zIndex: BACK_SLOTS.length - backIndex }
               }
               transition={SWAP}
               className={`absolute inset-[6%] block rounded-[4px_4px_22%_4px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
@@ -251,7 +260,11 @@ export function CertificationFeature({ track }: { track: CertificationTrack }) {
         <div className="grid gap-8 md:grid-cols-2 md:gap-10">
           <motion.div variants={reveal}>
             <h4 className="font-display text-sm font-semibold text-fg">O que as provas cobriram</h4>
-            <p className="mt-2.5 text-sm leading-relaxed text-fg-muted">{track.covered}</p>
+            {track.covered.split("\n\n").map((paragraph) => (
+              <p key={paragraph} className="mt-2.5 text-sm leading-relaxed text-fg-muted">
+                {paragraph}
+              </p>
+            ))}
           </motion.div>
           <motion.div variants={reveal}>
             <h4 className="font-display text-sm font-semibold text-fg">

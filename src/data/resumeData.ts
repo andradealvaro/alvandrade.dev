@@ -289,7 +289,7 @@ export const aboutLayers: AboutLayer[] = [
     key: "rede",
     title: "Infraestrutura",
     body: "Suporte a hardware, redes, Active Directory e Office 365 no escritório e nas obras, com o acesso de cada conta dado pela função.",
-    evidence: "Fortinet NSE 1 e 2",
+    evidence: "Fortinet NSE 1, 2 e 3",
   },
   {
     key: "dados",
@@ -403,15 +403,15 @@ export interface CertificationTrack {
 // level goes first: it is the badge shown in front.
 export const fortinetTrack: CertificationTrack = {
   slug: "fortinet-nse",
-  name: "Fortinet NSE 1 e NSE 2",
+  name: "Fortinet NSE 1, NSE 2 e NSE 3",
   issuer: "Fortinet Training Institute",
   summary:
-    "As duas primeiras certificações do programa NSE da Fortinet, obtidas com prova. Validam a base de segurança de redes, endpoint e nuvem exigida em funções de entrada.",
+    "As três primeiras certificações do programa NSE da Fortinet, obtidas com prova. Vão da base de segurança de redes, endpoint e nuvem até a operação do dia a dia de um FortiGate.",
   verifyUrl: "https://training.fortinet.com/admin/tool/certificate/index.php",
   covered:
-    "Modelo Zero Trust (assumir violação, menor privilégio, microssegmentação e o método Kipling para escrever política), a evolução do firewall do filtro de pacotes ao stateful, UTM e NGFW com inspeção profunda e sandbox, segurança de switch (tabela CAM, MAC flooding, port security e 802.1X), NAC e modelos de controle de acesso (DAC, RBAC e ABAC), SSO com Kerberos, SAML e OAuth, proteção de endpoint com EPP e EDR, DLP, WAF e filtro de e-mail contra phishing e ransomware, virtualização e segurança em nuvem com CASB e as diferenças de prioridade entre IT e OT.",
+    "NSE 1 e 2: modelo Zero Trust (assumir violação, menor privilégio, microssegmentação e o método Kipling para escrever política), a evolução do firewall do filtro de pacotes ao stateful, UTM e NGFW com inspeção profunda e sandbox, segurança de switch (tabela CAM, MAC flooding, port security e 802.1X), NAC e modelos de controle de acesso (DAC, RBAC e ABAC), SSO com Kerberos, SAML e OAuth, proteção de endpoint com EPP e EDR, DLP, WAF e filtro de e-mail contra phishing e ransomware, virtualização e segurança em nuvem com CASB e as diferenças de prioridade entre IT e OT.\n\nNSE 3: operação do FortiGate 7.6, com modos NAT e transparente, rotas estáticas e distância administrativa, políticas de firewall e perfis de segurança (antivírus, IPS, filtro web por categorias do FortiGuard e controle de aplicações), inspeção SSL e os modos flow e proxy, autenticação local e remota com grupos de usuários, perfis e trusted hosts de administrador, alta disponibilidade (ativo-passivo, ativo-ativo, override e eleição do primário), FortiLink com FortiSwitch, VPN IPsec com IKEv2, Security Fabric com security rating e automação, FortiCloud, logs e backup de configuração.",
   applied:
-    "Nos sistemas que mantenho, o acesso é decidido no banco com Row Level Security por perfil e por obra, e não só escondido na tela; há 2FA por TOTP, uma política de CSP que limita para onde o navegador pode enviar dados e backup diário criptografado com chave pública, cuja chave privada fica fora do servidor. No suporte, o mesmo princípio vale para contas e grupos do Active Directory: cada pessoa recebe só o acesso que a função pede.",
+    "Nos sistemas que mantenho, o acesso é decidido no banco com Row Level Security por perfil e por obra, e não só escondido na tela; há 2FA por TOTP, uma política de CSP que limita para onde o navegador pode enviar dados e backup diário criptografado com chave pública, cuja chave privada fica fora do servidor. No suporte, o mesmo princípio vale para contas e grupos do Active Directory: cada pessoa recebe só o acesso que a função pede. A leitura de política que o NSE 3 treina (quem origina, para onde vai, com qual serviço e sob qual perfil de inspeção, avaliada em ordem) é a mesma que uso para revisar permissões e regras de acesso.",
   skills: [
     "Cybersecurity",
     "Network Security",
@@ -426,6 +426,16 @@ export const fortinetTrack: CertificationTrack = {
     "Security Awareness",
   ],
   items: [
+    {
+      slug: "fortinet-nse-3",
+      level: "NSE 3",
+      name: "Fortinet NSE 3 Certified in Cybersecurity",
+      exam: "FortiGate 7.6 Operator",
+      earnedOn: "dez 2026",
+      validUntil: "dez 2028",
+      certificateUrl: "/certificados/fortinet-nse-3-certificado.pdf",
+      image: "/certificados/fortinet-nse-3.webp",
+    },
     {
       slug: "fortinet-nse-2",
       level: "NSE 2",
