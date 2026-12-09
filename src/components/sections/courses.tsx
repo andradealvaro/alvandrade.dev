@@ -1,18 +1,18 @@
 "use client";
 
-import { useState, type PointerEvent } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { courses, coursesInProgress, type Course } from "@/data/resumeData";
+import {
+  certifications,
+  courses,
+  coursesInProgress,
+  type Course,
+} from "@/data/resumeData";
 import { EASE_OUT, inViewOnce, reveal, stagger } from "@/lib/motion";
+import { useTilt } from "../use-tilt";
+import { CertificationFeature } from "./certification-feature";
 import { SectionHeading } from "./section-heading";
 
 const BADGE_W = 1200;
@@ -38,29 +38,12 @@ function VerifyLink({ course, compact = false }: { course: Course; compact?: boo
 
 // Large badge that leans slightly toward the pointer, like a card in hand.
 function BadgePreview({ course }: { course: Course }) {
-  const reduce = useReducedMotion();
-  const px = useMotionValue(0);
-  const py = useMotionValue(0);
-  const spring = { stiffness: 180, damping: 22, mass: 0.6 };
-  const rotateY = useSpring(useTransform(px, [-0.5, 0.5], [-5, 5]), spring);
-  const rotateX = useSpring(useTransform(py, [-0.5, 0.5], [4, -4]), spring);
-
-  function handleMove(event: PointerEvent<HTMLDivElement>) {
-    if (reduce || event.pointerType !== "mouse") return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    px.set((event.clientX - rect.left) / rect.width - 0.5);
-    py.set((event.clientY - rect.top) / rect.height - 0.5);
-  }
-
-  function handleLeave() {
-    px.set(0);
-    py.set(0);
-  }
+  const tilt = useTilt();
 
   return (
-    <div className="[perspective:1100px]" onPointerMove={handleMove} onPointerLeave={handleLeave}>
+    <div className="[perspective:1100px]" {...tilt.handlers}>
       <motion.div
-        style={reduce ? undefined : { rotateX, rotateY }}
+        style={tilt.style}
         className="relative aspect-[1200/819] overflow-hidden rounded-xl border border-border shadow-2xl shadow-black/30"
       >
         <AnimatePresence initial={false}>
@@ -103,7 +86,7 @@ function DesktopGallery() {
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.25, ease: EASE_OUT }}
             >
-              <h3 className="font-display text-lg font-semibold text-fg">{selected.name}</h3>
+              <h4 className="font-display text-lg font-semibold text-fg">{selected.name}</h4>
               <p className="mt-1 text-sm leading-relaxed text-fg-muted">{selected.description}</p>
               <div className="mt-2 flex items-center gap-4">
                 <span className="font-mono text-xs text-fg-muted">{selected.date}</span>
@@ -183,7 +166,7 @@ function MobileCarousel() {
             sizes="80vw"
             className="w-full rounded-xl border border-border"
           />
-          <h3 className="mt-3 font-display text-base font-semibold text-fg">{course.name}</h3>
+          <h4 className="mt-3 font-display text-base font-semibold text-fg">{course.name}</h4>
           <p className="mt-1 text-sm leading-relaxed text-fg-muted">{course.description}</p>
           <div className="mt-2 flex items-center gap-4">
             <span className="font-mono text-xs text-fg-muted">{course.date}</span>
@@ -199,28 +182,51 @@ export function Courses() {
   return (
     <section id="cursos" className="border-b border-border">
       <div className="mx-auto max-w-4xl px-6 py-24">
-        <SectionHeading eyebrow="Aprendizado" title="Cursos concluídos" />
+        <SectionHeading eyebrow="Aprendizado" title="Certificações e cursos" />
 
         <motion.div
           initial="hidden"
           whileInView="show"
           viewport={inViewOnce}
           variants={stagger(0.08)}
-          className="mt-10"
+          className="mt-10 space-y-6"
         >
+          {certifications.map((cert) => (
+            <CertificationFeature key={cert.slug} cert={cert} />
+          ))}
+        </motion.div>
+
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={inViewOnce}
+          variants={stagger(0.08)}
+          className="mt-16"
+        >
+          <motion.h3 variants={reveal} className="mb-6 font-display text-lg font-semibold text-fg">
+            Cursos da Claude Academy
+          </motion.h3>
           <DesktopGallery />
           <MobileCarousel />
 
-          <motion.p
+          <motion.div
             variants={reveal}
-            className="mt-10 inline-flex items-center gap-2.5 text-sm text-fg-muted"
+            className="mt-10 flex items-start gap-2.5 text-sm text-fg-muted"
           >
-            <span className="relative flex h-2 w-2">
+            <span className="relative mt-1.5 flex h-2 w-2 shrink-0">
               <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
             </span>
-            Em andamento: {coursesInProgress}
-          </motion.p>
+            <p>
+              Em andamento:{" "}
+              {coursesInProgress.map((item, i) => (
+                <span key={item}>
+                  {i > 0 && (i === coursesInProgress.length - 1 ? " e " : ", ")}
+                  <span className="text-fg">{item}</span>
+                </span>
+              ))}
+            </p>
+          </motion.div>
         </motion.div>
       </div>
     </section>

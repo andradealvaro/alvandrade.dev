@@ -332,4 +332,49 @@ export const courses: Course[] = [
   },
 ];
 
-export const coursesInProgress = "Fortinet NSE 1: Cybersecurity and Cloud Fundamentals";
+export interface Certification {
+  slug: string;
+  name: string;
+  issuer: string;
+  summary: string;
+  earnedOn: string;
+  validUntil: string;
+  validationNumber: string;
+  verifyUrl: string;
+  certificateUrl: string;
+  image: string;
+  topics: string[];
+}
+
+// Vendor certification earned through an exam, shown above the courses.
+// Dates come from the certificate itself (Fortinet Training Institute).
+export const certifications: Certification[] = [
+  {
+    slug: "fortinet-nse-1",
+    name: "Fortinet NSE 1 Certified in Cybersecurity",
+    issuer: "Fortinet Training Institute",
+    summary:
+      "Primeira certificação do programa NSE da Fortinet, obtida com prova. Valida a base de segurança de redes e nuvem exigida em funções de entrada.",
+    earnedOn: "9 dez 2026",
+    validUntil: "9 dez 2028",
+    validationNumber: "9904561226AA",
+    verifyUrl: "https://training.fortinet.com/admin/tool/certificate/index.php",
+    certificateUrl: "/certificados/fortinet-nse-1-certificado.pdf",
+    image: "/certificados/fortinet-nse-1.webp",
+    topics: [
+      "Zero Trust e menor privilégio",
+      "Segmentação e microssegmentação",
+      "Firewalls stateful e NGFW",
+      "Segurança de switch e 802.1X",
+      "NAC e controle de acesso",
+      "Sandbox, EPP e EDR",
+      "Segurança em nuvem e CASB",
+      "Segurança de OT",
+    ],
+  },
+];
+
+export const coursesInProgress = [
+  "Fortinet NSE 2",
+  "Cisco Networking Devices and Initial Configuration",
+];

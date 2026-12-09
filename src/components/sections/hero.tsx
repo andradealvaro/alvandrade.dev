@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowDown, Mail } from "lucide-react";
-import { personal } from "@/data/resumeData";
+import { certifications, personal } from "@/data/resumeData";
 import { EASE_OUT, reveal, stagger } from "@/lib/motion";
 import { BOOT_REVEAL_DELAY_MS } from "../boot-sequence";
 import { HeroTerminal } from "./hero-terminal";
@@ -19,6 +20,8 @@ const ROLES = [
   ">_ Tecnologia da Informação",
   ">_ :)",
 ];
+
+const featuredCert = certifications[0];
 
 export function Hero() {
   const role = useTypewriter({
@@ -104,6 +107,30 @@ export function Hero() {
               Entrar em contato
             </motion.a>
           </motion.div>
+
+          {featuredCert && (
+            <motion.a
+              variants={reveal}
+              href="#cursos"
+              className="group mt-7 inline-flex items-center gap-3 rounded-full border border-border bg-panel/70 py-1.5 pl-1.5 pr-4 text-xs backdrop-blur transition-colors hover:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <Image
+                src={featuredCert.image}
+                alt=""
+                width={64}
+                height={64}
+                className="h-7 w-7 shrink-0"
+              />
+              <span className="text-fg-muted">
+                <span className="font-semibold text-fg">Certificado Fortinet NSE 1</span>{" "}
+                em Cybersecurity
+              </span>
+              <ArrowDown
+                size={13}
+                className="text-fg-muted transition-transform duration-300 group-hover:translate-y-0.5 group-hover:text-accent"
+              />
+            </motion.a>
+          )}
 
           <motion.p variants={reveal} className="mt-8 font-mono text-xs text-fg-muted">
             {personal.location}

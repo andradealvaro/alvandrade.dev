@@ -9,7 +9,7 @@ const NAV_LINKS = [
   { id: "sobre", href: "#sobre", label: "Sobre" },
   { id: "experiencia", href: "#experiencia", label: "Experiência" },
   { id: "projetos", href: "#projetos", label: "Projetos" },
-  { id: "cursos", href: "#cursos", label: "Cursos" },
+  { id: "cursos", href: "#cursos", label: "Certificações" },
   { id: "formacao", href: "#formacao", label: "Formação" },
 ];
 
