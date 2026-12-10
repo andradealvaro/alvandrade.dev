@@ -47,7 +47,7 @@ export function AcademyCourseCard({ course }: { course: AcademyCourse }) {
           </h4>
           <p className="mt-1 text-sm font-medium text-fg-muted">{course.issuer}</p>
           <p className="mt-1 font-mono text-xs text-fg-muted">
-            {course.earnedOn} · {course.hours} horas
+            {course.hours ? `${course.earnedOn} · ${course.hours} horas` : course.earnedOn}
           </p>
 
           <p className="mt-4 max-w-prose text-sm leading-relaxed text-fg-muted">
@@ -65,18 +65,20 @@ export function AcademyCourseCard({ course }: { course: AcademyCourse }) {
               <FileText size={13} />
               Certificado (PDF)
             </a>
-            <a
-              href={course.verifyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1 rounded text-xs font-medium text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-            >
-              Verificar no Credly
-              <ArrowUpRight
-                size={13}
-                className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
-            </a>
+            {course.verifyUrl && (
+              <a
+                href={course.verifyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-1 rounded text-xs font-medium text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              >
+                Verificar no Credly
+                <ArrowUpRight
+                  size={13}
+                  className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </a>
+            )}
           </div>
 
           <p className="mt-6 border-t border-border pt-4 text-xs leading-relaxed text-fg-muted">

@@ -465,12 +465,14 @@ export interface AcademyCourse {
   name: string;
   issuer: string;
   description: string;
-  hours: number;
+  // Omitted when the issuer does not state a course workload.
+  hours?: number;
   earnedOn: string;
   // Skills the course covers, as the issuer lists them on the badge.
   skills: string[];
   certificateUrl: string;
-  verifyUrl: string;
+  // Public verification link (Credly), when the issuer provides one.
+  verifyUrl?: string;
   image: string;
 }
 
@@ -500,6 +502,31 @@ export const ciscoCourses: AcademyCourse[] = [
     verifyUrl:
       "https://www.credly.com/earner/earned/share/5b7be41f-aa3b-4099-bee8-ebf8c2389267",
     image: "/certificados/cisco-linux-essentials.webp",
+  },
+  {
+    slug: "cisco-ethical-hacker",
+    name: "Ethical Hacker",
+    issuer: "Cisco Networking Academy",
+    description:
+      "Segurança ofensiva na prática: reconhecimento passivo e ativo, varredura e análise de vulnerabilidades, ataques a redes, aplicações web, nuvem e dispositivos móveis, engenharia social, pós-exploração e elaboração do relatório final de um teste de penetração.",
+    hours: 70,
+    earnedOn: "dez 2026",
+    skills: [
+      "Penetration Testing",
+      "IoT Security",
+      "Pentesting Tools",
+      "Social Engineering",
+      "Exploiting Networks",
+      "Reporting",
+      "Exploiting Applications",
+      "Vulnerability Scanning",
+      "Ethical Hacking",
+      "Vulnerability Assessment",
+    ],
+    certificateUrl: "/certificados/cisco-ethical-hacker-certificado.pdf",
+    verifyUrl:
+      "https://www.credly.com/badges/e8ba457a-1c7d-4b47-bf40-550234f8c6c3/public_url",
+    image: "/certificados/cisco-ethical-hacker.webp",
   },
 ];
 
