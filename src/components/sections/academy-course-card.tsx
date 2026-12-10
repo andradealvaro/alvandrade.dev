@@ -80,7 +80,7 @@ export function AcademyCourseCard({ course }: { course: AcademyCourse }) {
           </div>
 
           <p className="mt-6 border-t border-border pt-4 text-xs leading-relaxed text-fg-muted">
-            <span className="font-semibold text-fg">Competências registradas no Credly: </span>
+            <span className="font-semibold text-fg">Competências adquiridas: </span>
             {course.skills.join(", ")}.
           </p>
         </div>

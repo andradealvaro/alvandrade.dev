@@ -278,7 +278,7 @@ export function CertificationFeature({ track }: { track: CertificationTrack }) {
           variants={reveal}
           className="mt-7 border-t border-border pt-5 text-xs leading-relaxed text-fg-muted"
         >
-          <span className="font-semibold text-fg">Competências que a Fortinet registrou no Credly: </span>
+          <span className="font-semibold text-fg">Competências adquiridas: </span>
           {track.skills.join(", ")}.
         </motion.p>
       </motion.div>

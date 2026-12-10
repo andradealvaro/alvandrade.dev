@@ -467,7 +467,7 @@ export interface AcademyCourse {
   description: string;
   hours: number;
   earnedOn: string;
-  // Skills the issuer attaches to the badge on Credly.
+  // Skills the course covers, as the issuer lists them on the badge.
   skills: string[];
   certificateUrl: string;
   verifyUrl: string;
@@ -481,9 +481,9 @@ export const ciscoCourses: AcademyCourse[] = [
     name: "Linux Essentials",
     issuer: "Cisco Networking Academy",
     description:
-      "Fundamentos do Linux em 70 horas, com 24 laboratórios práticos numa máquina virtual: linha de comando, arquivos e permissões, usuários e grupos, backups, scripts de shell e segurança do sistema. Prepara para o exame Linux Essentials do LPI.",
+      "Fundamentos do Linux em 70 horas, com 24 laboratórios práticos numa máquina virtual: linha de comando, arquivos e permissões, usuários e grupos, backups, scripts de shell e segurança do sistema.",
     hours: 70,
-    earnedOn: "10 dez 2026",
+    earnedOn: "dez 2026",
     skills: [
       "Basic Hardware Concepts",
       "Basic Scripting",
