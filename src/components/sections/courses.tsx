@@ -6,12 +6,14 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import {
   fortinetTrack,
+  ciscoCourses,
   courses,
   coursesInProgress,
   type Course,
 } from "@/data/resumeData";
 import { EASE_OUT, inViewOnce, reveal, stagger } from "@/lib/motion";
 import { useTilt } from "../use-tilt";
+import { AcademyCourseCard } from "./academy-course-card";
 import { CertificationFeature } from "./certification-feature";
 import { SectionHeading } from "./section-heading";
 
@@ -192,6 +194,23 @@ export function Courses() {
           className="mt-10"
         >
           <CertificationFeature track={fortinetTrack} />
+        </motion.div>
+
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={inViewOnce}
+          variants={stagger(0.08)}
+          className="mt-16"
+        >
+          <motion.h3 variants={reveal} className="mb-6 font-display text-lg font-semibold text-fg">
+            Cursos da Cisco Networking Academy
+          </motion.h3>
+          <div className="space-y-6">
+            {ciscoCourses.map((course) => (
+              <AcademyCourseCard key={course.slug} course={course} />
+            ))}
+          </div>
         </motion.div>
 
         <motion.div

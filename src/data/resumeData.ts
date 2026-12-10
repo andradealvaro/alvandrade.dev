@@ -118,6 +118,7 @@ export const skills: SkillCategory[] = [
       "GitHub Actions",
       "Figma",
       "Active Directory",
+      "Linux",
       "Office 365",
       "Diagnóstico de hardware",
       "Excel avançado",
@@ -458,6 +459,49 @@ export const fortinetTrack: CertificationTrack = {
     },
   ],
 };
+
+export interface AcademyCourse {
+  slug: string;
+  name: string;
+  issuer: string;
+  description: string;
+  hours: number;
+  earnedOn: string;
+  // Skills the issuer attaches to the badge on Credly.
+  skills: string[];
+  certificateUrl: string;
+  verifyUrl: string;
+  image: string;
+}
+
+// Cisco Networking Academy courses, each with a Credly badge and a PDF.
+export const ciscoCourses: AcademyCourse[] = [
+  {
+    slug: "cisco-linux-essentials",
+    name: "Linux Essentials",
+    issuer: "Cisco Networking Academy",
+    description:
+      "Fundamentos do Linux em 70 horas, com 24 laboratórios práticos numa máquina virtual: linha de comando, arquivos e permissões, usuários e grupos, backups, scripts de shell e segurança do sistema. Prepara para o exame Linux Essentials do LPI.",
+    hours: 70,
+    earnedOn: "10 dez 2026",
+    skills: [
+      "Basic Hardware Concepts",
+      "Basic Scripting",
+      "Closed Source Applications",
+      "Command Line",
+      "Creating/Restoring Backups",
+      "File Management",
+      "Linux OS Components",
+      "Open Source Applications",
+      "System Security",
+      "User/Group Permissions",
+    ],
+    certificateUrl: "/certificados/cisco-linux-essentials-certificado.pdf",
+    verifyUrl:
+      "https://www.credly.com/earner/earned/share/5b7be41f-aa3b-4099-bee8-ebf8c2389267",
+    image: "/certificados/cisco-linux-essentials.webp",
+  },
+];
 
 export const coursesInProgress = [
   "Cisco Networking Devices and Initial Configuration",
