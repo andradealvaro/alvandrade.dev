@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Play } from "lucide-react";
+import { useContent } from "@/i18n/locale-context";
 
 const CELL = 10;
 const SNAKE_COLOR = "#10b981";
@@ -15,7 +16,6 @@ const DEATH_MESSAGES = [
   "> Solid Snake got EATED >:(",
   "$ rm -rf snake.exe (segmentation fault)",
   "> Uncaught Error: Snake is not defined",
-  "$ git blame snake.js -> você",
 ];
 
 interface Point {
@@ -112,6 +112,7 @@ const ARROW_TO_DIRECTION: Record<string, Direction> = {
 };
 
 export function SnakeCanvas() {
+  const { locale } = useContent();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const ctxRef = useRef<CanvasRenderingContext2D | null>(null);
@@ -154,9 +155,11 @@ export function SnakeCanvas() {
 
   function handlePlayerDeath(finalLength: number) {
     setMaxLength((prev) => Math.max(prev, finalLength));
-    setDeathMessage(
-      DEATH_MESSAGES[Math.floor(Math.random() * DEATH_MESSAGES.length)]
-    );
+    const messages = [
+      ...DEATH_MESSAGES,
+      `$ git blame snake.js -> ${locale === "en" ? "you" : "você"}`,
+    ];
+    setDeathMessage(messages[Math.floor(Math.random() * messages.length)]);
     modeRef.current = "gameover";
     setMode("gameover");
 

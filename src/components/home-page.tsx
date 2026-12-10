@@ -9,7 +9,7 @@ import { Skills } from "@/components/sections/skills";
 import { Courses } from "@/components/sections/courses";
 import { Education } from "@/components/sections/education";
 
-export default function Home() {
+export function HomePage() {
   return (
     <>
       <Header />

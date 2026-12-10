@@ -35,6 +35,10 @@ export interface Education {
   degree: string;
   period: string;
   note?: string;
+  // Subjects and languages from the course worth naming on their own.
+  coursework?: string[];
+  // University extension project tied to the degree.
+  extension?: { name: string; description: string; href: string };
 }
 
 export interface ProjectDetail {
@@ -109,6 +113,20 @@ export const skills: SkillCategory[] = [
     items: ["Claude API", "Gemini API", "OpenAI API", "PWA", "Web Push", "Vitest", "Playwright"],
   },
   {
+    // Tools from the Fortinet NSE 3 and Cisco Ethical Hacker labs.
+    category: "Segurança",
+    items: [
+      "FortiGate",
+      "Kali Linux",
+      "Nmap",
+      "Metasploit",
+      "Wireshark",
+      "Burp Suite",
+      "Pentest",
+      "Análise de vulnerabilidades",
+    ],
+  },
+  {
     category: "Tools & Infra",
     items: [
       "Git",
@@ -157,6 +175,13 @@ export const education: Education[] = [
     institution: "Universidade Católica de Petrópolis",
     degree: "Bacharelado em Engenharia da Computação",
     period: "em andamento — 5º período",
+    coursework: ["Programação 2 em MATLAB (2026/2)", "Programação em C"],
+    extension: {
+      name: "SOS Petrópolis",
+      description:
+        "Mapa comunitário que cruza chuva medida, previsão do tempo e ocorrências relatadas pela população de Petrópolis.",
+      href: "#projetos",
+    },
   },
 ];
 

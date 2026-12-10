@@ -2,17 +2,19 @@
 
 import { motion } from "framer-motion";
 import { Moon, Sun } from "lucide-react";
+import { useContent } from "@/i18n/locale-context";
 import { useTheme } from "./theme-provider";
 
 export function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === "dark";
+  const { ui } = useContent();
 
   return (
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label="Alternar tema"
+      aria-label={ui.themeToggle}
       className="relative flex h-9 w-16 shrink-0 items-center rounded-full border border-border bg-bg-subtle px-1"
     >
       <motion.span

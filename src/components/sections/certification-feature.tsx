@@ -7,13 +7,10 @@ import { ArrowUpRight, FileText } from "lucide-react";
 import type { Certification, CertificationTrack } from "@/data/resumeData";
 import { EASE_OUT, reveal, stagger } from "@/lib/motion";
 import { useTilt } from "../use-tilt";
+import { useContent } from "@/i18n/locale-context";
 
 const BADGE_SIZE = 1000;
 const SWAP = { type: "spring", stiffness: 260, damping: 26 } as const;
-
-function badgeAlt(cert: Certification, issuer: string) {
-  return `Selo ${cert.name}, emitido pelo ${issuer} em ${cert.earnedOn}`;
-}
 
 // A band of light crosses the badge once, when the card first comes into
 // view. The mask stays put on the outer layer and only the light moves, so
@@ -60,6 +57,7 @@ function BadgeStack({
   onFront: (slug: string) => void;
 }) {
   const tilt = useTilt(7, 6);
+  const { ui } = useContent();
   const firstSlug = track.items[0].slug;
 
   return (
@@ -78,7 +76,7 @@ function BadgeStack({
               type="button"
               onClick={() => onFront(cert.slug)}
               tabIndex={isFront ? -1 : 0}
-              aria-label={isFront ? undefined : `Mostrar o selo ${cert.level} na frente`}
+              aria-label={isFront ? undefined : ui.certification.showFront(cert.level)}
               aria-hidden={isFront || undefined}
               initial={false}
               animate={
@@ -93,7 +91,7 @@ function BadgeStack({
             >
               <Image
                 src={cert.image}
-                alt={badgeAlt(cert, track.issuer)}
+                alt={ui.certification.badgeAlt(cert.name, track.issuer, cert.earnedOn)}
                 width={BADGE_SIZE}
                 height={BADGE_SIZE}
                 sizes="(min-width: 768px) 190px, 180px"
@@ -123,6 +121,7 @@ function CertRow({
   active: boolean;
   onActivate: () => void;
 }) {
+  const { ui } = useContent();
   return (
     <li
       className="relative"
@@ -157,10 +156,10 @@ function CertRow({
               {cert.name.replace(/^Fortinet /, "")}
             </span>
             <span className="mt-0.5 block text-xs text-fg-muted">
-              Prova {cert.exam}
+              {ui.certification.exam(cert.exam)}
             </span>
             <span className="mt-0.5 block text-xs text-fg-muted">
-              {cert.earnedOn} até {cert.validUntil}
+              {ui.certification.validity(cert.earnedOn, cert.validUntil)}
             </span>
           </span>
         </button>
@@ -168,11 +167,11 @@ function CertRow({
           href={cert.certificateUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Abrir o certificado ${cert.name} (PDF), ${issuer}`}
+          aria-label={ui.certification.openCertificate(cert.name, issuer)}
           className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-fg transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <FileText size={13} />
-          <span className="hidden sm:inline">Certificado</span>
+          <span className="hidden sm:inline">{ui.certification.certificate}</span>
           <span className="sm:hidden">PDF</span>
         </a>
       </div>
@@ -182,6 +181,7 @@ function CertRow({
 
 export function CertificationFeature({ track }: { track: CertificationTrack }) {
   const [front, setFront] = useState(track.items[0].slug);
+  const { ui } = useContent();
 
   return (
     <motion.article
@@ -202,7 +202,7 @@ export function CertificationFeature({ track }: { track: CertificationTrack }) {
           <motion.p variants={reveal} className="text-xs">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent-soft/60 px-2.5 py-1 font-medium text-accent">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              Ativas
+              {ui.certification.active}
             </span>
           </motion.p>
 
@@ -223,7 +223,7 @@ export function CertificationFeature({ track }: { track: CertificationTrack }) {
 
           <motion.ul
             variants={reveal}
-            aria-label="Certificações"
+            aria-label={ui.certification.listLabel}
             className="-mx-2.5 mt-5 space-y-1 border-t border-border pt-4"
           >
             {track.items.map((cert) => (
@@ -244,7 +244,7 @@ export function CertificationFeature({ track }: { track: CertificationTrack }) {
             rel="noopener noreferrer"
             className="group mt-4 inline-flex items-center gap-1 rounded text-xs font-medium text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           >
-            Verificar na Fortinet
+            {ui.certification.verifyFortinet}
             <ArrowUpRight
               size={13}
               className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -259,7 +259,7 @@ export function CertificationFeature({ track }: { track: CertificationTrack }) {
       >
         <div className="grid gap-8 md:grid-cols-2 md:gap-10">
           <motion.div variants={reveal}>
-            <h4 className="font-display text-sm font-semibold text-fg">O que as provas cobriram</h4>
+            <h4 className="font-display text-sm font-semibold text-fg">{ui.certification.covered}</h4>
             {track.covered.split("\n\n").map((paragraph) => (
               <p key={paragraph} className="mt-2.5 text-sm leading-relaxed text-fg-muted">
                 {paragraph}
@@ -268,7 +268,7 @@ export function CertificationFeature({ track }: { track: CertificationTrack }) {
           </motion.div>
           <motion.div variants={reveal}>
             <h4 className="font-display text-sm font-semibold text-fg">
-              Como isso aparece no meu trabalho
+              {ui.certification.applied}
             </h4>
             <p className="mt-2.5 text-sm leading-relaxed text-fg-muted">{track.applied}</p>
           </motion.div>
@@ -278,7 +278,7 @@ export function CertificationFeature({ track }: { track: CertificationTrack }) {
           variants={reveal}
           className="mt-7 border-t border-border pt-5 text-xs leading-relaxed text-fg-muted"
         >
-          <span className="font-semibold text-fg">Competências adquiridas: </span>
+          <span className="font-semibold text-fg">{ui.certification.skills}</span>
           {track.skills.join(", ")}.
         </motion.p>
       </motion.div>

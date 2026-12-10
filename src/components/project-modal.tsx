@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import type { Project } from "@/data/resumeData";
+import { useContent } from "@/i18n/locale-context";
 
 interface ProjectModalProps {
   project: Project | null;
@@ -11,6 +12,7 @@ interface ProjectModalProps {
 }
 
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
+  const { ui } = useContent();
   useEffect(() => {
     if (!project) return;
 
@@ -55,7 +57,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Fechar"
+                aria-label={ui.projectModal.close}
                 className="ml-auto flex h-6 w-6 items-center justify-center rounded-md text-fg-muted transition-colors hover:bg-bg hover:text-fg"
               >
                 <X size={14} />
@@ -70,7 +72,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <div className="mt-5 space-y-5">
                 <div>
                   <p className="font-mono text-xs uppercase tracking-wide text-fg-muted">
-                    problema
+                    {ui.projectModal.problem}
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-fg-muted">
                     {project?.problem}
@@ -78,7 +80,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </div>
                 <div>
                   <p className="font-mono text-xs uppercase tracking-wide text-fg-muted">
-                    abordagem
+                    {ui.projectModal.approach}
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-fg-muted">
                     {project?.approach}
@@ -86,7 +88,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </div>
                 <div>
                   <p className="font-mono text-xs uppercase tracking-wide text-fg-muted">
-                    implementação
+                    {ui.projectModal.implementation}
                   </p>
                   <dl className="mt-2 space-y-2.5">
                     {project?.details.map((detail) => (

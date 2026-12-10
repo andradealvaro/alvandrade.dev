@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { productionSnapshot } from "@/data/resumeData";
+import { useContent } from "@/i18n/locale-context";
 import { reveal, stagger } from "@/lib/motion";
 import { CountUp } from "../count-up";
 import { useTypewriter } from "../use-typewriter";
@@ -10,11 +10,12 @@ import { SnakeCanvas } from "./snake-canvas";
 
 const LEAD_S = 0.15;
 const STEP_S = 0.11;
-const COMMAND = [`${productionSnapshot.system} --status`];
 
 // Plays as one sequence after the boot overlay: the command types itself,
 // then each line of output lands in order and its number counts up.
 export function HeroTerminal({ startDelayMs }: { startDelayMs: number }) {
+  const { productionSnapshot, ui } = useContent();
+  const COMMAND = useMemo(() => [`${productionSnapshot.system} --status`], [productionSnapshot.system]);
   const command = useTypewriter({
     words: COMMAND,
     typingSpeed: 38,
@@ -35,7 +36,7 @@ export function HeroTerminal({ startDelayMs }: { startDelayMs: number }) {
         <span className="h-2.5 w-2.5 rounded-full bg-yellow-500/80" />
         <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80" />
         <span className="ml-2 font-mono text-[11px] text-fg-muted">
-          {productionSnapshot.system} — produção
+          {productionSnapshot.system} — {ui.heroTerminal.production}
         </span>
       </div>
 
@@ -67,7 +68,7 @@ export function HeroTerminal({ startDelayMs }: { startDelayMs: number }) {
               </motion.div>
             ))}
             <motion.div variants={reveal} className="flex items-baseline justify-between gap-3">
-              <dt className="text-fg-muted">em produção desde</dt>
+              <dt className="text-fg-muted">{ui.heroTerminal.since}</dt>
               <dd className="font-display text-lg font-semibold leading-none text-accent">
                 {productionSnapshot.since}
               </dd>

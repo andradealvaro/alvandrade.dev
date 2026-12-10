@@ -3,7 +3,8 @@
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { ArrowRight, Folder } from "lucide-react";
-import { howIWork, productionSnapshot, projects, type Project } from "@/data/resumeData";
+import type { Project } from "@/data/resumeData";
+import { useContent } from "@/i18n/locale-context";
 import { inViewOnce, reveal, stagger } from "@/lib/motion";
 import { CountUp } from "../count-up";
 import { ProjectModal } from "../project-modal";
@@ -37,12 +38,13 @@ function CardTop({ project }: { project: Project }) {
 function CardBottom({
   project,
   onOpen,
-  label = "Ver detalhes",
+  label,
 }: {
   project: Project;
   onOpen: () => void;
   label?: string;
 }) {
+  const { ui } = useContent();
   return (
     <div className="mt-auto flex items-center justify-between gap-3 pt-4">
       <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-fg-muted">
@@ -57,7 +59,7 @@ function CardBottom({
         onClick={onOpen}
         className="group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded font-mono text-xs font-medium text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
-        {label}
+        {label ?? ui.projects.details}
         <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-0.5" />
       </button>
     </div>
@@ -67,6 +69,7 @@ function CardBottom({
 function FeaturedProject({ project, onOpen }: { project: Project; onOpen: () => void }) {
   const statsRef = useRef<HTMLDivElement>(null);
   const statsVisible = useInView(statsRef, inViewOnce);
+  const { productionSnapshot, ui } = useContent();
 
   return (
     <motion.article
@@ -108,19 +111,20 @@ function FeaturedProject({ project, onOpen }: { project: Project; onOpen: () => 
         ))}
       </div>
 
-      <CardBottom project={project} onOpen={onOpen} label="Ver arquitetura & detalhes" />
+      <CardBottom project={project} onOpen={onOpen} label={ui.projects.featuredDetails} />
     </motion.article>
   );
 }
 
 export function Projects() {
   const [active, setActive] = useState<Project | null>(null);
+  const { projects, howIWork, ui } = useContent();
   const [featured, ...rest] = projects;
 
   return (
     <section id="projetos" className="border-b border-border">
       <div className="mx-auto max-w-4xl px-6 py-24">
-        <SectionHeading eyebrow="Trabalho" title="Projetos" />
+        <SectionHeading eyebrow={ui.projects.eyebrow} title={ui.projects.title} />
 
         <motion.div
           initial="hidden"
@@ -157,7 +161,7 @@ export function Projects() {
           </motion.div>
 
           <motion.p variants={reveal} className="max-w-2xl pt-4 text-sm leading-relaxed text-fg">
-            <span className="font-semibold">Como eu trabalho.</span>{" "}
+            <span className="font-semibold">{ui.projects.howIWork}</span>{" "}
             <span className="text-fg-muted">{howIWork}</span>
           </motion.p>
         </motion.div>

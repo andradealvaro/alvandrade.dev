@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { animate, useReducedMotion } from "framer-motion";
 import { EASE_OUT } from "@/lib/motion";
-
-const format = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
+import { useContent } from "@/i18n/locale-context";
 
 interface CountUpProps {
   value: number;
@@ -22,6 +21,11 @@ interface CountUpProps {
 export function CountUp({ value, start, duration = 1.4, delay = 0, className }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const reduce = useReducedMotion();
+  const { ui } = useContent();
+  const format = useMemo(
+    () => new Intl.NumberFormat(ui.htmlLang, { maximumFractionDigits: 0 }),
+    [ui.htmlLang],
+  );
 
   useEffect(() => {
     const el = ref.current;
@@ -42,7 +46,7 @@ export function CountUp({ value, start, duration = 1.4, delay = 0, className }: 
       controls.stop();
       el.textContent = format.format(value);
     };
-  }, [start, value, duration, delay, reduce]);
+  }, [start, value, duration, delay, reduce, format]);
 
   return (
     <span ref={ref} className={`tabular-nums ${className ?? ""}`}>

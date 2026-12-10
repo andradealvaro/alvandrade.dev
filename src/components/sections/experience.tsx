@@ -1,14 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { experience } from "@/data/resumeData";
+import { useContent } from "@/i18n/locale-context";
 import { SectionHeading } from "./section-heading";
 
 export function Experience() {
+  const { experience, ui } = useContent();
   return (
     <section id="experiencia" className="border-b border-border">
       <div className="mx-auto max-w-4xl px-6 py-24">
-        <SectionHeading eyebrow="Trajetória" title="Experiência profissional" />
+        <SectionHeading eyebrow={ui.experience.eyebrow} title={ui.experience.title} />
 
         <div className="mt-12 space-y-6">
           {experience.map((job, index) => (

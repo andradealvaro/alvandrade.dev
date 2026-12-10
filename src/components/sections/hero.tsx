@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowDown, Mail } from "lucide-react";
-import { personal } from "@/data/resumeData";
+import { useContent } from "@/i18n/locale-context";
 import { EASE_OUT, reveal, stagger } from "@/lib/motion";
 import { BOOT_REVEAL_DELAY_MS } from "../boot-sequence";
 import { HeroTerminal } from "./hero-terminal";
@@ -13,16 +13,10 @@ import { useTypewriter } from "../use-typewriter";
 // otherwise it'd finish invisibly underneath it.
 const REVEAL_S = BOOT_REVEAL_DELAY_MS / 1000;
 
-const ROLES = [
-  ">_ Engenharia de Computação",
-  ">_ Desenvolvimento full-stack",
-  ">_ Tecnologia da Informação",
-  ">_ :)",
-];
-
 export function Hero() {
+  const { personal, ui } = useContent();
   const role = useTypewriter({
-    words: ROLES,
+    words: ui.hero.roles,
     loop: true,
     pauseDuration: 1400,
     startDelayMs: BOOT_REVEAL_DELAY_MS + 500,
@@ -88,7 +82,7 @@ export function Hero() {
               href="#projetos"
               className="group inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-accent-fg transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              Ver projetos
+              {ui.hero.viewProjects}
               <ArrowDown
                 size={15}
                 className="transition-transform duration-300 group-hover:translate-y-0.5"
@@ -101,7 +95,7 @@ export function Hero() {
               className="inline-flex items-center gap-2 rounded-md border border-border px-5 py-2.5 text-sm font-medium text-fg transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <Mail size={15} />
-              Entrar em contato
+              {ui.hero.contact}
             </motion.a>
           </motion.div>
 

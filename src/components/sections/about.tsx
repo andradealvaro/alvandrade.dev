@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { aboutLayers, aboutLead } from "@/data/resumeData";
+import { useContent } from "@/i18n/locale-context";
 import { EASE_OUT, inViewOnce, reveal, stagger } from "@/lib/motion";
 import { SectionHeading } from "./section-heading";
 
@@ -10,10 +10,11 @@ const ROW_STEP = 0.12;
 // The work as one stack, built from the network up to the screen. A single
 // rail draws down through the layers as they land, then stays still.
 export function About() {
+  const { aboutLayers, aboutLead, ui } = useContent();
   return (
     <section id="sobre" className="border-b border-border">
       <div className="mx-auto max-w-4xl px-6 py-24">
-        <SectionHeading eyebrow="Perfil" title="Sobre" />
+        <SectionHeading eyebrow={ui.about.eyebrow} title={ui.about.title} />
 
         <motion.div
           initial="hidden"
@@ -43,7 +44,7 @@ export function About() {
               className="absolute bottom-10 left-[5px] top-10 w-px origin-top bg-gradient-to-b from-accent/70 via-accent/40 to-accent/15"
             />
 
-            <motion.ol variants={stagger(ROW_STEP, 0.1)} aria-label="Camadas em que trabalho">
+            <motion.ol variants={stagger(ROW_STEP, 0.1)} aria-label={ui.about.layersLabel}>
               {aboutLayers.map((layer) => (
                 <motion.li
                   key={layer.key}

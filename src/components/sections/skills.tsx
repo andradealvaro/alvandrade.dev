@@ -2,24 +2,24 @@
 
 import { Fragment } from "react";
 import { motion } from "framer-motion";
-import { skills } from "@/data/resumeData";
+import { useContent } from "@/i18n/locale-context";
 import { DOWNLOAD_DISABLED, DownloadPdfButton } from "../download-pdf-button";
 
 export function Skills() {
+  const { skills, ui } = useContent();
   return (
     <section className="border-b border-border">
       <div className="mx-auto max-w-4xl px-6 py-24">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           <div className={DOWNLOAD_DISABLED ? "lg:col-span-12" : "lg:col-span-7"}>
             <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-emerald-400">
-              <span>■</span> Toolkit
+              <span>■</span> {ui.skills.eyebrow}
             </p>
             <h2 className="mt-3 font-display text-2xl font-bold text-fg">
-              Tech Stack
+              {ui.skills.title}
             </h2>
             <p className="mt-2 max-w-md text-sm text-fg-muted">
-              Visão geral das tecnologias e ferramentas com as quais desenvolvo
-              diariamente.
+              {ui.skills.intro}
             </p>
 
             <div className="mt-8">

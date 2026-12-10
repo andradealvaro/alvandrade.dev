@@ -4,13 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import {
-  fortinetTrack,
-  ciscoCourses,
-  courses,
-  coursesInProgress,
-  type Course,
-} from "@/data/resumeData";
+import type { Course } from "@/data/resumeData";
+import { useContent } from "@/i18n/locale-context";
 import { EASE_OUT, inViewOnce, reveal, stagger } from "@/lib/motion";
 import { useTilt } from "../use-tilt";
 import { AcademyCourseCard } from "./academy-course-card";
@@ -21,15 +16,16 @@ const BADGE_W = 1200;
 const BADGE_H = 819;
 
 function VerifyLink({ course, compact = false }: { course: Course; compact?: boolean }) {
+  const { ui } = useContent();
   return (
     <a
       href={course.verifyUrl}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Verificar o selo ${course.name} na Claude Academy`}
+      aria-label={ui.courses.verifyAria(course.name)}
       className="group inline-flex items-center gap-1 rounded font-mono text-xs font-medium text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
     >
-      {compact ? "Verificar" : "Verificar selo"}
+      {compact ? ui.courses.verify : ui.courses.verifyBadge}
       <ArrowUpRight
         size={13}
         className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -41,6 +37,7 @@ function VerifyLink({ course, compact = false }: { course: Course; compact?: boo
 // Large badge that leans slightly toward the pointer, like a card in hand.
 function BadgePreview({ course }: { course: Course }) {
   const tilt = useTilt();
+  const { ui } = useContent();
 
   return (
     <div className="[perspective:1100px]" {...tilt.handlers}>
@@ -59,7 +56,7 @@ function BadgePreview({ course }: { course: Course }) {
           >
             <Image
               src={course.image}
-              alt={`Selo de conclusão do curso ${course.name}, Claude Academy, emitido em ${course.date}`}
+              alt={ui.courses.claudeBadgeAlt(course.name, course.date)}
               width={BADGE_W}
               height={BADGE_H}
               sizes="(min-width: 768px) 440px, 100vw"
@@ -73,7 +70,10 @@ function BadgePreview({ course }: { course: Course }) {
 }
 
 function DesktopGallery() {
-  const [selected, setSelected] = useState(courses[0]);
+  const { courses, ui } = useContent();
+  const [selectedSlug, setSelectedSlug] = useState(courses[0].slug);
+  const selected = courses.find((c) => c.slug === selectedSlug) ?? courses[0];
+  const setSelected = (course: Course) => setSelectedSlug(course.slug);
 
   return (
     <div className="hidden grid-cols-[1.05fr_1fr] items-start gap-10 md:grid">
@@ -99,7 +99,7 @@ function DesktopGallery() {
         </div>
       </motion.div>
 
-      <motion.ul variants={stagger(0.06)} className="space-y-1" aria-label="Cursos concluídos">
+      <motion.ul variants={stagger(0.06)} className="space-y-1" aria-label={ui.courses.completed}>
         {courses.map((course) => {
           const isActive = course.slug === selected.slug;
           return (
@@ -152,17 +152,18 @@ function DesktopGallery() {
 }
 
 function MobileCarousel() {
+  const { courses, ui } = useContent();
   return (
     <motion.ul
       variants={stagger(0.07)}
-      aria-label="Cursos concluídos"
+      aria-label={ui.courses.completed}
       className="custom-scrollbar -mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-4 md:hidden"
     >
       {courses.map((course) => (
         <motion.li key={course.slug} variants={reveal} className="w-[80%] shrink-0 snap-start">
           <Image
             src={course.image}
-            alt={`Selo de conclusão do curso ${course.name}, Claude Academy, emitido em ${course.date}`}
+            alt={ui.courses.claudeBadgeAlt(course.name, course.date)}
             width={BADGE_W}
             height={BADGE_H}
             sizes="80vw"
@@ -181,10 +182,11 @@ function MobileCarousel() {
 }
 
 export function Courses() {
+  const { fortinetTrack, ciscoCourses, coursesInProgress, ui } = useContent();
   return (
     <section id="cursos" className="border-b border-border">
       <div className="mx-auto max-w-4xl px-6 py-24">
-        <SectionHeading eyebrow="Aprendizado" title="Certificações e cursos" />
+        <SectionHeading eyebrow={ui.courses.eyebrow} title={ui.courses.title} />
 
         <motion.div
           initial="hidden"
@@ -204,7 +206,7 @@ export function Courses() {
           className="mt-16"
         >
           <motion.h3 variants={reveal} className="mb-6 font-display text-lg font-semibold text-fg">
-            Cursos da Cisco Networking Academy
+            {ui.courses.ciscoHeading}
           </motion.h3>
           <div className="space-y-6">
             {ciscoCourses.map((course) => (
@@ -221,7 +223,7 @@ export function Courses() {
           className="mt-16"
         >
           <motion.h3 variants={reveal} className="mb-6 font-display text-lg font-semibold text-fg">
-            Cursos da Claude Academy
+            {ui.courses.claudeHeading}
           </motion.h3>
           <DesktopGallery />
           <MobileCarousel />
@@ -235,10 +237,10 @@ export function Courses() {
               <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
             </span>
             <p>
-              Em andamento:{" "}
+              {ui.courses.inProgress}{" "}
               {coursesInProgress.map((item, i) => (
                 <span key={item}>
-                  {i > 0 && (i === coursesInProgress.length - 1 ? " e " : ", ")}
+                  {i > 0 && (i === coursesInProgress.length - 1 ? ui.courses.and : ", ")}
                   <span className="text-fg">{item}</span>
                 </span>
               ))}
