@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUp } from "lucide-react";
 import { useContent } from "@/i18n/locale-context";
 import { SectionHeading } from "./section-heading";
 
@@ -31,41 +30,29 @@ export function Education() {
                   {item.period}
                 </p>
 
-                {item.coursework && item.coursework.length > 0 && (
-                  <div className="mt-5 border-t border-border pt-4">
-                    <h4 className="text-xs font-semibold text-fg">
-                      {ui.education.coursework}
-                    </h4>
-                    <ul className="mt-2.5 flex flex-wrap gap-2">
-                      {item.coursework.map((subject) => (
-                        <li
-                          key={subject}
-                          className="rounded-md border border-border bg-bg-subtle px-2.5 py-1 font-mono text-[11px] text-fg-muted"
-                        >
-                          {subject}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {item.extension && (
-                  <div className="mt-4 border-t border-border pt-4">
-                    <h4 className="text-xs font-semibold text-fg">
-                      {ui.education.extension}
-                    </h4>
-                    <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">
-                      <span className="font-medium text-fg">{item.extension.name}.</span>{" "}
-                      {item.extension.description}
-                    </p>
-                    <a
-                      href={item.extension.href}
-                      className="mt-2 inline-flex items-center gap-1 font-mono text-xs text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                    >
-                      {ui.education.seeProject}
-                      <ArrowUp size={13} aria-hidden />
-                    </a>
-                  </div>
+                {(!!item.coursework?.length || !!item.extension) && (
+                  <dl className="mt-4 space-y-1.5 text-sm leading-relaxed text-fg-muted">
+                    {item.coursework && item.coursework.length > 0 && (
+                      <div>
+                        <dt className="inline font-medium text-fg">{ui.education.coursework}: </dt>
+                        <dd className="inline">{item.coursework.join(", ")}.</dd>
+                      </div>
+                    )}
+                    {item.extension && (
+                      <div>
+                        <dt className="inline font-medium text-fg">{ui.education.extension}: </dt>
+                        <dd className="inline">
+                          <a
+                            href={item.extension.href}
+                            className="text-fg underline decoration-accent/50 underline-offset-2 transition-colors hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                          >
+                            {item.extension.name}
+                          </a>
+                          . {item.extension.description}
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
                 )}
               </motion.div>
             ))}
@@ -83,11 +70,11 @@ export function Education() {
             </h3>
             <ul className="mt-4 space-y-2.5">
               {languages.map((lang) => (
-                <li key={lang.name} className="flex items-center justify-between">
+                <li key={lang.name} className="flex items-center justify-between gap-3">
                   <span className="font-mono text-xs uppercase text-slate-700 dark:text-slate-300">
                     {lang.name}
                   </span>
-                  <span className="rounded border border-emerald-500/20 bg-emerald-500/10 px-2 py-1 font-mono text-xs text-emerald-700 dark:text-emerald-400">
+                  <span className="w-24 shrink-0 rounded border border-emerald-500/20 bg-emerald-500/10 px-2 py-1 text-center font-mono text-xs text-emerald-700 dark:text-emerald-400">
                     {lang.level.toUpperCase()}
                   </span>
                 </li>

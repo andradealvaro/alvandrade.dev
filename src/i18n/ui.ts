@@ -64,9 +64,8 @@ export const uiPt = {
   education: {
     eyebrow: "Formação",
     title: "Formação acadêmica",
-    coursework: "Disciplinas em destaque",
+    coursework: "Disciplinas",
     extension: "Extensão",
-    seeProject: "ver o projeto",
     languages: "Idiomas",
   },
   courses: {
@@ -180,9 +179,8 @@ export const uiEn: Ui = {
   education: {
     eyebrow: "Education",
     title: "Education",
-    coursework: "Selected coursework",
+    coursework: "Coursework",
     extension: "Extension project",
-    seeProject: "see the project",
     languages: "Languages",
   },
   courses: {

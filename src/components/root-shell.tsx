@@ -27,8 +27,11 @@ const jetbrainsMono = JetBrains_Mono({
 
 // Runs before paint so a saved "light" preference never flashes dark first.
 // Dark is the default and needs no script: it's already the base CSS.
+// Also opens every visit at the top: the boot screen replays on each load, and
+// a restored scroll position made the page appear mid-way (e.g. at "Sobre").
 const THEME_SCRIPT =
-  "try{if(localStorage.getItem('resume-theme')==='light'){document.documentElement.setAttribute('data-theme','light')}}catch(e){}";
+  "try{if(localStorage.getItem('resume-theme')==='light'){document.documentElement.setAttribute('data-theme','light')}}catch(e){}" +
+  "try{if('scrollRestoration' in history){history.scrollRestoration='manual'}}catch(e){}";
 
 // The <html> document shared by every language. Each language is its own root
 // layout so the page is served with the right lang attribute from the server.
