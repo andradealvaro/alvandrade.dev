@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, FileText } from "lucide-react";
 import type { Course } from "@/data/resumeData";
 import { useContent } from "@/i18n/locale-context";
 import { EASE_OUT, inViewOnce, reveal, stagger } from "@/lib/motion";
@@ -182,7 +182,7 @@ function MobileCarousel() {
 }
 
 export function Courses() {
-  const { fortinetTrack, ciscoCourses, coursesInProgress, ui } = useContent();
+  const { fortinetTrack, fortinetCourses, ciscoCourses, coursesInProgress, ui } = useContent();
   return (
     <section id="cursos" className="border-b border-border">
       <div className="mx-auto max-w-4xl px-6 py-24">
@@ -196,6 +196,46 @@ export function Courses() {
           className="mt-10"
         >
           <CertificationFeature track={fortinetTrack} />
+        </motion.div>
+
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={inViewOnce}
+          variants={stagger(0.08)}
+          className="mt-16"
+        >
+          <motion.h3 variants={reveal} className="mb-6 font-display text-lg font-semibold text-fg">
+            {ui.courses.fortinetHeading}
+          </motion.h3>
+          <ul className="space-y-4">
+            {fortinetCourses.map((course) => (
+              <motion.li
+                key={course.slug}
+                variants={reveal}
+                className="rounded-2xl border border-border bg-panel p-6"
+              >
+                <h4 className="font-display text-lg font-semibold text-fg">{course.name}</h4>
+                <p className="mt-1 text-sm font-medium text-fg-muted">{course.issuer}</p>
+                <p className="mt-1 font-mono text-xs text-fg-muted">
+                  {course.earnedOn} · {ui.academyCard.hours(course.hours)}
+                </p>
+                <p className="mt-3 max-w-prose text-sm leading-relaxed text-fg-muted">
+                  {course.description}
+                </p>
+                <a
+                  href={course.certificateUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={ui.certification.openCertificate(course.name, course.issuer)}
+                  className="mt-4 inline-flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-fg transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  <FileText size={13} />
+                  {ui.academyCard.certificatePdf}
+                </a>
+              </motion.li>
+            ))}
+          </ul>
         </motion.div>
 
         <motion.div

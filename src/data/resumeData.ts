@@ -485,6 +485,30 @@ export const fortinetTrack: CertificationTrack = {
   ],
 };
 
+// Course completed without an exam or badge, proven by a completion letter.
+export interface FortinetCourse {
+  slug: string;
+  name: string;
+  issuer: string;
+  description: string;
+  hours: number;
+  earnedOn: string;
+  certificateUrl: string;
+}
+
+export const fortinetCourses: FortinetCourse[] = [
+  {
+    slug: "fortios-8-administrator",
+    name: "FortiOS 8.0 Administrator",
+    issuer: "Fortinet Training Institute",
+    description:
+      "Curso de administração do FortiOS 8.0, com declaração de conclusão da Fortinet para créditos de educação continuada (CPE) do ISC2. Não é a certificação NSE 4, que depende de prova.",
+    hours: 13,
+    earnedOn: "dez 2026",
+    certificateUrl: "/certificados/fortinet-fortios-8-administrator-certificado.pdf",
+  },
+];
+
 export interface AcademyCourse {
   slug: string;
   name: string;

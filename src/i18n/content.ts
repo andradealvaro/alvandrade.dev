@@ -24,6 +24,7 @@ export interface Content {
   howIWork: string;
   courses: pt.Course[];
   fortinetTrack: pt.CertificationTrack;
+  fortinetCourses: pt.FortinetCourse[];
   ciscoCourses: pt.AcademyCourse[];
   coursesInProgress: string[];
 }
@@ -41,6 +42,7 @@ const pick = (data: typeof pt | typeof en) => ({
   howIWork: data.howIWork,
   courses: data.courses,
   fortinetTrack: data.fortinetTrack,
+  fortinetCourses: data.fortinetCourses,
   ciscoCourses: data.ciscoCourses,
   coursesInProgress: data.coursesInProgress,
 });

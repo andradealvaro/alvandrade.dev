@@ -7,6 +7,7 @@ import type {
   CertificationTrack,
   Course,
   Education,
+  FortinetCourse,
   Experience,
   Language,
   PersonalInfo,
@@ -310,6 +311,13 @@ export const fortinetTrack: CertificationTrack = {
     validUntil: "Dec 2028",
   })),
 };
+
+export const fortinetCourses: FortinetCourse[] = pt.fortinetCourses.map((c) => ({
+  ...c,
+  description:
+    "FortiOS 8.0 administration course, with a Fortinet completion letter for ISC2 continuing professional education (CPE) credit. It is not the NSE 4 certification, which requires an exam.",
+  earnedOn: "Dec 2026",
+}));
 
 const ciscoText: Record<string, Pick<AcademyCourse, "description" | "earnedOn" | "modules">> = {
   "cisco-linux-essentials": {

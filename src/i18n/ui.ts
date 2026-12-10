@@ -71,6 +71,7 @@ export const uiPt = {
   courses: {
     eyebrow: "Aprendizado",
     title: "Certificações e cursos",
+    fortinetHeading: "Cursos da Fortinet",
     ciscoHeading: "Cursos da Cisco Networking Academy",
     claudeHeading: "Cursos da Claude Academy",
     completed: "Cursos concluídos",
@@ -186,6 +187,7 @@ export const uiEn: Ui = {
   courses: {
     eyebrow: "Learning",
     title: "Certifications and courses",
+    fortinetHeading: "Fortinet courses",
     ciscoHeading: "Cisco Networking Academy courses",
     claudeHeading: "Claude Academy courses",
     completed: "Completed courses",
