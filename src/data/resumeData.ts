@@ -94,7 +94,7 @@ export const personal: PersonalInfo = {
 export const skills: SkillCategory[] = [
   {
     category: "Languages",
-    items: ["TypeScript", "JavaScript", "Python", "SQL", "MATLAB"],
+    items: ["TypeScript", "JavaScript", "Python", "SQL", "MATLAB", "C"],
   },
   {
     category: "Frontend",
