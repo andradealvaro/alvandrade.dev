@@ -54,6 +54,19 @@ export function AcademyCourseCard({ course }: { course: AcademyCourse }) {
             {course.description}
           </p>
 
+          {course.modules && (
+            <div className="mt-5">
+              <p className="text-xs font-semibold text-fg">Módulos do curso</p>
+              <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-relaxed text-fg-muted marker:text-accent sm:columns-2 sm:gap-x-8">
+                {course.modules.map((m) => (
+                  <li key={m} className="break-inside-avoid">
+                    {m}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
             <a
               href={course.certificateUrl}

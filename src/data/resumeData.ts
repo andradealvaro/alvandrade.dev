@@ -470,6 +470,8 @@ export interface AcademyCourse {
   earnedOn: string;
   // Skills the course covers, as the issuer lists them on the badge.
   skills: string[];
+  // Course modules, in order; the hours above are for the whole course.
+  modules?: string[];
   certificateUrl: string;
   // Public verification link (Credly), when the issuer provides one.
   verifyUrl?: string;
@@ -522,6 +524,17 @@ export const ciscoCourses: AcademyCourse[] = [
       "Vulnerability Scanning",
       "Ethical Hacking",
       "Vulnerability Assessment",
+    ],
+    modules: [
+      "Introdução ao Hacking Ético e Testes de Penetração",
+      "Planejamento e escopo de uma avaliação de teste de penetração",
+      "Coleta de informações e varredura de vulnerabilidades",
+      "Exploração de redes com fio e sem fio",
+      "Exploração de vulnerabilidades baseadas em aplicações",
+      "Segurança de nuvem, móvel e IoT",
+      "Execução de técnicas de pós-exploração",
+      "Ferramentas e análise de código",
+      "Relatórios e comunicação",
     ],
     certificateUrl: "/certificados/cisco-ethical-hacker-certificado.pdf",
     verifyUrl:
