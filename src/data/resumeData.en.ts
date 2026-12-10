@@ -315,7 +315,7 @@ export const fortinetTrack: CertificationTrack = {
 export const fortinetCourses: FortinetCourse[] = pt.fortinetCourses.map((c) => ({
   ...c,
   description:
-    "FortiOS 8.0 administration course, with a Fortinet completion letter for ISC2 continuing professional education (CPE) credit. It is not the NSE 4 certification, which requires an exam.",
+    "FortiOS 8.0 administration course, with a Fortinet completion letter for ISC2 continuing professional education (CPE) credit.",
   earnedOn: "Dec 2026",
 }));
 

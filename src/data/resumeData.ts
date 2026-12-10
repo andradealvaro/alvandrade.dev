@@ -502,7 +502,7 @@ export const fortinetCourses: FortinetCourse[] = [
     name: "FortiOS 8.0 Administrator",
     issuer: "Fortinet Training Institute",
     description:
-      "Curso de administração do FortiOS 8.0, com declaração de conclusão da Fortinet para créditos de educação continuada (CPE) do ISC2. Não é a certificação NSE 4, que depende de prova.",
+      "Curso de administração do FortiOS 8.0, com declaração de conclusão da Fortinet para créditos de educação continuada (CPE) do ISC2.",
     hours: 13,
     earnedOn: "dez 2026",
     certificateUrl: "/certificados/fortinet-fortios-8-administrator-certificado.pdf",
