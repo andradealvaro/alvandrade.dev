@@ -85,6 +85,7 @@ export function AcademyCourseCard({ course }: { course: AcademyCourse }) {
                 href={course.verifyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={ui.certification.verifyBadge(course.name)}
                 className="group inline-flex items-center gap-1 rounded text-xs font-medium text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               >
                 {ui.academyCard.verifyCredly}

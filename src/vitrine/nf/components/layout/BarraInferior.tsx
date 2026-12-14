@@ -1,73 +1,53 @@
-'use client';
 import React from 'react';
 import { Building2, Home, Inbox, Menu, ScanLine, type LucideIcon } from 'lucide-react';
-import { vibrar } from '@/vitrine/nf/lib/utils/haptico';
 
-// Vitrine: mesma barra de baixo do Solidum NF (desenho, pílula, pulinho do ícone), sem login nem rotas.
-// Só a aba "Obras" está ativa; tocar nas outras chama `aoTocar` (a vitrine avisa que aquela tela não está aqui).
+// Vitrine: mesmo desenho da barra de baixo do Solidum NF (pílula da aba ativa, botão de escanear
+// saltado), só como imagem: sem rotas e sem toque. Fica no fluxo da página (não fixa) e traz o
+// indicador de início do iPhone embaixo, para a moldura parecer um celular de verdade.
 
 interface Aba { id: string; rotulo: string; icone: LucideIcon }
-const ABAS_ESQUERDA: Aba[] = [
+const ESQUERDA: Aba[] = [
   { id: 'inicio', rotulo: 'Início', icone: Home },
   { id: 'obras', rotulo: 'Obras', icone: Building2 },
 ];
-const CENTRAL: Aba = { id: 'central', rotulo: 'Central', icone: Inbox };
+const DIREITA: Aba[] = [
+  { id: 'central', rotulo: 'Central', icone: Inbox },
+  { id: 'mais', rotulo: 'Mais', icone: Menu },
+];
 
-const ITEM = 'relative flex-1 min-w-0 flex flex-col items-center justify-center gap-1 h-full text-[11px] active:opacity-70';
+const ITEM = 'relative flex-1 min-w-0 flex flex-col items-center justify-center gap-1 h-full text-[11px]';
 
-function IconeAba({ icone: Icone, ativa }: { icone: LucideIcon; ativa: boolean }) {
+function Item({ aba, ativa }: { aba: Aba; ativa: boolean }) {
+  const Icone = aba.icone;
   return (
-    <span className="relative inline-flex items-center justify-center w-14 h-8">
-      {ativa && <span aria-hidden className="aba-pilula absolute inset-0 rounded-full bg-[var(--accent-soft)]" />}
-      <Icone key={ativa ? 'ativa' : 'inativa'} className={`relative w-[22px] h-[22px] ${ativa ? 'aba-icone-ativo' : ''}`} strokeWidth={ativa ? 2.1 : 1.75} />
+    <span className={`${ITEM} ${ativa ? 'font-semibold text-[var(--accent)]' : 'font-medium text-[var(--ink-faint)]'}`}>
+      <span className="relative inline-flex items-center justify-center w-14 h-8">
+        {ativa && <span aria-hidden className="absolute inset-0 rounded-full bg-[var(--accent-soft)]" />}
+        <Icone className="relative w-[22px] h-[22px]" strokeWidth={ativa ? 2.1 : 1.75} />
+      </span>
+      {aba.rotulo}
     </span>
   );
 }
 
-export default function BarraInferior({ ativa = 'obras', aoTocar }: { ativa?: string; aoTocar?: (rotulo: string) => void }) {
-  const item = (aba: Aba) => {
-    const eAtiva = aba.id === ativa;
-    return (
-      <button
-        key={aba.id}
-        type="button"
-        aria-current={eAtiva ? 'page' : undefined}
-        onClick={() => { vibrar('toque'); if (eAtiva) window.scrollTo({ top: 0, behavior: 'smooth' }); else aoTocar?.(aba.rotulo); }}
-        className={`${ITEM} ${eAtiva ? 'font-semibold text-[var(--accent)]' : 'font-medium text-[var(--ink-faint)]'}`}
-      >
-        <IconeAba icone={aba.icone} ativa={eAtiva} />
-        {aba.rotulo}
-      </button>
-    );
-  };
-
+export default function BarraInferior({ ativa = 'inicio' }: { ativa?: string }) {
   return (
     <nav
-      aria-label="Navegação principal"
-      className="barra-inferior md:hidden fixed inset-x-0 bottom-0 z-[35] bg-[var(--surface)] backdrop-blur-xl border-t border-[var(--border)] shadow-[0_-4px_20px_rgba(16,24,64,0.06)]"
-      style={{ paddingBottom: 'env(safe-area-inset-bottom)', backgroundColor: 'color-mix(in srgb, var(--surface) 90%, transparent)' }}
+      aria-hidden
+      className="relative z-10 shrink-0 border-t border-[var(--border)] shadow-[0_-4px_20px_rgba(16,24,64,0.06)]"
+      style={{ backgroundColor: 'color-mix(in srgb, var(--surface) 94%, transparent)' }}
     >
       <div className="relative flex items-stretch h-[64px]">
-        {ABAS_ESQUERDA.map(item)}
-        <div className="flex-1 min-w-0 flex justify-center">
-          <button
-            type="button"
-            onClick={() => { vibrar('toque'); aoTocar?.('Escanear'); }}
-            aria-label="Escanear nota"
-            className="botao-escanear -mt-6 w-[60px] h-[60px] rounded-full bg-[var(--accent)] text-[var(--accent-ink)] inline-flex items-center justify-center ring-4 ring-[var(--surface)] shadow-[0_8px_22px_rgba(54,84,246,0.4)] active:shadow-[0_3px_10px_rgba(54,84,246,0.35)]"
-          >
+        {ESQUERDA.map(a => <Item key={a.id} aba={a} ativa={a.id === ativa} />)}
+        <span className="flex-1 min-w-0 flex justify-center">
+          <span className="-mt-6 w-[60px] h-[60px] rounded-full bg-[var(--accent)] text-[var(--accent-ink)] inline-flex items-center justify-center ring-4 ring-[var(--surface)] shadow-[0_8px_22px_rgba(54,84,246,0.4)]">
             <ScanLine className="w-7 h-7" strokeWidth={2} />
-          </button>
-        </div>
-        {item(CENTRAL)}
-        <button
-          type="button"
-          onClick={() => { vibrar('toque'); aoTocar?.('Mais'); }}
-          className={`${ITEM} font-medium text-[var(--ink-faint)]`}
-        >
-          <IconeAba icone={Menu} ativa={false} />
-          Mais
-        </button>
+          </span>
+        </span>
+        {DIREITA.map(a => <Item key={a.id} aba={a} ativa={a.id === ativa} />)}
+      </div>
+      <div className="h-[30px] flex items-start justify-center pt-[14px]">
+        <span className="block w-[134px] h-[5px] rounded-full bg-[var(--ink)] opacity-90" />
       </div>
     </nav>
   );

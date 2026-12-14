@@ -1,42 +1,66 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useContent } from "@/i18n/locale-context";
 import { reveal } from "@/lib/motion";
 
-// Vitrine do Solidum NF: dois iframes com os componentes reais do sistema (rotas /vitrine/nf/*),
-// sem banco e com dados fictícios. O celular avisa qual nota foi tocada; o computador a mostra.
+// Prévia do Solidum NF: a tela inicial do computador e a do celular, desenhadas no tamanho real
+// (rotas /vitrine/nf/*, sem banco, dados fictícios) e reduzidas por inteiro para caber nas molduras.
+// São imagens vivas: sem rolagem nem toque dentro delas; só o tema acompanha o do site.
 
-const LARGURA_DESKTOP = 860; // largura em que a nota é desenhada antes de ser reduzida para caber
-const CELULAR = { largura: 390, altura: 844, escala: 0.74 };
-const NOTA_INICIAL = "demo-2";
-
-type Mensagem = { tipo: string; id?: string; numero?: string; escuro?: boolean };
+const COMPUTADOR = { largura: 1280, altura: 700 };
+const CELULAR = { largura: 390, altura: 844 };
 
 function temaEscuro() {
   return document.documentElement.getAttribute("data-theme") !== "light";
 }
 
+/** Desenha a página do iframe no tamanho nativo e a reduz para a largura disponível. */
+function Tela({ src, largura, altura }: { src: string; largura: number; altura: number }) {
+  const caixaRef = useRef<HTMLDivElement>(null);
+  const [escala, setEscala] = useState<number | null>(null);
+
+  useEffect(() => {
+    const el = caixaRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setEscala(e.contentRect.width / largura));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [largura]);
+
+  return (
+    <div ref={caixaRef} className="relative w-full overflow-hidden" style={{ aspectRatio: `${largura} / ${altura}` }}>
+      {escala !== null && (
+        <iframe
+          src={src}
+          title=""
+          aria-hidden
+          tabIndex={-1}
+          loading="lazy"
+          scrolling="no"
+          className="pointer-events-none absolute left-0 top-0 origin-top-left border-0"
+          style={{ width: largura, height: altura, transform: `scale(${escala})` }}
+        />
+      )}
+    </div>
+  );
+}
+
 export function NfShowcase() {
   const { ui } = useContent();
   const t = ui.showcase;
-  const celularRef = useRef<HTMLIFrameElement>(null);
-  const desktopRef = useRef<HTMLIFrameElement>(null);
-  const molduraRef = useRef<HTMLDivElement>(null);
-  const [escala, setEscala] = useState(0.8);
+  const palcoRef = useRef<HTMLDivElement>(null);
   const [tema, setTema] = useState<"claro" | "escuro" | null>(null);
-  const [notaAberta, setNotaAberta] = useState<string | null>(null);
-  const janelaRef = useRef<HTMLDivElement>(null);
 
-  // Tema: os iframes nascem no tema do site e acompanham a troca sem recarregar.
+  // As telas nascem no tema do site e acompanham a troca sem recarregar.
   useEffect(() => {
     const aplicar = () => {
       const escuro = temaEscuro();
       setTema((atual) => atual ?? (escuro ? "escuro" : "claro"));
-      for (const f of [celularRef.current, desktopRef.current]) {
-        f?.contentWindow?.postMessage({ tipo: "vitrine-tema", escuro }, window.location.origin);
-      }
+      palcoRef.current?.querySelectorAll("iframe").forEach((f) =>
+        f.contentWindow?.postMessage({ tipo: "vitrine-tema", escuro }, window.location.origin),
+      );
     };
     aplicar();
     const obs = new MutationObserver(aplicar);
@@ -44,104 +68,50 @@ export function NfShowcase() {
     return () => obs.disconnect();
   }, []);
 
-  // A nota é desenhada larga (como no computador) e reduzida para caber na moldura.
-  useEffect(() => {
-    const el = molduraRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([e]) => setEscala(Math.min(1, e.contentRect.width / LARGURA_DESKTOP)));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  const abrirNoDesktop = useCallback((id: string) => {
-    desktopRef.current?.contentWindow?.postMessage({ tipo: "vitrine-abrir-nota", id }, window.location.origin);
-    // Acende a moldura do computador (sem remontar: remontar recarregaria o iframe).
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      janelaRef.current?.animate(
-        [{ boxShadow: "0 0 0 3px var(--accent)" }, { boxShadow: "0 0 0 3px transparent" }],
-        { duration: 1200, easing: "ease-out" },
-      );
-    }
-    // Em tela estreita o computador fica embaixo do celular: leva a pessoa até ele.
-    if (window.matchMedia("(max-width: 1023px)").matches) {
-      molduraRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-  }, []);
-
-  useEffect(() => {
-    const ouvir = (e: MessageEvent<Mensagem>) => {
-      if (e.origin !== window.location.origin || !e.data || typeof e.data.tipo !== "string") return;
-      if (e.data.tipo === "vitrine-abrir-nota" && e.source === celularRef.current?.contentWindow && e.data.id) {
-        abrirNoDesktop(e.data.id);
-      }
-      if (e.data.tipo === "vitrine-nota-mudou" && e.source === desktopRef.current?.contentWindow && e.data.numero) {
-        setNotaAberta(e.data.numero);
-      }
-    };
-    window.addEventListener("message", ouvir);
-    return () => window.removeEventListener("message", ouvir);
-  }, [abrirNoDesktop]);
-
-  const sufixoTema = tema === "escuro" ? "&tema=escuro" : "";
+  const query = tema === "escuro" ? "?tema=escuro" : "";
 
   return (
-    <motion.div variants={reveal} className="pt-10">
-      <h3 className="font-display text-xl font-semibold tracking-tight text-fg">{t.title}</h3>
-      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-fg-muted">{t.intro}</p>
-      {t.interfaceLanguage && <p className="mt-1 max-w-2xl text-sm leading-relaxed text-fg-muted">{t.interfaceLanguage}</p>}
+    <motion.div variants={reveal} className="pt-12">
+      <h3 className="font-display text-xl font-semibold tracking-tight text-fg">
+        {t.title}
+        <span aria-hidden className="text-accent">*</span>
+      </h3>
+      <p className="mt-2 max-w-2xl text-xs leading-relaxed text-fg-muted">
+        <span aria-hidden className="text-accent">* </span>
+        {t.disclaimer}
+      </p>
 
-      <div className="mt-8 flex flex-col items-center gap-10 lg:relative lg:-mx-16 lg:block lg:pb-6 lg:pr-[250px]">
+      <div ref={palcoRef} role="img" aria-label={t.label} className="relative mt-10 pb-4 md:pb-12 lg:-mx-16">
         {/* Computador */}
-        <figure className="order-2 w-full lg:order-none">
-          <div ref={janelaRef} className="overflow-hidden rounded-xl border border-border bg-panel shadow-2xl shadow-black/20">
-            <div className="flex h-9 items-center gap-3 border-b border-border px-4">
-              <span aria-hidden className="flex gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-fg-muted/30" />
-                <span className="h-2.5 w-2.5 rounded-full bg-fg-muted/30" />
-                <span className="h-2.5 w-2.5 rounded-full bg-fg-muted/30" />
-              </span>
-              <span className="truncate text-xs text-fg-muted">
-                Solidum NF{notaAberta ? ` / NF ${notaAberta}` : ""}
-              </span>
-            </div>
-            <div ref={molduraRef} className="relative h-[420px] overflow-hidden bg-white sm:h-[520px] lg:h-[600px]">
-              {tema && (
-                <iframe
-                  ref={desktopRef}
-                  title={t.desktopFrame}
-                  src={`/vitrine/nf/nota?n=${NOTA_INICIAL}${sufixoTema}`}
-                  loading="lazy"
-                  className="absolute left-0 top-0 origin-top-left border-0"
-                  style={{ width: LARGURA_DESKTOP, height: `${100 / escala}%`, transform: `scale(${escala})` }}
-                />
-              )}
-            </div>
+        <div className="relative overflow-hidden rounded-xl border border-border bg-panel shadow-2xl shadow-black/25 md:w-[82%]">
+          <div className="flex h-8 items-center gap-3 border-b border-border px-3.5">
+            <span aria-hidden className="flex gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/80" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/80" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/80" />
+            </span>
+            <span className="mx-auto -translate-x-6 rounded-md bg-fg-muted/10 px-4 py-0.5 text-[11px] sm:px-8 text-fg-muted">
+              Solidum NF
+            </span>
           </div>
-          <figcaption className="mt-3 text-sm text-fg-muted">{t.desktop}</figcaption>
-        </figure>
+          {tema && <Tela src={`/vitrine/nf/computador${query}`} {...COMPUTADOR} />}
+          {!tema && <div style={{ aspectRatio: `${COMPUTADOR.largura} / ${COMPUTADOR.altura}` }} />}
+        </div>
 
-        {/* Celular */}
-        <figure className="order-1 shrink-0 lg:absolute lg:-bottom-6 lg:right-0 lg:order-none">
-          <div
-            className="relative overflow-hidden rounded-[46px] border-[10px] border-neutral-900 bg-neutral-900 shadow-2xl shadow-black/40 ring-1 ring-white/10"
-            style={{ width: CELULAR.largura * CELULAR.escala + 20, height: CELULAR.altura * CELULAR.escala + 20 }}
-          >
-            {tema && (
-              <iframe
-                ref={celularRef}
-                title={t.phoneFrame}
-                src={`/vitrine/nf/celular?${sufixoTema.slice(1)}`}
-                loading="lazy"
-                className="absolute left-0 top-0 origin-top-left rounded-[36px] border-0"
-                style={{ width: CELULAR.largura, height: CELULAR.altura, transform: `scale(${CELULAR.escala})` }}
-              />
-            )}
+        {/* Celular: à direita, por cima do canto do computador */}
+        <div className="@container relative -mt-12 ml-auto mr-3 w-[44%] max-w-[230px] sm:-mt-32 md:absolute md:bottom-0 md:right-0 md:mr-0 md:mt-0 md:w-[25%] md:max-w-none">
+          {/* botões laterais */}
+          <span aria-hidden className="absolute -left-[2px] top-[18%] h-[6%] w-[3px] rounded-l-sm bg-neutral-700" />
+          <span aria-hidden className="absolute -left-[2px] top-[27%] h-[10%] w-[3px] rounded-l-sm bg-neutral-700" />
+          <span aria-hidden className="absolute -right-[2px] top-[24%] h-[13%] w-[3px] rounded-r-sm bg-neutral-700" />
+          <div className="relative rounded-[17cqw] bg-neutral-900 p-[3.2cqw] shadow-2xl shadow-black/50 ring-1 ring-white/10">
+            <div className="overflow-hidden rounded-[14cqw] bg-panel">
+              {tema && <Tela src={`/vitrine/nf/celular${query}`} {...CELULAR} />}
+              {!tema && <div style={{ aspectRatio: `${CELULAR.largura} / ${CELULAR.altura}` }} />}
+            </div>
           </div>
-          <figcaption className="mt-3 text-center text-sm text-fg-muted">{t.phone}</figcaption>
-        </figure>
+        </div>
       </div>
-
-      <p className="mt-6 text-xs text-fg-muted">{t.fictitious}</p>
     </motion.div>
   );
 }

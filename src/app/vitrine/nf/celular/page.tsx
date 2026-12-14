@@ -1,5 +1,5 @@
-import ObraCelularDemo from "@/vitrine/nf/demo/ObraCelularDemo";
+import InicioCelular from "@/vitrine/nf/demo/InicioCelular";
 
 export default function Page() {
-  return <ObraCelularDemo />;
+  return <InicioCelular />;
 }

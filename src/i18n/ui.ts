@@ -51,15 +51,10 @@ export const uiPt = {
     howIWork: "Como eu trabalho.",
   },
   showcase: {
-    title: "O sistema rodando aqui",
-    intro:
-      "Estes são os componentes do Solidum NF funcionando de verdade, sem banco de dados e com notas inventadas. Arraste um cartão do celular para a direita para aprovar, ou toque nele para abrir a nota no computador.",
-    desktop: "No computador: a nota montada a partir do XML",
-    phone: "No celular: a tela da obra",
-    fictitious: "Fornecedores, valores e CNPJs fictícios. Nenhum dado da empresa.",
-    phoneFrame: "Solidum NF no celular, tela da obra com notas fictícias",
-    desktopFrame: "Solidum NF no computador, nota fiscal fictícia aberta",
-    interfaceLanguage: "",
+    title: "Uma prévia do sistema usado na Construtora Solidum LTDA",
+    disclaimer:
+      "O sistema original é de propriedade da Construtora Solidum LTDA. As telas reproduzem a interface com dados fictícios.",
+    label: "Telas iniciais do Solidum NF no computador e no celular, com dados fictícios",
   },
   projectModal: {
     close: "Fechar",
@@ -116,8 +111,8 @@ export const uiPt = {
   academyCard: {
     hours: (h: number) => `${h} horas`,
     modules: "Módulos do curso",
-    certificatePdf: "Certificado (PDF)",
-    verifyCredly: "Verificar no Credly",
+    certificatePdf: "Certificado",
+    verifyCredly: "Credly",
     badgeAlt: (name: string, issuer: string, date: string) =>
       `Selo ${name}, emitido pela ${issuer} em ${date}`,
   },
@@ -181,15 +176,10 @@ export const uiEn: Ui = {
     howIWork: "How I work.",
   },
   showcase: {
-    title: "The system, running here",
-    intro:
-      "These are the real Solidum NF components, running without a database on made-up invoices. Drag a card on the phone to the right to approve it, or tap it to open the invoice on the computer.",
-    desktop: "On the computer: the invoice rendered from its XML",
-    phone: "On the phone: the job site screen",
-    fictitious: "Suppliers, amounts and tax IDs are fictitious. No company data.",
-    phoneFrame: "Solidum NF on a phone, job site screen with fictitious invoices",
-    desktopFrame: "Solidum NF on a computer, fictitious invoice open",
-    interfaceLanguage: "The system's interface is in Portuguese, as used by the team.",
+    title: "A preview of the system used at Construtora Solidum LTDA",
+    disclaimer:
+      "The original system is the property of Construtora Solidum LTDA. These screens reproduce its interface with fictitious data.",
+    label: "Solidum NF home screens on a computer and a phone, with fictitious data",
   },
   projectModal: {
     close: "Close",
@@ -246,8 +236,8 @@ export const uiEn: Ui = {
   academyCard: {
     hours: (h: number) => `${h} hours`,
     modules: "Course modules",
-    certificatePdf: "Certificate (PDF)",
-    verifyCredly: "Verify on Credly",
+    certificatePdf: "Certificate",
+    verifyCredly: "Credly",
     badgeAlt: (name: string, issuer: string, date: string) =>
       `${name} badge, issued by ${issuer} in ${date}`,
   },
