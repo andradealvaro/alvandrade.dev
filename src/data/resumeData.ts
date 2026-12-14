@@ -408,6 +408,8 @@ export interface Certification {
   earnedOn: string;
   validUntil: string;
   certificateUrl: string;
+  // Public verification link for this badge on Credly.
+  verifyUrl: string;
   image: string;
 }
 
@@ -460,6 +462,7 @@ export const fortinetTrack: CertificationTrack = {
       earnedOn: "dez 2026",
       validUntil: "dez 2028",
       certificateUrl: "/certificados/fortinet-nse-3-certificado.pdf",
+      verifyUrl: "https://www.credly.com/badges/dfb258d0-766a-4e85-b152-4771ae2d9851/public_url",
       image: "/certificados/fortinet-nse-3.webp",
     },
     {
@@ -470,6 +473,7 @@ export const fortinetTrack: CertificationTrack = {
       earnedOn: "dez 2026",
       validUntil: "dez 2028",
       certificateUrl: "/certificados/fortinet-nse-2-certificado.pdf",
+      verifyUrl: "https://www.credly.com/badges/56f7d880-6310-4019-9205-45c3a6f2399c/public_url",
       image: "/certificados/fortinet-nse-2.webp",
     },
     {
@@ -480,6 +484,7 @@ export const fortinetTrack: CertificationTrack = {
       earnedOn: "dez 2026",
       validUntil: "dez 2028",
       certificateUrl: "/certificados/fortinet-nse-1-certificado.pdf",
+      verifyUrl: "https://www.credly.com/badges/0814ac07-c287-4027-a0d6-3d457509f7d8/public_url",
       image: "/certificados/fortinet-nse-1.webp",
     },
   ],

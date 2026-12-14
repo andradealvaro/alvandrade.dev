@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { ArrowUpRight, FileText } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, ChevronDown, FileText } from "lucide-react";
 import type { Certification, CertificationTrack } from "@/data/resumeData";
 import { EASE_OUT, reveal, stagger } from "@/lib/motion";
 import { useTilt } from "../use-tilt";
@@ -174,6 +174,19 @@ function CertRow({
           <span className="hidden sm:inline">{ui.certification.certificate}</span>
           <span className="sm:hidden">PDF</span>
         </a>
+        <a
+          href={cert.verifyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={ui.certification.verifyBadge(cert.name)}
+          className="group inline-flex shrink-0 items-center gap-1 rounded text-xs font-medium text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        >
+          Credly
+          <ArrowUpRight
+            size={13}
+            className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          />
+        </a>
       </div>
     </li>
   );
@@ -181,6 +194,8 @@ function CertRow({
 
 export function CertificationFeature({ track }: { track: CertificationTrack }) {
   const [front, setFront] = useState(track.items[0].slug);
+  // The long exam write-up stays folded: most readers only need the badges.
+  const [detalhes, setDetalhes] = useState(false);
   const { ui } = useContent();
 
   return (
@@ -253,35 +268,59 @@ export function CertificationFeature({ track }: { track: CertificationTrack }) {
         </motion.div>
       </div>
 
-      <motion.div
-        variants={stagger(0.08, 0.1)}
-        className="relative border-t border-border bg-bg-subtle/40 px-6 py-7 sm:px-8"
-      >
-        <div className="grid gap-8 md:grid-cols-2 md:gap-10">
-          <motion.div variants={reveal}>
-            <h4 className="font-display text-sm font-semibold text-fg">{ui.certification.covered}</h4>
-            {track.covered.split("\n\n").map((paragraph) => (
-              <p key={paragraph} className="mt-2.5 text-sm leading-relaxed text-fg-muted">
-                {paragraph}
-              </p>
-            ))}
-          </motion.div>
-          <motion.div variants={reveal}>
-            <h4 className="font-display text-sm font-semibold text-fg">
-              {ui.certification.applied}
-            </h4>
-            <p className="mt-2.5 text-sm leading-relaxed text-fg-muted">{track.applied}</p>
-          </motion.div>
-        </div>
-
-        <motion.p
-          variants={reveal}
-          className="mt-7 border-t border-border pt-5 text-xs leading-relaxed text-fg-muted"
+      <div className="relative border-t border-border">
+        <button
+          type="button"
+          onClick={() => setDetalhes((v) => !v)}
+          aria-expanded={detalhes}
+          aria-controls={`detalhes-${track.slug}`}
+          className="flex w-full items-center justify-between gap-3 px-6 py-4 text-left text-sm font-medium text-fg transition-colors hover:bg-bg-subtle/50 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent sm:px-8"
         >
-          <span className="font-semibold text-fg">{ui.certification.skills}</span>
-          {track.skills.join(", ")}.
-        </motion.p>
-      </motion.div>
+          {detalhes ? ui.certification.hideDetails : ui.certification.showDetails}
+          <ChevronDown
+            size={16}
+            aria-hidden
+            className={`shrink-0 text-accent transition-transform duration-300 ${detalhes ? "rotate-180" : ""}`}
+          />
+        </button>
+
+        <AnimatePresence initial={false}>
+          {detalhes && (
+            <motion.div
+              id={`detalhes-${track.slug}`}
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.35, ease: EASE_OUT }}
+              className="overflow-hidden"
+            >
+              <div className="bg-bg-subtle/40 px-6 pb-7 pt-2 sm:px-8">
+                <div className="grid gap-8 md:grid-cols-2 md:gap-10">
+                  <div>
+                    <h4 className="font-display text-sm font-semibold text-fg">{ui.certification.covered}</h4>
+                    {track.covered.split("\n\n").map((paragraph) => (
+                      <p key={paragraph} className="mt-2.5 text-sm leading-relaxed text-fg-muted">
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+                  <div>
+                    <h4 className="font-display text-sm font-semibold text-fg">
+                      {ui.certification.applied}
+                    </h4>
+                    <p className="mt-2.5 text-sm leading-relaxed text-fg-muted">{track.applied}</p>
+                  </div>
+                </div>
+
+                <p className="mt-7 border-t border-border pt-5 text-xs leading-relaxed text-fg-muted">
+                  <span className="font-semibold text-fg">{ui.certification.skills}</span>
+                  {track.skills.join(", ")}.
+                </p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </motion.article>
   );
 }

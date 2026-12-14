@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../vitrine";
 
 /* Our theme is driven by a JS-controlled [data-theme] attribute, not the OS
    color-scheme preference — so Tailwind's `dark:` utilities must key off
@@ -103,3 +104,4 @@ body {
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #10b981;
 }
+

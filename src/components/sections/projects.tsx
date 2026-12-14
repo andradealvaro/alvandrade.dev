@@ -8,6 +8,7 @@ import { useContent } from "@/i18n/locale-context";
 import { inViewOnce, reveal, stagger } from "@/lib/motion";
 import { CountUp } from "../count-up";
 import { ProjectModal } from "../project-modal";
+import { NfShowcase } from "./nf-showcase";
 import { SectionHeading } from "./section-heading";
 
 const LANGUAGE_COLOR: Record<string, string> = {
@@ -134,6 +135,7 @@ export function Projects() {
           className="mt-12 space-y-5"
         >
           <FeaturedProject project={featured} onOpen={() => setActive(featured)} />
+          <NfShowcase />
 
           <motion.div variants={stagger(0.09)} className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {rest.map((project) => (

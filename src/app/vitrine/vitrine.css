@@ -1,0 +1,255 @@
+/* Vitrine do Solidum NF: CSS próprio, separado do portfólio. Os componentes copiados do sistema foram
+   escritos para o Tailwind 3 com a paleta remapeada do NF; aqui o Tailwind 4 recebe os mesmos tokens
+   e só as regras globais que esses componentes usam (tiradas do globals.css do NF). */
+@import "tailwindcss" source(none);
+@source "../../vitrine";
+@source "./";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-slate-50: rgb(var(--slate-50));
+  --color-slate-100: rgb(var(--slate-100));
+  --color-slate-200: rgb(var(--slate-200));
+  --color-slate-300: rgb(var(--slate-300));
+  --color-slate-400: rgb(var(--slate-400));
+  --color-slate-500: rgb(var(--slate-500));
+  --color-slate-600: rgb(var(--slate-600));
+  --color-slate-700: rgb(var(--slate-700));
+  --color-slate-800: rgb(var(--slate-800));
+  --color-slate-900: rgb(var(--slate-900));
+  --color-slate-950: rgb(var(--slate-950));
+  --color-blue-600: rgb(var(--blue-600));
+  --color-blue-700: rgb(var(--blue-700));
+  --color-navy: #122038;
+  --color-navy-600: #1b2d49;
+  --color-steel: #8fa9bb;
+  --color-coral: #f47a52;
+  --color-brandgreen: #2db88e;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-display: var(--font-poppins), "Poppins", system-ui, sans-serif;
+}
+
+:root {
+  --bg: #F6F7FB;
+  --surface: #FFFFFF;
+  --border: #ECEEF4;
+  --border-subtle: #F1F2F7;
+  --ink: #11131A;
+  --ink-muted: #767C8E;
+  --ink-faint: #9AA1B5;
+  --accent: #3654F6;
+  --accent-soft: #EEF1FE;
+  --accent-ink: #FFFFFF;
+  --danger-bg: #FEECEC;
+  --danger-ink: #C4293B;
+  --warning-bg: #FFF3DC;
+  --warning-ink: #B4720A;
+  --slate-50: 246 247 251; --slate-100: 241 242 247; --slate-200: 236 238 244; --slate-300: 215 217 226;
+  --slate-400: 154 161 181; --slate-500: 118 124 142; --slate-600: 88 94 112; --slate-700: 58 63 82;
+  --slate-800: 19 19 22; --slate-900: 10 10 12; --slate-950: 0 0 0;
+  --blue-600: 54 84 246; --blue-700: 46 65 214;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --mola: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --mola-suave: cubic-bezier(0.34, 1.25, 0.64, 1);
+  --ease-saida: cubic-bezier(0.4, 0, 1, 1);
+}
+.dark {
+  --slate-50: 248 250 252; --slate-100: 241 245 249; --slate-200: 226 232 240; --slate-300: 203 213 225;
+  --slate-400: 148 163 184; --slate-500: 100 116 139; --slate-600: 71 85 105; --slate-700: 51 65 85;
+  --slate-800: 30 41 59; --slate-900: 15 23 42; --slate-950: 2 6 23;
+  --blue-600: 11 87 224; --blue-700: 10 79 201;
+  --bg: #0F172A;
+  --surface: #1E293B;
+  --border: #334155;
+  --border-subtle: #273449;
+  --ink: #F1F5F9;
+  --ink-muted: #94A3B8;
+  --ink-faint: #64748B;
+  --accent: #3B82F6;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --accent-ink: #FFFFFF;
+  --danger-bg: rgba(242, 85, 90, 0.12);
+  --danger-ink: #F2726F;
+  --warning-bg: rgba(242, 169, 59, 0.12);
+  --warning-ink: #F2B94D;
+}
+
+@layer base {
+  /* O NF usa 15px de base: todos os rem dos componentes saem do mesmo tamanho do sistema. */
+  html { font-size: 15px; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+  }
+  h1, h2, h3 { font-family: var(--font-poppins), "Poppins", system-ui, sans-serif; }
+  /* Comportamentos do Tailwind 3 que os componentes do NF esperam. */
+  *, ::after, ::before, ::backdrop { border-color: var(--color-gray-200, currentColor); }
+  input::placeholder, textarea::placeholder { color: var(--color-gray-400); }
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+  button, a, [tabindex] { outline: none; }
+  button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; border-radius: 4px; }
+  .dark button:focus-visible, .dark a:focus-visible, .dark [tabindex]:focus-visible { outline-color: #60a5fa; }
+  a, button, [role="button"], summary, label, select { touch-action: manipulation; }
+  ::selection { background-color: rgba(54, 84, 246, 0.18); }
+  .dark ::selection { background-color: rgba(59, 130, 246, 0.32); }
+}
+
+@layer components {
+  .card { border-radius: 18px; background-color: var(--surface); border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(16, 24, 64, 0.05); }
+  .dark .card { box-shadow: none; }
+  .label { display: block; font-weight: 500; margin-bottom: 0.25rem; font-size: 11.5px; color: var(--ink-muted); }
+}
+
+/* Lista: animações de linha e cartão */
+@keyframes linhaSaindo {
+  0% { opacity: 1; transform: translateX(0); background-color: var(--accent-soft); }
+  30% { opacity: 0.9; transform: translateX(4px); background-color: var(--accent-soft); }
+  100% { opacity: 0; transform: translateX(40px); background-color: var(--accent-soft); }
+}
+@keyframes linhaEntrando { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+.linha-saindo { animation: linhaSaindo 0.42s var(--ease-saida) both; pointer-events: none; }
+.linha-entrando { animation: linhaEntrando 0.4s var(--ease-out) both; }
+@keyframes linhaDestaque {
+  from { background-color: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+  to { background-color: transparent; box-shadow: inset 3px 0 0 transparent; }
+}
+.linha-destaque { animation: linhaDestaque 1.6s ease-out; }
+
+[data-abrindo="true"] {
+  border-color: rgb(37 99 235 / 0.7);
+  box-shadow: 0 0 0 2px rgb(37 99 235 / 0.28);
+  background-color: rgb(37 99 235 / 0.06);
+  cursor: progress;
+}
+[data-abrindo="true"]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 40%;
+  background: rgb(37 99 235);
+  border-radius: 2px;
+  animation: abrindoBarra 1s ease-in-out infinite;
+}
+@keyframes abrindoBarra { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+
+/* Toasts */
+@keyframes nfpToastIn { from { opacity: 0; translate: 0 12px; scale: 0.98; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes nfpToastOut { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 24px 0; } }
+@keyframes nfpToastOutBaixo { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 16px; scale: 0.96; } }
+.toast-item { animation: nfpToastIn 280ms var(--ease-out) backwards; }
+.toast-item.toast-saindo { animation: nfpToastOut 200ms var(--ease-in-out) forwards; }
+@media (max-width: 767px) { .toast-item.toast-saindo { animation: nfpToastOutBaixo 220ms var(--ease-saida) forwards; } }
+@keyframes nfpToastTempo { from { scale: 1 1; } to { scale: 0 1; } }
+.toast-tempo { animation-name: nfpToastTempo; animation-timing-function: linear; animation-fill-mode: forwards; transform-origin: left center; }
+
+/* Folhas, abas e barra de baixo do celular */
+@keyframes nfpFolhaIn { from { translate: 0 100%; } to { translate: 0 0; } }
+@keyframes nfpFolhaOut { from { translate: 0 0; } to { translate: 0 100%; } }
+@keyframes nfpOverlayIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nfpOverlayOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes nfpSurgeEscalonado { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+@keyframes nfpAbaAtiva { 0% { scale: 0.8; } 55% { scale: 1.12; } 100% { scale: 1; } }
+@keyframes nfpPilulaAtiva { from { opacity: 0; scale: 0.4 1; } to { opacity: 1; scale: 1 1; } }
+@keyframes nfpBadgePop { 0% { scale: 0.4; } 60% { scale: 1.18; } 100% { scale: 1; } }
+@keyframes chipPop { 0% { opacity: 0; transform: scale(0.7); } 60% { opacity: 1; transform: scale(1.08); } 100% { opacity: 1; transform: scale(1); } }
+.chip-pop { animation: chipPop 0.35s var(--ease-out) both; }
+
+.entra-escalonado > * { animation: nfpSurgeEscalonado 380ms var(--ease-out) backwards; }
+.entra-escalonado > :nth-child(2) { animation-delay: 35ms; }
+.entra-escalonado > :nth-child(3) { animation-delay: 70ms; }
+.entra-escalonado > :nth-child(4) { animation-delay: 105ms; }
+.entra-escalonado > :nth-child(5) { animation-delay: 140ms; }
+.entra-escalonado > :nth-child(6) { animation-delay: 175ms; }
+.entra-escalonado > :nth-child(7) { animation-delay: 210ms; }
+.entra-escalonado > :nth-child(n+8) { animation-delay: 245ms; }
+
+.aba-pilula { animation: nfpPilulaAtiva 320ms var(--ease-out) backwards; }
+.aba-icone-ativo { animation: nfpAbaAtiva 420ms var(--mola) backwards; }
+.badge-pop { animation: nfpBadgePop 380ms var(--mola) backwards; }
+.barra-inferior { transition: translate 260ms var(--ease-out); }
+.barra-inferior[data-escondida="true"] { translate: 0 110%; }
+.botao-escanear:active { scale: 0.9 !important; }
+
+@media (pointer: coarse) {
+  :is(button, a, [role="button"], summary) {
+    transition-property: color, background-color, border-color, box-shadow, opacity, scale, transform, filter;
+    transition-duration: 240ms;
+    transition-timing-function: var(--mola);
+  }
+  :is(button, a, [role="button"], summary):active { transition-duration: 90ms; transition-timing-function: ease-out; }
+  button, [role="button"], .barra-inferior { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  [class*="active:bg-"]:active, [class*="active:opacity-"]:active { transition-duration: 0ms; }
+}
+
+.interruptor {
+  position: relative; flex-shrink: 0; display: inline-flex; align-items: center;
+  width: 51px; height: 31px; padding: 2px; border-radius: 999px;
+  background-color: #E2E5EC; transition: background-color 220ms var(--ease-out); cursor: pointer;
+}
+.dark .interruptor { background-color: #3A4559; }
+.interruptor[aria-checked="true"] { background-color: var(--accent); }
+.interruptor-bolinha {
+  width: 27px; height: 27px; border-radius: 999px; background: #FFFFFF;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15), 0 1px 1px rgba(0, 0, 0, 0.16);
+  transition: translate 320ms var(--mola), width 180ms var(--ease-out);
+}
+.interruptor[aria-checked="true"] .interruptor-bolinha { translate: 20px 0; }
+
+/* Cartão da nota e trilho de etapas */
+.cartao-nota { box-shadow: 0 1px 2px rgba(16, 24, 64, 0.04), 0 4px 14px rgba(16, 24, 64, 0.04); }
+.dark .cartao-nota { box-shadow: none; }
+/* Vitrine: arrastar com o mouse não seleciona o texto do cartão. */
+.cartao-nota { -webkit-user-select: none; user-select: none; }
+@media (pointer: coarse) { .cartao-nota:active:not(:has(button:active)) { scale: 0.985; } }
+
+.etapa-marca {
+  position: relative; width: 16px; height: 16px; flex-shrink: 0; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center; color: #fff;
+  transition: background-color 280ms var(--ease-out), box-shadow 280ms var(--ease-out);
+}
+.etapa-marca[data-estado="feita"] { background-color: #10B981; }
+.etapa-marca[data-estado="atual"] { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.etapa-marca[data-estado="atual"]::after { content: ''; width: 6px; height: 6px; border-radius: 999px; background: var(--accent); }
+.etapa-marca[data-estado="pendente"] { box-shadow: inset 0 0 0 1.5px #CBD0DB; }
+.dark .etapa-marca[data-estado="pendente"] { box-shadow: inset 0 0 0 1.5px #475569; }
+.etapa-marca[data-estado="fora"] { background-color: var(--bg); color: var(--ink-faint); box-shadow: inset 0 0 0 1.5px var(--border); }
+.etapa-ligacao { display: block; width: 10px; height: 2px; margin: 0 6px; border-radius: 2px; background-color: #DADEE6; transition: background-color 320ms var(--ease-out) 120ms; }
+.dark .etapa-ligacao { background-color: #3A4559; }
+.etapa-ligacao[data-feita="true"] { background-color: #10B981; }
+@keyframes nfpEtapaPulo { 0% { scale: 0.5; } 55% { scale: 1.25; } 100% { scale: 1; } }
+.etapa-pulo { animation: nfpEtapaPulo 460ms var(--mola) both; }
+
+.cartao-recolhe {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 320ms var(--ease-out) 360ms, margin 320ms var(--ease-out) 360ms, opacity 160ms ease-out 360ms;
+}
+.cartao-recolhe > * { min-height: 0; }
+/* O space-y do Tailwind 4 usa margem embaixo (o 3 usava em cima): zera as duas ao recolher. */
+.cartao-recolhe[data-saindo="true"] { grid-template-rows: 0fr; margin-top: 0 !important; margin-bottom: 0 !important; opacity: 0; pointer-events: none; }
+.cartao-recolhe[data-saindo="true"] > * { overflow: hidden; }
+@keyframes nfpCartaoDestaque { from { box-shadow: 0 0 0 2px var(--accent); } to { box-shadow: 0 0 0 2px transparent; } }
+.cartao-destaque { animation: nfpCartaoDestaque 1.6s var(--ease-out); }
+
+.sem-barra-rolagem { scrollbar-width: none; }
+.sem-barra-rolagem::-webkit-scrollbar { display: none; }
+
+.alvo-toque::before, .alvo-toque-v::before { content: ''; position: absolute; }
+.alvo-toque::before { inset: -6px; }
+.alvo-toque-v::before { inset: -6px 0; }
+
+@keyframes nfpDicaDireita { 0% { translate: 0 0; } 30%, 62% { translate: 120px 0; } 100% { translate: 0 0; } }
+@keyframes nfpDicaEsquerda { 0% { translate: 0 0; } 30%, 62% { translate: -124px 0; } 100% { translate: 0 0; } }
+.cartao-dica-direita { animation: nfpDicaDireita 1500ms var(--ease-in-out) 800ms backwards; }
+.cartao-dica-esquerda { animation: nfpDicaEsquerda 1500ms var(--ease-in-out) 800ms backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

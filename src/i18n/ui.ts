@@ -50,6 +50,17 @@ export const uiPt = {
     featuredDetails: "Ver arquitetura & detalhes",
     howIWork: "Como eu trabalho.",
   },
+  showcase: {
+    title: "O sistema rodando aqui",
+    intro:
+      "Estes são os componentes do Solidum NF funcionando de verdade, sem banco de dados e com notas inventadas. Arraste um cartão do celular para a direita para aprovar, ou toque nele para abrir a nota no computador.",
+    desktop: "No computador: a nota montada a partir do XML",
+    phone: "No celular: a tela da obra",
+    fictitious: "Fornecedores, valores e CNPJs fictícios. Nenhum dado da empresa.",
+    phoneFrame: "Solidum NF no celular, tela da obra com notas fictícias",
+    desktopFrame: "Solidum NF no computador, nota fiscal fictícia aberta",
+    interfaceLanguage: "",
+  },
   projectModal: {
     close: "Fechar",
     problem: "problema",
@@ -92,9 +103,12 @@ export const uiPt = {
     openCertificate: (name: string, issuer: string) =>
       `Abrir o certificado ${name} (PDF), ${issuer}`,
     showFront: (level: string) => `Mostrar o selo ${level} na frente`,
+    verifyBadge: (name: string) => `Verificar o selo ${name} no Credly`,
     badgeAlt: (name: string, issuer: string, date: string) =>
       `Selo ${name}, emitido pelo ${issuer} em ${date}`,
     verifyFortinet: "Verificar na Fortinet",
+    showDetails: "Ver o que as provas cobriram",
+    hideDetails: "Esconder os detalhes",
     covered: "O que as provas cobriram",
     applied: "Como isso aparece no meu trabalho",
     skills: "Competências adquiridas: ",
@@ -166,6 +180,17 @@ export const uiEn: Ui = {
     featuredDetails: "See architecture & details",
     howIWork: "How I work.",
   },
+  showcase: {
+    title: "The system, running here",
+    intro:
+      "These are the real Solidum NF components, running without a database on made-up invoices. Drag a card on the phone to the right to approve it, or tap it to open the invoice on the computer.",
+    desktop: "On the computer: the invoice rendered from its XML",
+    phone: "On the phone: the job site screen",
+    fictitious: "Suppliers, amounts and tax IDs are fictitious. No company data.",
+    phoneFrame: "Solidum NF on a phone, job site screen with fictitious invoices",
+    desktopFrame: "Solidum NF on a computer, fictitious invoice open",
+    interfaceLanguage: "The system's interface is in Portuguese, as used by the team.",
+  },
   projectModal: {
     close: "Close",
     problem: "problem",
@@ -208,9 +233,12 @@ export const uiEn: Ui = {
     openCertificate: (name: string, issuer: string) =>
       `Open the ${name} certificate (PDF), ${issuer}`,
     showFront: (level: string) => `Bring the ${level} badge to the front`,
+    verifyBadge: (name: string) => `Verify the ${name} badge on Credly`,
     badgeAlt: (name: string, issuer: string, date: string) =>
       `${name} badge, issued by ${issuer} in ${date}`,
     verifyFortinet: "Verify with Fortinet",
+    showDetails: "See what the exams covered",
+    hideDetails: "Hide the details",
     covered: "What the exams covered",
     applied: "Where it shows up in my work",
     skills: "Skills earned: ",
