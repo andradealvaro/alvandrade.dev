@@ -77,6 +77,8 @@ export const uiPt = {
   courses: {
     eyebrow: "Aprendizado",
     title: "Certificações e cursos",
+    summary: (certifications: number, courses: number) =>
+      `${certifications} certificações com prova e ${courses} cursos concluídos, cada um com certificado ou selo para conferir.`,
     fortinetHeading: "Cursos da Fortinet",
     ciscoHeading: "Cursos da Cisco Networking Academy",
     claudeHeading: "Cursos da Claude Academy",
@@ -109,14 +111,15 @@ export const uiPt = {
     skills: "Competências adquiridas: ",
   },
   academyCard: {
+    skills: "Competências do selo",
     hours: (h: number) => `${h} horas`,
     modules: "Módulos do curso",
     certificatePdf: "Certificado",
     verifyCredly: "Credly",
-    badgeAlt: (name: string, issuer: string, date: string) =>
-      `Selo ${name}, emitido pela ${issuer} em ${date}`,
   },
   contact: {
+    headline: "Vamos construir algo incrível juntos.",
+    sub: "Tem um projeto ou uma vaga em mente? Me manda uma mensagem.",
     window: "contato",
     copy: "copiar",
     copied: "copiado",
@@ -202,6 +205,8 @@ export const uiEn: Ui = {
   courses: {
     eyebrow: "Learning",
     title: "Certifications and courses",
+    summary: (certifications: number, courses: number) =>
+      `${certifications} certifications earned by exam and ${courses} completed courses, each with a certificate or badge you can check.`,
     fortinetHeading: "Fortinet courses",
     ciscoHeading: "Cisco Networking Academy courses",
     claudeHeading: "Claude Academy courses",
@@ -234,14 +239,15 @@ export const uiEn: Ui = {
     skills: "Skills earned: ",
   },
   academyCard: {
+    skills: "Badge skills",
     hours: (h: number) => `${h} hours`,
     modules: "Course modules",
     certificatePdf: "Certificate",
     verifyCredly: "Credly",
-    badgeAlt: (name: string, issuer: string, date: string) =>
-      `${name} badge, issued by ${issuer} in ${date}`,
   },
   contact: {
+    headline: "Let's build something incredible together.",
+    sub: "Have a project or a role in mind? Send me a message.",
     window: "contact",
     copy: "copy",
     copied: "copied",

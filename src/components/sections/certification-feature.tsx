@@ -136,7 +136,7 @@ function CertRow({
           className="absolute inset-0 rounded-lg border border-accent/30 bg-accent-soft/40"
         />
       )}
-      <div className="relative flex items-center gap-3.5 rounded-lg p-2.5">
+      <div className="relative flex flex-col gap-2.5 rounded-lg p-2.5 sm:flex-row sm:items-center sm:gap-3.5">
         <button
           type="button"
           onClick={onActivate}
@@ -163,30 +163,32 @@ function CertRow({
             </span>
           </span>
         </button>
-        <a
-          href={cert.certificateUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={ui.certification.openCertificate(cert.name, issuer)}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-fg transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          <FileText size={13} />
-          <span className="hidden sm:inline">{ui.certification.certificate}</span>
-          <span className="sm:hidden">PDF</span>
-        </a>
-        <a
-          href={cert.verifyUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={ui.certification.verifyBadge(cert.name)}
-          className="group inline-flex shrink-0 items-center gap-1 rounded text-xs font-medium text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-        >
-          Credly
-          <ArrowUpRight
-            size={13}
-            className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-          />
-        </a>
+        {/* On a phone the links go under the name, lined up with it. */}
+        <div className="flex shrink-0 items-center gap-4 pl-[54px] sm:gap-3.5 sm:pl-0">
+          <a
+            href={cert.certificateUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={ui.certification.openCertificate(cert.name, issuer)}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-fg transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <FileText size={13} />
+            {ui.certification.certificate}
+          </a>
+          <a
+            href={cert.verifyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={ui.certification.verifyBadge(cert.name)}
+            className="group inline-flex shrink-0 items-center gap-1 rounded text-xs font-medium text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          >
+            Credly
+            <ArrowUpRight
+              size={13}
+              className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
+          </a>
+        </div>
       </div>
     </li>
   );
@@ -224,7 +226,7 @@ export function CertificationFeature({ track }: { track: CertificationTrack }) {
           <motion.h3
             variants={reveal}
             id={`cert-${track.slug}`}
-            className="mt-4 font-display text-2xl font-bold leading-tight tracking-tight text-fg sm:text-[1.7rem]"
+            className="mt-4 text-balance font-display text-2xl font-bold leading-tight tracking-tight text-fg sm:text-[1.7rem]"
           >
             {track.name}
           </motion.h3>

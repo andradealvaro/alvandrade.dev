@@ -341,6 +341,17 @@ const ciscoText: Record<string, Pick<AcademyCourse, "description" | "earnedOn" |
       "Reporting and Communication",
     ],
   },
+  "cisco-python-essentials-1": {
+    description:
+      "Programming fundamentals with Python, in partnership with the OpenEDG Python Institute: variables and operators, conditionals and loops, lists, tuples and dictionaries, functions and exception handling.",
+    earnedOn: "Dec 2026",
+    modules: [
+      "Introduction to Python and computer programming",
+      "Data types, variables, basic input and output, and basic operators",
+      "Boolean values, conditionals, loops, lists, and logical and bitwise operations",
+      "Functions, tuples, dictionaries, exceptions, and data processing",
+    ],
+  },
 };
 
 export const ciscoCourses: AcademyCourse[] = pt.ciscoCourses.map((c) => ({

@@ -532,33 +532,9 @@ export interface AcademyCourse {
   image: string;
 }
 
-// Cisco Networking Academy courses, each with a Credly badge and a PDF.
+// Cisco Networking Academy courses, each with a Credly badge and a PDF. The
+// first one is open when the page loads.
 export const ciscoCourses: AcademyCourse[] = [
-  {
-    slug: "cisco-linux-essentials",
-    name: "Linux Essentials",
-    issuer: "Cisco Networking Academy",
-    description:
-      "Fundamentos do Linux em 70 horas, com 24 laboratórios práticos numa máquina virtual: linha de comando, arquivos e permissões, usuários e grupos, backups, scripts de shell e segurança do sistema.",
-    hours: 70,
-    earnedOn: "dez 2026",
-    skills: [
-      "Basic Hardware Concepts",
-      "Basic Scripting",
-      "Closed Source Applications",
-      "Command Line",
-      "Creating/Restoring Backups",
-      "File Management",
-      "Linux OS Components",
-      "Open Source Applications",
-      "System Security",
-      "User/Group Permissions",
-    ],
-    certificateUrl: "/certificados/cisco-linux-essentials-certificado.pdf",
-    verifyUrl:
-      "https://www.credly.com/earner/earned/share/5b7be41f-aa3b-4099-bee8-ebf8c2389267",
-    image: "/certificados/cisco-linux-essentials.webp",
-  },
   {
     slug: "cisco-ethical-hacker",
     name: "Ethical Hacker",
@@ -595,8 +571,62 @@ export const ciscoCourses: AcademyCourse[] = [
       "https://www.credly.com/badges/e8ba457a-1c7d-4b47-bf40-550234f8c6c3/public_url",
     image: "/certificados/cisco-ethical-hacker.webp",
   },
+  {
+    slug: "cisco-linux-essentials",
+    name: "Linux Essentials",
+    issuer: "Cisco Networking Academy",
+    description:
+      "Fundamentos do Linux em 70 horas, com 24 laboratórios práticos numa máquina virtual: linha de comando, arquivos e permissões, usuários e grupos, backups, scripts de shell e segurança do sistema.",
+    hours: 70,
+    earnedOn: "dez 2026",
+    skills: [
+      "Basic Hardware Concepts",
+      "Basic Scripting",
+      "Closed Source Applications",
+      "Command Line",
+      "Creating/Restoring Backups",
+      "File Management",
+      "Linux OS Components",
+      "Open Source Applications",
+      "System Security",
+      "User/Group Permissions",
+    ],
+    certificateUrl: "/certificados/cisco-linux-essentials-certificado.pdf",
+    verifyUrl:
+      "https://www.credly.com/earner/earned/share/5b7be41f-aa3b-4099-bee8-ebf8c2389267",
+    image: "/certificados/cisco-linux-essentials.webp",
+  },
+  {
+    slug: "cisco-python-essentials-1",
+    name: "Python Essentials 1",
+    issuer: "Cisco Networking Academy",
+    description:
+      "Fundamentos de programação com Python, em parceria com o OpenEDG Python Institute: variáveis e operadores, decisões e repetição, listas, tuplas e dicionários, funções e tratamento de exceções.",
+    hours: 30,
+    earnedOn: "dez 2026",
+    skills: [
+      "Basic Python Programming",
+      "Design, Develop, and Debug Scripts",
+      "Procedural Programming",
+      "Computer Programming",
+      "Best Practices in Programming",
+      "Analytical Thinking",
+      "Algorithmic Thinking",
+    ],
+    modules: [
+      "Introdução ao Python e à programação de computadores",
+      "Tipos de dados, variáveis, entrada e saída e operadores básicos",
+      "Valores booleanos, condicionais, laços, listas e operações lógicas e bit a bit",
+      "Funções, tuplas, dicionários, exceções e processamento de dados",
+    ],
+    certificateUrl: "/certificados/cisco-python-essentials-1-certificado.pdf",
+    verifyUrl:
+      "https://www.credly.com/badges/537ce337-4a1e-4e2a-9a02-6272eab6d237/public_url",
+    image: "/certificados/cisco-python-essentials-1.webp",
+  },
 ];
 
+// Shown under the Cisco courses, so list only Cisco ones here.
 export const coursesInProgress = [
   "Cisco Networking Devices and Initial Configuration",
 ];

@@ -8,7 +8,7 @@ import type { Course } from "@/data/resumeData";
 import { useContent } from "@/i18n/locale-context";
 import { EASE_OUT, inViewOnce, reveal, stagger } from "@/lib/motion";
 import { useTilt } from "../use-tilt";
-import { AcademyCourseCard } from "./academy-course-card";
+import { AcademyShelf } from "./academy-shelf";
 import { CertificationFeature } from "./certification-feature";
 import { SectionHeading } from "./section-heading";
 
@@ -182,11 +182,16 @@ function MobileCarousel() {
 }
 
 export function Courses() {
-  const { fortinetTrack, fortinetCourses, ciscoCourses, coursesInProgress, ui } = useContent();
+  const { courses, fortinetTrack, fortinetCourses, ciscoCourses, coursesInProgress, ui } =
+    useContent();
+  const courseCount = courses.length + fortinetCourses.length + ciscoCourses.length;
   return (
     <section id="cursos" className="border-b border-border">
       <div className="mx-auto max-w-4xl px-6 py-24">
         <SectionHeading eyebrow={ui.courses.eyebrow} title={ui.courses.title} />
+        <p className="mt-3 text-balance text-sm leading-relaxed text-fg-muted">
+          {ui.courses.summary(fortinetTrack.items.length, courseCount)}
+        </p>
 
         <motion.div
           initial="hidden"
@@ -203,9 +208,9 @@ export function Courses() {
           whileInView="show"
           viewport={inViewOnce}
           variants={stagger(0.08)}
-          className="mt-16"
+          className="mt-14"
         >
-          <motion.h3 variants={reveal} className="mb-6 font-display text-lg font-semibold text-fg">
+          <motion.h3 variants={reveal} className="mb-5 font-display text-lg font-semibold text-fg">
             {ui.courses.fortinetHeading}
           </motion.h3>
           <ul className="space-y-4">
@@ -213,22 +218,23 @@ export function Courses() {
               <motion.li
                 key={course.slug}
                 variants={reveal}
-                className="rounded-2xl border border-border bg-panel p-6"
+                className="flex flex-col gap-4 rounded-2xl border border-border bg-panel p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:px-6"
               >
-                <h4 className="font-display text-lg font-semibold text-fg">{course.name}</h4>
-                <p className="mt-1 text-sm font-medium text-fg-muted">{course.issuer}</p>
-                <p className="mt-1 font-mono text-xs text-fg-muted">
-                  {course.earnedOn} · {ui.academyCard.hours(course.hours)}
-                </p>
-                <p className="mt-3 max-w-prose text-sm leading-relaxed text-fg-muted">
-                  {course.description}
-                </p>
+                <div className="min-w-0">
+                  <h4 className="font-display text-base font-semibold text-fg">{course.name}</h4>
+                  <p className="mt-1 font-mono text-xs text-fg-muted">
+                    {course.earnedOn} · {ui.academyCard.hours(course.hours)}
+                  </p>
+                  <p className="mt-2 max-w-prose text-sm leading-relaxed text-fg-muted">
+                    {course.description}
+                  </p>
+                </div>
                 <a
                   href={course.certificateUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={ui.certification.openCertificate(course.name, course.issuer)}
-                  className="mt-4 inline-flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-fg transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-fg transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:self-center"
                 >
                   <FileText size={13} />
                   {ui.academyCard.certificatePdf}
@@ -243,34 +249,16 @@ export function Courses() {
           whileInView="show"
           viewport={inViewOnce}
           variants={stagger(0.08)}
-          className="mt-16"
+          className="mt-14"
         >
-          <motion.h3 variants={reveal} className="mb-6 font-display text-lg font-semibold text-fg">
+          <motion.h3 variants={reveal} className="mb-5 font-display text-lg font-semibold text-fg">
             {ui.courses.ciscoHeading}
           </motion.h3>
-          <div className="space-y-6">
-            {ciscoCourses.map((course) => (
-              <AcademyCourseCard key={course.slug} course={course} />
-            ))}
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={inViewOnce}
-          variants={stagger(0.08)}
-          className="mt-16"
-        >
-          <motion.h3 variants={reveal} className="mb-6 font-display text-lg font-semibold text-fg">
-            {ui.courses.claudeHeading}
-          </motion.h3>
-          <DesktopGallery />
-          <MobileCarousel />
+          <AcademyShelf courses={ciscoCourses} />
 
           <motion.div
             variants={reveal}
-            className="mt-10 flex items-start gap-2.5 text-sm text-fg-muted"
+            className="mt-5 flex items-start gap-2.5 text-sm text-fg-muted"
           >
             <span className="relative mt-1.5 flex h-2 w-2 shrink-0">
               <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />
@@ -286,6 +274,20 @@ export function Courses() {
               ))}
             </p>
           </motion.div>
+        </motion.div>
+
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={inViewOnce}
+          variants={stagger(0.08)}
+          className="mt-14"
+        >
+          <motion.h3 variants={reveal} className="mb-5 font-display text-lg font-semibold text-fg">
+            {ui.courses.claudeHeading}
+          </motion.h3>
+          <DesktopGallery />
+          <MobileCarousel />
         </motion.div>
       </div>
     </section>

@@ -11,14 +11,14 @@ export interface ObraDemo {
 }
 
 export const OBRAS_DEMO: ObraDemo[] = [
-  { codigo: 'OB-104', nome: 'Centro Comercial Demo', cliente: 'Grupo Demo Participações', pendentes: 4, alertas: 0 },
-  { codigo: 'OB-107', nome: 'Clínica Ensaio', cliente: 'Saúde Ensaio Ltda', pendentes: 2, alertas: 0 },
-  { codigo: 'OB-106', nome: 'Condomínio Protótipo', cliente: 'Protótipo Empreendimentos', pendentes: 9, alertas: 0, favorita: true },
-  { codigo: 'OB-102', nome: 'Edifício Modelo', cliente: 'Incorporadora Modelo', pendentes: 7, alertas: 1 },
-  { codigo: 'OB-105', nome: 'Escola Fictícia', cliente: 'Prefeitura Fictícia', pendentes: 0, alertas: 0 },
-  { codigo: 'OB-103', nome: 'Galpão Amostra', cliente: 'Logística Amostra Ltda', pendentes: 0, alertas: 0 },
-  { codigo: 'OB-108', nome: 'Reforma Hipotética', cliente: 'Cliente Hipotético', pendentes: 0, alertas: 0 },
-  { codigo: 'OB-101', nome: 'Residencial Exemplo', cliente: 'Cliente Exemplo S.A.', pendentes: 12, alertas: 1, favorita: true, padrao: true },
+  { codigo: 'QZA1', nome: 'Ampliação Docas Galpão 2', cliente: 'Logística Exemplo S.A.', pendentes: 4, alertas: 0 },
+  { codigo: 'QZB3', nome: 'CD Vale Verde', cliente: 'Logística Exemplo S.A.', pendentes: 9, alertas: 0, favorita: true },
+  { codigo: 'QZH6', nome: 'Centro de Distribuição Norte', cliente: 'Logística Exemplo S.A.', pendentes: 12, alertas: 1, favorita: true, padrao: true },
+  { codigo: 'QZC2', nome: 'Estação de Entrega Leste', cliente: 'Logística Exemplo S.A.', pendentes: 7, alertas: 1 },
+  { codigo: 'QZD5', nome: 'Galpão Serra Azul', cliente: 'Armazéns Modelo Ltda', pendentes: 0, alertas: 0 },
+  { codigo: 'QZE1', nome: 'Manutenção Predial Sul', cliente: 'Armazéns Modelo Ltda', pendentes: 2, alertas: 0 },
+  { codigo: 'QZF4', nome: 'Reforma Escritório Centro', cliente: 'Cliente Fictício Ltda', pendentes: 0, alertas: 0 },
+  { codigo: 'QZG2', nome: 'Retrofit Mezanino Bloco C', cliente: 'Armazéns Modelo Ltda', pendentes: 0, alertas: 0 },
 ];
 
 export const TOTAL_PENDENTES = OBRAS_DEMO.reduce((s, o) => s + o.pendentes, 0);
