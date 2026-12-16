@@ -1,34 +1,28 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUpRight, FileText } from "lucide-react";
-import type { AcademyCourse } from "@/data/resumeData";
+import { ArrowUpRight, ChevronDown, FileText } from "lucide-react";
+import { COURSE_TOPICS, type AcademyCourse } from "@/data/resumeData";
 import { useContent } from "@/i18n/locale-context";
 import { reveal } from "@/lib/motion";
 
 const BADGE_SIZE = 600;
 
-// What the chosen badge covers. Every panel stays in the page (hidden), so the
+// What the chosen course covers. Every panel stays in the page (hidden), so the
 // text of all courses can still be found by search engines.
 function CourseDetails({ course }: { course: AcademyCourse }) {
   const { ui } = useContent();
   return (
     <>
-      <div className={course.modules && "grid gap-x-10 gap-y-6 md:grid-cols-2"}>
-        <div className="min-w-0">
-          <h4 className="font-display text-xl font-bold leading-tight tracking-tight text-fg">
+      <div className="flex items-start gap-5 sm:gap-7">
+        <div className="min-w-0 flex-1">
+          {/* On phones the row right above already carries the name. */}
+          <p className="mb-3 hidden font-display text-xl font-bold leading-tight tracking-tight text-fg md:block">
             {course.name}
-          </h4>
-          <p className="mt-1.5 font-mono text-xs text-fg-muted">
-            {course.hours
-              ? `${course.earnedOn} · ${ui.academyCard.hours(course.hours)}`
-              : course.earnedOn}
           </p>
-          <p className="mt-3 max-w-prose text-sm leading-relaxed text-fg-muted">
-            {course.description}
-          </p>
+          <p className="max-w-prose text-sm leading-relaxed text-fg-muted">{course.description}</p>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
             <a
               href={course.certificateUrl}
@@ -58,17 +52,28 @@ function CourseDetails({ course }: { course: AcademyCourse }) {
           </div>
         </div>
 
-        {course.modules && (
-          <div className="min-w-0">
-            <p className="text-xs font-semibold text-fg">{ui.academyCard.modules}</p>
-            <ul className="mt-2.5 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-fg-muted marker:text-accent">
-              {course.modules.map((m) => (
-                <li key={m}>{m}</li>
-              ))}
-            </ul>
-          </div>
-        )}
+        <Image
+          src={course.image}
+          alt=""
+          width={BADGE_SIZE}
+          height={BADGE_SIZE}
+          sizes="128px"
+          className="hidden h-auto w-32 shrink-0 sm:block"
+        />
       </div>
+
+      {course.modules && (
+        <div className="mt-6 border-t border-border pt-5">
+          <p className="text-xs font-semibold text-fg">{ui.academyCard.modules}</p>
+          <ul className="mt-2.5 list-disc gap-x-8 pl-4 text-xs leading-relaxed text-fg-muted marker:text-accent sm:columns-2">
+            {course.modules.map((m) => (
+              <li key={m} className="mb-1.5 break-inside-avoid">
+                {m}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div className="mt-6 border-t border-border pt-5">
         <p className="text-xs font-semibold text-fg">{ui.academyCard.skills}</p>
@@ -87,95 +92,111 @@ function CourseDetails({ course }: { course: AcademyCourse }) {
   );
 }
 
-// The badges share one shelf, side by side; picking one opens its details
-// below. A new course adds a badge to the shelf instead of another tall card.
+// One row per course, grouped by topic, with a single course open at a time.
+// From md up the details sit beside the list; on phones they open under the
+// row. Built to grow: a new course adds one row, not another card.
 export function AcademyShelf({ courses }: { courses: AcademyCourse[] }) {
   const { ui } = useContent();
-  const [active, setActive] = useState(courses[0].slug);
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const groups = COURSE_TOPICS.map((topic) => ({
+    topic,
+    items: courses.filter((c) => c.topic === topic),
+  })).filter((g) => g.items.length > 0);
+  const [active, setActive] = useState(groups[0].items[0].slug);
+  const tapped = useRef<{ row: HTMLElement; top: number } | null>(null);
 
-  function onKeyDown(event: KeyboardEvent, index: number) {
-    const last = courses.length - 1;
-    const target = {
-      ArrowRight: index === last ? 0 : index + 1,
-      ArrowLeft: index === 0 ? last : index - 1,
-      Home: 0,
-      End: last,
-    }[event.key];
-    if (target === undefined) return;
-    event.preventDefault();
-    setActive(courses[target].slug);
-    tabs.current[target]?.focus();
-  }
+  // On phones the course that closes may sit above the tapped row; keep that
+  // row where the finger is instead of letting the page jump.
+  useLayoutEffect(() => {
+    if (!tapped.current) return;
+    const { row, top } = tapped.current;
+    tapped.current = null;
+    const moved = row.getBoundingClientRect().top - top;
+    if (moved) window.scrollBy({ top: moved, behavior: "instant" });
+  }, [active]);
 
   return (
     <motion.div
       variants={reveal}
-      className="overflow-hidden rounded-2xl border border-border bg-panel"
+      // The last, flexible row takes the height the details have beyond the list.
+      style={{ "--rows": groups.length + courses.length } as CSSProperties}
+      className="overflow-hidden rounded-2xl border border-border bg-panel max-md:pb-2 md:grid md:grid-cols-[17rem_minmax(0,1fr)] md:grid-rows-[repeat(var(--rows),auto)_minmax(0.5rem,1fr)]"
     >
-      <div
-        role="tablist"
-        aria-label={ui.courses.ciscoHeading}
-        className="grid grid-cols-3 gap-1 border-b border-border p-2 sm:gap-2 sm:p-3"
-      >
-        {courses.map((course, index) => {
-          const selected = course.slug === active;
-          return (
-            <button
-              key={course.slug}
-              ref={(node) => {
-                tabs.current[index] = node;
-              }}
-              type="button"
-              role="tab"
-              id={`aba-${course.slug}`}
-              aria-selected={selected}
-              aria-controls={`curso-${course.slug}`}
-              tabIndex={selected ? 0 : -1}
-              onClick={() => setActive(course.slug)}
-              onKeyDown={(event) => onKeyDown(event, index)}
-              className="group relative flex flex-col items-center gap-3 rounded-lg px-1.5 py-3 text-center focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent sm:px-3 sm:py-5"
-            >
-              {selected && (
-                <motion.span
-                  layoutId="curso-cisco-ativo"
-                  transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                  className="absolute inset-0 rounded-lg border border-accent/40 bg-accent-soft/50"
-                />
-              )}
-              <Image
-                src={course.image}
-                alt=""
-                width={BADGE_SIZE}
-                height={BADGE_SIZE}
-                sizes="(min-width: 640px) 128px, 84px"
-                className={`relative h-auto w-full max-w-[84px] transition-opacity duration-300 sm:max-w-32 ${
-                  selected ? "opacity-100" : "opacity-65 group-hover:opacity-100"
-                }`}
-              />
-              <span
-                className={`relative text-balance text-xs font-semibold leading-snug transition-colors sm:text-sm ${
-                  selected ? "text-fg" : "text-fg-muted group-hover:text-fg"
-                }`}
-              >
-                {course.name}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      {courses.map((course) => (
-        <div
-          key={course.slug}
-          role="tabpanel"
-          id={`curso-${course.slug}`}
-          aria-labelledby={`aba-${course.slug}`}
-          hidden={course.slug !== active}
-          className="p-5 sm:p-8"
-        >
-          <CourseDetails course={course} />
-        </div>
+      {groups.map(({ topic, items }) => (
+        <Fragment key={topic}>
+          <p className="px-5 pb-1.5 pt-5 text-xs font-medium text-fg-muted md:col-start-1">
+            {ui.academyCard.topics[topic]}
+          </p>
+          {items.map((course) => {
+            const open = course.slug === active;
+            return (
+              <Fragment key={course.slug}>
+                <h4 className="px-2 md:col-start-1">
+                  <button
+                    type="button"
+                    id={`aba-${course.slug}`}
+                    aria-expanded={open}
+                    aria-controls={`curso-${course.slug}`}
+                    onClick={(event) => {
+                      if (open) return;
+                      const row = event.currentTarget;
+                      tapped.current = { row, top: row.getBoundingClientRect().top };
+                      setActive(course.slug);
+                    }}
+                    className="group relative flex w-full items-center gap-3 rounded-lg p-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
+                  >
+                    {open && (
+                      <motion.span
+                        layoutId="curso-cisco-ativo"
+                        transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                        className="absolute inset-0 rounded-lg border border-accent/40 bg-accent-soft/50"
+                      />
+                    )}
+                    <Image
+                      src={course.image}
+                      alt=""
+                      width={BADGE_SIZE}
+                      height={BADGE_SIZE}
+                      sizes="44px"
+                      className={`relative h-auto w-11 shrink-0 transition-opacity duration-300 ${
+                        open ? "opacity-100" : "opacity-65 group-hover:opacity-100"
+                      }`}
+                    />
+                    <span className="relative min-w-0 flex-1">
+                      <span
+                        className={`block text-sm font-semibold leading-snug transition-colors ${
+                          open ? "text-fg" : "text-fg-muted group-hover:text-fg"
+                        }`}
+                      >
+                        {course.name}
+                      </span>
+                      <span className="mt-0.5 block font-mono text-[11px] font-normal text-fg-muted">
+                        {course.hours
+                          ? `${course.earnedOn} · ${ui.academyCard.hours(course.hours)}`
+                          : course.earnedOn}
+                      </span>
+                    </span>
+                    <ChevronDown
+                      size={16}
+                      aria-hidden
+                      className={`relative mr-1 shrink-0 text-fg-muted transition-transform duration-300 md:hidden ${
+                        open ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                </h4>
+                <div
+                  role="region"
+                  id={`curso-${course.slug}`}
+                  aria-labelledby={`aba-${course.slug}`}
+                  hidden={!open}
+                  className="px-5 pb-5 pt-4 md:col-start-2 md:[grid-row:1/-1] md:border-l md:border-border md:p-8"
+                >
+                  <CourseDetails course={course} />
+                </div>
+              </Fragment>
+            );
+          })}
+        </Fragment>
       ))}
     </motion.div>
   );

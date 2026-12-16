@@ -37,6 +37,16 @@ export const uiPt = {
     viewProjects: "Ver projetos",
     contact: "Entrar em contato",
   },
+  snake: {
+    exit: "sair",
+    best: "recorde",
+    controls: "Controles do jogo",
+    hint: "ou deslize o dedo no tabuleiro",
+    up: "Cima",
+    down: "Baixo",
+    left: "Esquerda",
+    right: "Direita",
+  },
   heroTerminal: {
     production: "produção",
     since: "em produção desde",
@@ -77,8 +87,6 @@ export const uiPt = {
   courses: {
     eyebrow: "Aprendizado",
     title: "Certificações e cursos",
-    summary: (certifications: number, courses: number) =>
-      `${certifications} certificações com prova e ${courses} cursos concluídos, cada um com certificado ou selo para conferir.`,
     fortinetHeading: "Cursos da Fortinet",
     ciscoHeading: "Cursos da Cisco Networking Academy",
     claudeHeading: "Cursos da Claude Academy",
@@ -111,6 +119,7 @@ export const uiPt = {
     skills: "Competências adquiridas: ",
   },
   academyCard: {
+    topics: { security: "Segurança", systems: "Sistemas e redes", programming: "Programação" },
     skills: "Competências do selo",
     hours: (h: number) => `${h} horas`,
     modules: "Módulos do curso",
@@ -165,6 +174,16 @@ export const uiEn: Ui = {
     viewProjects: "See projects",
     contact: "Get in touch",
   },
+  snake: {
+    exit: "quit",
+    best: "best",
+    controls: "Game controls",
+    hint: "or swipe on the board",
+    up: "Up",
+    down: "Down",
+    left: "Left",
+    right: "Right",
+  },
   heroTerminal: {
     production: "production",
     since: "in production since",
@@ -205,8 +224,6 @@ export const uiEn: Ui = {
   courses: {
     eyebrow: "Learning",
     title: "Certifications and courses",
-    summary: (certifications: number, courses: number) =>
-      `${certifications} certifications earned by exam and ${courses} completed courses, each with a certificate or badge you can check.`,
     fortinetHeading: "Fortinet courses",
     ciscoHeading: "Cisco Networking Academy courses",
     claudeHeading: "Claude Academy courses",
@@ -239,6 +256,7 @@ export const uiEn: Ui = {
     skills: "Skills earned: ",
   },
   academyCard: {
+    topics: { security: "Security", systems: "Systems and networks", programming: "Programming" },
     skills: "Badge skills",
     hours: (h: number) => `${h} hours`,
     modules: "Course modules",

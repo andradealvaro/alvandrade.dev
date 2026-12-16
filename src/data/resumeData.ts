@@ -138,7 +138,8 @@ export const skills: SkillCategory[] = [
       "Active Directory",
       "Linux",
       "Office 365",
-      "Diagnóstico de hardware",
+      "Acesso remoto",
+      "Sienge",
       "Excel avançado",
     ],
   },
@@ -151,10 +152,13 @@ export const experience: Experience[] = [
     period: "2026 — atual",
     location: "Petrópolis, RJ",
     bullets: [
-      "Suporte técnico de infraestrutura (hardware, redes, Active Directory, Office 365) para as unidades administrativas e obras da empresa.",
-      "Projetei e desenvolvi três sistemas web internos do zero, descritos na seção de projetos, cobrindo levantamento de requisitos, design de interface, banco de dados, backend, frontend, testes e operação em produção.",
-      "Automatizei rotinas administrativas antes feitas manualmente em planilha, com scripts Python e VBA para geração de relatórios e padronização de dados.",
-      "Documentação técnica de processos internos e administração de permissões de acesso em SharePoint e Supabase.",
+      "Suporte técnico aos usuários do escritório e das obras, boa parte por acesso remoto: problemas no Windows, no e-mail, no Office 365 e no acesso aos sistemas.",
+      "Administração de usuários no Active Directory: criação de contas, senhas, grupos e permissões por setor.",
+      "Acesso às pastas do servidor de arquivos: mapeamento de unidades de rede, permissões de pasta e solução de falhas de acesso.",
+      "Suporte ao ERP Sienge, onde padronizei os perfis de acesso por setor, e administração de permissões no SharePoint.",
+      "Desenvolvimento e manutenção de três sistemas web internos, descritos na seção de projetos: do levantamento com os setores à publicação, aos backups e às correções, com apoio de ferramentas de IA.",
+      "Inventário de equipamentos e manuais para os usuários, organizados no portal interno que desenvolvi.",
+      "Automação de relatórios e padronização de planilhas com Python e VBA.",
     ],
   },
   {
@@ -304,17 +308,17 @@ export interface AboutLayer {
 }
 
 export const aboutLead =
-  "Trabalho nas duas pontas da TI: cuido da infraestrutura e desenvolvo os sistemas que as pessoas usam no dia a dia. Por isso penso o software inteiro, da rede até a tela.";
+  "Trabalho nas duas pontas da TI: dou suporte a quem usa e desenvolvo os sistemas do dia a dia. Por isso penso o software inteiro, do acesso até a tela.";
 
 const nfStats = projects.find((p) => p.slug === "solidum-nf")?.stats ?? [];
 const nfStat = (label: string) => nfStats.find((s) => s.label.includes(label))?.value;
 
-// Read top to bottom as the stack is built: network first, screen last.
+// Read top to bottom as the stack is built: access first, screen last.
 export const aboutLayers: AboutLayer[] = [
   {
-    key: "rede",
-    title: "Infraestrutura",
-    body: "Suporte a hardware, redes, Active Directory e Office 365 no escritório e nas obras, com o acesso de cada conta dado pela função.",
+    key: "acesso",
+    title: "Suporte e acessos",
+    body: "Suporte remoto ao escritório e às obras, com Active Directory, Office 365 e pastas do servidor. Cada conta recebe só o acesso que a função pede.",
     evidence: "Fortinet NSE 1, 2 e 3",
   },
   {
@@ -514,9 +518,13 @@ export const fortinetCourses: FortinetCourse[] = [
   },
 ];
 
+// Groups of the Cisco course list, in the order they are shown.
+export const COURSE_TOPICS = ["security", "systems", "programming"] as const;
+
 export interface AcademyCourse {
   slug: string;
   name: string;
+  topic: (typeof COURSE_TOPICS)[number];
   issuer: string;
   description: string;
   // Omitted when the issuer does not state a course workload.
@@ -533,11 +541,13 @@ export interface AcademyCourse {
 }
 
 // Cisco Networking Academy courses, each with a Credly badge and a PDF. The
-// first one is open when the page loads.
+// list groups them by topic, so a new course only needs an entry here (and its
+// English text in resumeData.en.ts).
 export const ciscoCourses: AcademyCourse[] = [
   {
     slug: "cisco-ethical-hacker",
     name: "Ethical Hacker",
+    topic: "security",
     issuer: "Cisco Networking Academy",
     description:
       "Segurança ofensiva na prática: reconhecimento passivo e ativo, varredura e análise de vulnerabilidades, ataques a redes, aplicações web, nuvem e dispositivos móveis, engenharia social, pós-exploração e elaboração do relatório final de um teste de penetração.",
@@ -574,6 +584,7 @@ export const ciscoCourses: AcademyCourse[] = [
   {
     slug: "cisco-linux-essentials",
     name: "Linux Essentials",
+    topic: "systems",
     issuer: "Cisco Networking Academy",
     description:
       "Fundamentos do Linux em 70 horas, com 24 laboratórios práticos numa máquina virtual: linha de comando, arquivos e permissões, usuários e grupos, backups, scripts de shell e segurança do sistema.",
@@ -599,6 +610,7 @@ export const ciscoCourses: AcademyCourse[] = [
   {
     slug: "cisco-python-essentials-1",
     name: "Python Essentials 1",
+    topic: "programming",
     issuer: "Cisco Networking Academy",
     description:
       "Fundamentos de programação com Python, em parceria com o OpenEDG Python Institute: variáveis e operadores, decisões e repetição, listas, tuplas e dicionários, funções e tratamento de exceções.",

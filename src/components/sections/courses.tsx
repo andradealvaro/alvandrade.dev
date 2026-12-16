@@ -182,16 +182,11 @@ function MobileCarousel() {
 }
 
 export function Courses() {
-  const { courses, fortinetTrack, fortinetCourses, ciscoCourses, coursesInProgress, ui } =
-    useContent();
-  const courseCount = courses.length + fortinetCourses.length + ciscoCourses.length;
+  const { fortinetTrack, fortinetCourses, ciscoCourses, coursesInProgress, ui } = useContent();
   return (
     <section id="cursos" className="border-b border-border">
       <div className="mx-auto max-w-4xl px-6 py-24">
         <SectionHeading eyebrow={ui.courses.eyebrow} title={ui.courses.title} />
-        <p className="mt-3 text-balance text-sm leading-relaxed text-fg-muted">
-          {ui.courses.summary(fortinetTrack.items.length, courseCount)}
-        </p>
 
         <motion.div
           initial="hidden"

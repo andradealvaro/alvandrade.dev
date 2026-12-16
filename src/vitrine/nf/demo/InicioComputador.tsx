@@ -37,9 +37,9 @@ const GRUPOS: { titulo: string; itens: ItemMenu[] }[] = [
 function BarraLateral() {
   return (
     <aside className="w-[212px] shrink-0 h-full flex flex-col" style={{ background: 'linear-gradient(160deg,#1A2132 0%,#12172C 100%)' }}>
-      <div className="h-16 px-4 flex items-center gap-2.5">
-        <span className="w-8 h-8 rounded-[10px] bg-white/10 inline-flex items-center justify-center font-display font-bold text-[16px] text-white">S</span>
-        <span className="text-[14px] font-semibold text-white">Solidum NF</span>
+      <div className="h-16 flex items-center justify-center">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/vitrine/solidum-horizontal.svg" alt="Solidum" className="h-9 w-auto max-w-none brightness-0 invert" />
       </div>
       <div className="h-px bg-white/[0.06] mx-3" />
       <nav className="flex-1 px-3 pt-3 space-y-4 overflow-hidden">

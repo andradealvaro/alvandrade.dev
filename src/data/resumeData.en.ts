@@ -89,7 +89,8 @@ export const skills: SkillCategory[] = [
       "Active Directory",
       "Linux",
       "Office 365",
-      "Hardware diagnostics",
+      "Remote support",
+      "Sienge",
       "Advanced Excel",
     ],
   },
@@ -102,10 +103,13 @@ export const experience: Experience[] = [
     period: "2026 — present",
     location: "Petrópolis, RJ",
     bullets: [
-      "Infrastructure support (hardware, networking, Active Directory, Office 365) for the company's offices and construction sites.",
-      "Designed and built three internal web systems from scratch, described in the projects section, covering requirements gathering, interface design, database, backend, frontend, testing and running them in production.",
-      "Automated administrative routines that used to be done by hand in spreadsheets, using Python and VBA scripts to generate reports and standardize data.",
-      "Technical documentation of internal processes and management of access permissions in SharePoint and Supabase.",
+      "Technical support for office and construction site staff, much of it by remote access: issues with Windows, e-mail, Office 365 and access to company systems.",
+      "User administration in Active Directory: creating accounts, passwords, groups and permissions by department.",
+      "Access to file server folders: mapping network drives, folder permissions and fixing access failures.",
+      "Support for the Sienge ERP, where I standardized access profiles by department, and permission management in SharePoint.",
+      "Development and maintenance of three internal web systems, described in the projects section: from gathering requirements with each department to release, backups and fixes, with the help of AI tools.",
+      "Equipment inventory and user manuals, organized in the internal portal I built.",
+      "Report automation and spreadsheet standardization with Python and VBA.",
     ],
   },
   {
@@ -237,15 +241,15 @@ export const productionSnapshot: typeof pt.productionSnapshot = {
 };
 
 export const aboutLead =
-  "I work at both ends of IT: I look after the infrastructure and build the systems people use every day. That is why I think about the whole piece of software, from the network to the screen.";
+  "I work at both ends of IT: I support the people who use the systems and build the ones they rely on every day. That is why I think about the whole piece of software, from access to the screen.";
 
 const nfStats = nf.stats ?? [];
 
 export const aboutLayers: AboutLayer[] = [
   {
-    key: "network",
-    title: "Infrastructure",
-    body: "Support for hardware, networking, Active Directory and Office 365 at the office and on site, with each account's access set by its role.",
+    key: "access",
+    title: "Support and access",
+    body: "Remote support for the office and construction sites, with Active Directory, Office 365 and server folders. Each account gets only the access its role needs.",
     evidence: "Fortinet NSE 1, 2 and 3",
   },
   {

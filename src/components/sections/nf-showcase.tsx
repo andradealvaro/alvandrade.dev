@@ -104,10 +104,15 @@ export function NfShowcase() {
           <span aria-hidden className="absolute -left-[2px] top-[18%] h-[6%] w-[3px] rounded-l-sm bg-neutral-700" />
           <span aria-hidden className="absolute -left-[2px] top-[27%] h-[10%] w-[3px] rounded-l-sm bg-neutral-700" />
           <span aria-hidden className="absolute -right-[2px] top-[24%] h-[13%] w-[3px] rounded-r-sm bg-neutral-700" />
-          <div className="relative rounded-[17cqw] bg-neutral-900 p-[3.2cqw] shadow-2xl shadow-black/50 ring-1 ring-white/10">
-            <div className="overflow-hidden rounded-[14cqw] bg-panel">
+          <div className="relative rounded-[17cqw] bg-neutral-900 p-[3.2cqw] shadow-2xl shadow-black/50 ring-1 ring-neutral-900 dark:ring-white/10">
+            {/* Fundo e aro na cor da moldura: com fundo claro, um fio branco vazava nas curvas. */}
+            <div className="relative isolate overflow-hidden rounded-[14cqw] bg-neutral-900">
               {tema && <Tela src={`/vitrine/nf/celular${query}`} {...CELULAR} />}
               {!tema && <div style={{ aspectRatio: `${CELULAR.largura} / ${CELULAR.altura}` }} />}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-0 z-10 rounded-[14cqw] shadow-[inset_0_0_0_1.5px_#171717]"
+              />
             </div>
           </div>
         </div>

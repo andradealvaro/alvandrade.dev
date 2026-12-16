@@ -32,7 +32,8 @@ export default function InicioCelular() {
 
       <header className="shrink-0 h-[60px] px-3 flex items-center justify-between" style={{ background: NAVY }}>
         <span className="flex items-center gap-2 min-w-0">
-          <span className="w-8 h-8 rounded-[10px] bg-white/10 inline-flex items-center justify-center font-display font-bold text-[16px] text-white">S</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/vitrine/solidum-s.svg" alt="" className="h-8 w-auto shrink-0 brightness-0 invert" />
           <span className="text-[14px] font-semibold text-white">Solidum NF</span>
         </span>
         <span className="flex items-center gap-1 text-white/80">

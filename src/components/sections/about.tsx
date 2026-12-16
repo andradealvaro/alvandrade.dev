@@ -7,7 +7,7 @@ import { SectionHeading } from "./section-heading";
 
 const ROW_STEP = 0.12;
 
-// The work as one stack, built from the network up to the screen. A single
+// The work as one stack, built from access up to the screen. A single
 // rail draws down through the layers as they land, then stays still.
 export function About() {
   const { aboutLayers, aboutLead, ui } = useContent();
