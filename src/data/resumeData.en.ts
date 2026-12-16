@@ -356,6 +356,11 @@ const ciscoText: Record<string, Pick<AcademyCourse, "description" | "earnedOn" |
       "Functions, tuples, dictionaries, exceptions, and data processing",
     ],
   },
+  "cisco-python-essentials-2": {
+    description:
+      "Intermediate Python, in partnership with the OpenEDG Python Institute: modules, packages and PIP, exceptions, file processing and object-oriented programming. Prepares for the PCAP certification.",
+    earnedOn: "Dec 2026",
+  },
 };
 
 export const ciscoCourses: AcademyCourse[] = pt.ciscoCourses.map((c) => ({

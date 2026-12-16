@@ -636,6 +636,36 @@ export const ciscoCourses: AcademyCourse[] = [
       "https://www.credly.com/badges/537ce337-4a1e-4e2a-9a02-6272eab6d237/public_url",
     image: "/certificados/cisco-python-essentials-1.webp",
   },
+  {
+    slug: "cisco-python-essentials-2",
+    name: "Python Essentials 2",
+    topic: "programming",
+    issuer: "Cisco Networking Academy",
+    description:
+      "Python em nível intermediário, em parceria com o OpenEDG Python Institute: módulos, pacotes e PIP, exceções, processamento de arquivos e programação orientada a objetos. Prepara para a certificação PCAP.",
+    hours: 40,
+    earnedOn: "dez 2026",
+    skills: [
+      "Object Oriented Programming",
+      "Classes",
+      "Objects",
+      "Inheritance",
+      "Polymorphism",
+      "Methods",
+      "Properties",
+      "Exceptions",
+      "Modules",
+      "Packages",
+      "PIP",
+      "Iterators",
+      "Generators",
+      "Python",
+    ],
+    certificateUrl: "/certificados/cisco-python-essentials-2-certificado.pdf",
+    verifyUrl:
+      "https://www.credly.com/badges/44471e71-fe7e-4880-93af-8c3ffecfbbad/public_url",
+    image: "/certificados/cisco-python-essentials-2.webp",
+  },
 ];
 
 // Shown under the Cisco courses, so list only Cisco ones here.
