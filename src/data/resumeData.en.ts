@@ -367,6 +367,16 @@ const ciscoText: Record<string, Pick<AcademyCourse, "description" | "earnedOn" |
       "Miscellaneous",
     ],
   },
+  "cisco-javascript-essentials-1": {
+    description:
+      "JavaScript fundamentals, in partnership with the OpenEDG JS Institute: syntax, variables and data types, operators, flow control, functions, error handling and debugging.",
+    earnedOn: "Dec 2026",
+  },
+  "cisco-javascript-essentials-2": {
+    description:
+      "Intermediate JavaScript, in partnership with the OpenEDG JS Institute: objects, prototypes, classes and inheritance, Map and Set, JSON, regular expressions and asynchronous programming.",
+    earnedOn: "Dec 2026",
+  },
 };
 
 export const ciscoCourses: AcademyCourse[] = pt.ciscoCourses.map((c) => ({
