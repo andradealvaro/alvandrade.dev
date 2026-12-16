@@ -19,32 +19,35 @@ export default function InicioCelular() {
 
   return (
     <div className="h-screen flex flex-col overflow-hidden bg-[var(--bg)] select-none">
-      {/* Barra de status + ilha, no mesmo azul-marinho do cabeçalho do app */}
-      <div className="relative shrink-0 h-[50px] px-8 flex items-center justify-between text-white" style={{ background: NAVY }}>
-        <span className="text-[15px] font-semibold tracking-[-0.2px] w-[54px] text-center">9:41</span>
-        <span aria-hidden className="absolute left-1/2 top-[11px] -translate-x-1/2 w-[122px] h-[34px] rounded-full bg-black" />
-        <span className="flex items-center gap-1.5">
-          <Signal className="w-[17px] h-[17px]" strokeWidth={2.4} />
-          <Wifi className="w-[17px] h-[17px]" strokeWidth={2.4} />
-          <BatteryFull className="w-[24px] h-[24px]" strokeWidth={1.8} />
-        </span>
-      </div>
-
-      <header className="shrink-0 h-[60px] px-3 flex items-center justify-between" style={{ background: NAVY }}>
-        <span className="flex items-center gap-2 min-w-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/vitrine/solidum-s.svg" alt="" className="h-8 w-auto shrink-0 brightness-0 invert" />
-          <span className="text-[14px] font-semibold text-white">Solidum NF</span>
-        </span>
-        <span className="flex items-center gap-1 text-white/80">
-          <span className="w-9 h-9 inline-flex items-center justify-center"><Search className="w-[18px] h-[18px]" strokeWidth={1.75} /></span>
-          <span className="relative w-9 h-9 inline-flex items-center justify-center">
-            <Bell className="w-[18px] h-[18px]" strokeWidth={1.75} />
-            <span className="absolute top-[7px] right-[8px] w-2 h-2 rounded-full bg-[#F2555A] ring-2 ring-[#161C30]" />
+      {/* Barra de status + ilha e cabeçalho num fundo só: com um fundo em cada, a tela reduzida
+          mostrava um fio claro entre os dois. */}
+      <div className="shrink-0" style={{ background: NAVY }}>
+        <div className="relative shrink-0 h-[50px] px-8 flex items-center justify-between text-white">
+          <span className="text-[15px] font-semibold tracking-[-0.2px] w-[54px] text-center">9:41</span>
+          <span aria-hidden className="absolute left-1/2 top-[11px] -translate-x-1/2 w-[122px] h-[34px] rounded-full bg-black" />
+          <span className="flex items-center gap-1.5">
+            <Signal className="w-[17px] h-[17px]" strokeWidth={2.4} />
+            <Wifi className="w-[17px] h-[17px]" strokeWidth={2.4} />
+            <BatteryFull className="w-[24px] h-[24px]" strokeWidth={1.8} />
           </span>
-          <span className="ml-1 w-8 h-8 rounded-full bg-[#3654F6] inline-flex items-center justify-center text-[12px] font-semibold text-white">VI</span>
-        </span>
-      </header>
+        </div>
+
+        <header className="shrink-0 h-[60px] px-3 flex items-center justify-between">
+          <span className="flex items-center gap-2 min-w-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/vitrine/solidum-s.svg" alt="" className="h-8 w-auto shrink-0 brightness-0 invert" />
+            <span className="text-[14px] font-semibold text-white">Solidum NF</span>
+          </span>
+          <span className="flex items-center gap-1 text-white/80">
+            <span className="w-9 h-9 inline-flex items-center justify-center"><Search className="w-[18px] h-[18px]" strokeWidth={1.75} /></span>
+            <span className="relative w-9 h-9 inline-flex items-center justify-center">
+              <Bell className="w-[18px] h-[18px]" strokeWidth={1.75} />
+              <span className="absolute top-[7px] right-[8px] w-2 h-2 rounded-full bg-[#F2555A] ring-2 ring-[#161C30]" />
+            </span>
+            <span className="ml-1 w-8 h-8 rounded-full bg-[#3654F6] inline-flex items-center justify-center text-[12px] font-semibold text-white">VI</span>
+          </span>
+        </header>
+      </div>
 
       <main className="flex-1 min-h-0 overflow-hidden px-4 pt-3 space-y-4">
         <div>

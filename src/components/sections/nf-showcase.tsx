@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import { useContent } from "@/i18n/locale-context";
 import { reveal } from "@/lib/motion";
@@ -10,10 +10,32 @@ import { reveal } from "@/lib/motion";
 // São imagens vivas: sem rolagem nem toque dentro delas; só o tema acompanha o do site.
 
 const COMPUTADOR = { largura: 1280, altura: 700 };
+// Em tela estreita a janela do computador é mais alta, para ficar na altura do celular ao lado.
+// As mesmas medidas estão na classe PROPORCAO, que vale antes de o navegador medir a tela.
+const COMPUTADOR_ESTREITO = { largura: 900, altura: 890 };
+const PROPORCAO = "aspect-[900/890] md:aspect-[1280/700]";
 const CELULAR = { largura: 390, altura: 844 };
+
+const LARGA = "(min-width: 48rem)";
+
+function useTelaLarga() {
+  return useSyncExternalStore(
+    (avisar) => {
+      const mq = window.matchMedia(LARGA);
+      mq.addEventListener("change", avisar);
+      return () => mq.removeEventListener("change", avisar);
+    },
+    () => window.matchMedia(LARGA).matches,
+    () => true,
+  );
+}
 
 function temaEscuro() {
   return document.documentElement.getAttribute("data-theme") !== "light";
+}
+
+function avisarTema(tela: HTMLIFrameElement) {
+  tela.contentWindow?.postMessage({ tipo: "vitrine-tema", escuro: temaEscuro() }, window.location.origin);
 }
 
 /** Desenha a página do iframe no tamanho nativo e a reduz para a largura disponível. */
@@ -52,15 +74,13 @@ export function NfShowcase() {
   const t = ui.showcase;
   const palcoRef = useRef<HTMLDivElement>(null);
   const [tema, setTema] = useState<"claro" | "escuro" | null>(null);
+  const computador = useTelaLarga() ? COMPUTADOR : COMPUTADOR_ESTREITO;
 
   // As telas nascem no tema do site e acompanham a troca sem recarregar.
   useEffect(() => {
     const aplicar = () => {
-      const escuro = temaEscuro();
-      setTema((atual) => atual ?? (escuro ? "escuro" : "claro"));
-      palcoRef.current?.querySelectorAll("iframe").forEach((f) =>
-        f.contentWindow?.postMessage({ tipo: "vitrine-tema", escuro }, window.location.origin),
-      );
+      setTema((atual) => atual ?? (temaEscuro() ? "escuro" : "claro"));
+      palcoRef.current?.querySelectorAll("iframe").forEach(avisarTema);
     };
     aplicar();
     const obs = new MutationObserver(aplicar);
@@ -94,26 +114,27 @@ export function NfShowcase() {
               Solidum NF
             </span>
           </div>
-          {tema && <Tela src={`/vitrine/nf/computador${query}`} {...COMPUTADOR} />}
-          {!tema && <div style={{ aspectRatio: `${COMPUTADOR.largura} / ${COMPUTADOR.altura}` }} />}
+          {tema && <Tela src={`/vitrine/nf/computador${query}`} {...computador} />}
+          {!tema && <div className={PROPORCAO} />}
         </div>
 
         {/* Celular: à direita, por cima do canto do computador */}
-        <div className="@container relative -mt-12 ml-auto mr-3 w-[44%] max-w-[230px] sm:-mt-32 md:absolute md:bottom-0 md:right-0 md:mr-0 md:mt-0 md:w-[25%] md:max-w-none">
+        <div className="@container absolute bottom-0 right-2.5 w-[44%] md:right-0 md:w-[25%]">
           {/* botões laterais */}
           <span aria-hidden className="absolute -left-[2px] top-[18%] h-[6%] w-[3px] rounded-l-sm bg-neutral-700" />
           <span aria-hidden className="absolute -left-[2px] top-[27%] h-[10%] w-[3px] rounded-l-sm bg-neutral-700" />
           <span aria-hidden className="absolute -right-[2px] top-[24%] h-[13%] w-[3px] rounded-r-sm bg-neutral-700" />
-          <div className="relative rounded-[17cqw] bg-neutral-900 p-[3.2cqw] shadow-2xl shadow-black/50 ring-1 ring-neutral-900 dark:ring-white/10">
-            {/* Fundo e aro na cor da moldura: com fundo claro, um fio branco vazava nas curvas. */}
-            <div className="relative isolate overflow-hidden rounded-[14cqw] bg-neutral-900">
+          {/* A moldura é um aro desenhado por cima, e a tela termina embaixo dele. Se as duas
+              acabassem na mesma curva, a tela clara vazaria um pontilhado branco nos cantos. */}
+          <div className="relative rounded-[17cqw] bg-neutral-900 p-[calc(3.2cqw-1px)] shadow-2xl shadow-black/50 dark:ring-1 dark:ring-white/10">
+            <div className="overflow-hidden rounded-[12.5cqw]">
               {tema && <Tela src={`/vitrine/nf/celular${query}`} {...CELULAR} />}
               {!tema && <div style={{ aspectRatio: `${CELULAR.largura} / ${CELULAR.altura}` }} />}
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-0 z-10 rounded-[14cqw] shadow-[inset_0_0_0_1.5px_#171717]"
-              />
             </div>
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-0 z-10 rounded-[17cqw] border-[3.2cqw] border-neutral-900"
+            />
           </div>
         </div>
       </div>

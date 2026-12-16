@@ -170,7 +170,7 @@ export default function InicioComputador() {
             </div>
             <div className="flex items-center gap-2">
               <span className={`${BOTAO} bg-[var(--accent)] text-white`}><FileText className="w-4 h-4" strokeWidth={1.75} />Central de Notas</span>
-              <span className={`${BOTAO} border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)]`}>
+              <span className={`${BOTAO} max-[1000px]:hidden border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)]`}>
                 Inserir NF
                 <kbd className="rounded-md border border-[var(--border)] px-1.5 text-[11px] font-sans font-medium text-[var(--ink-faint)]">U</kbd>
               </span>
@@ -209,7 +209,7 @@ export default function InicioComputador() {
             </span>
           </div>
 
-          <div className="grid grid-cols-4 gap-4">
+          <div className="grid grid-cols-4 max-[1000px]:grid-cols-2 gap-4">
             {OBRAS_DEMO.map(o => <CartaoObra key={o.codigo} obra={o} />)}
           </div>
         </main>

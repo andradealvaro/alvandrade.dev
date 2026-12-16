@@ -1,203 +1,169 @@
 "use client";
 
-import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useRef, type MouseEvent } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUpRight, ChevronDown, FileText } from "lucide-react";
+import { ArrowUpRight, ChevronRight, FileText, X } from "lucide-react";
 import { COURSE_TOPICS, type AcademyCourse } from "@/data/resumeData";
 import { useContent } from "@/i18n/locale-context";
-import { reveal } from "@/lib/motion";
+import { reveal, stagger } from "@/lib/motion";
 
 const BADGE_SIZE = 600;
 
-// What the chosen course covers. Every panel stays in the page (hidden), so the
-// text of all courses can still be found by search engines.
-function CourseDetails({ course }: { course: AcademyCourse }) {
+// Everything beyond the badge itself lives here, one click away. The window has
+// the same size for every course; a long one scrolls inside.
+function CourseDialog({
+  course,
+  dialogRef,
+}: {
+  course: AcademyCourse;
+  dialogRef: (node: HTMLDialogElement | null) => void;
+}) {
   const { ui } = useContent();
+  const titleId = `curso-${course.slug}`;
+
+  // A click on the dialog element itself is a click on the backdrop.
+  function closeOnBackdrop(event: MouseEvent<HTMLDialogElement>) {
+    if (event.target === event.currentTarget) event.currentTarget.close();
+  }
+
   return (
-    <>
-      <div className="flex items-start gap-5 sm:gap-7">
-        <div className="min-w-0 flex-1">
-          {/* On phones the row right above already carries the name. */}
-          <p className="mb-3 hidden font-display text-xl font-bold leading-tight tracking-tight text-fg md:block">
-            {course.name}
-          </p>
-          <p className="max-w-prose text-sm leading-relaxed text-fg-muted">{course.description}</p>
-          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <a
-              href={course.certificateUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={ui.certification.openCertificate(course.name, course.issuer)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-fg transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    <dialog
+      ref={dialogRef}
+      aria-labelledby={titleId}
+      onClick={closeOnBackdrop}
+      className="m-auto h-[min(36rem,86dvh)] w-[min(40rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-border bg-panel p-0 text-fg opacity-0 shadow-2xl shadow-black/40 transition-[opacity,translate,overlay,display] duration-200 ease-out transition-discrete backdrop:bg-black/60 open:opacity-100 motion-safe:translate-y-2 motion-safe:open:translate-y-0 starting:open:opacity-0 motion-safe:starting:open:translate-y-2 max-sm:mb-0 max-sm:h-[82dvh] max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none"
+    >
+      <div className="flex h-full flex-col">
+        <header className="flex items-center gap-4 border-b border-border p-5 sm:gap-5 sm:p-6">
+          <Image
+            src={course.image}
+            alt=""
+            width={BADGE_SIZE}
+            height={BADGE_SIZE}
+            sizes="80px"
+            className="h-auto w-16 shrink-0 sm:w-20"
+          />
+          <div className="min-w-0 flex-1">
+            <h4
+              id={titleId}
+              className="font-display text-xl font-bold leading-tight tracking-tight text-fg"
             >
-              <FileText size={13} />
-              {ui.academyCard.certificatePdf}
-            </a>
-            {course.verifyUrl && (
-              <a
-                href={course.verifyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={ui.certification.verifyBadge(course.name)}
-                className="group inline-flex items-center gap-1 rounded text-xs font-medium text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-              >
-                {ui.academyCard.verifyCredly}
-                <ArrowUpRight
-                  size={13}
-                  className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                />
-              </a>
-            )}
+              {course.name}
+            </h4>
+            <p className="mt-1 text-sm text-fg-muted">
+              {course.hours
+                ? `${ui.academyCard.hours(course.hours)}, ${course.earnedOn}`
+                : course.earnedOn}
+            </p>
+          </div>
+          <form method="dialog" className="self-start">
+            <button
+              aria-label={ui.academyCard.close}
+              className="-mr-2 -mt-2 flex h-10 w-10 items-center justify-center rounded-lg text-fg-muted transition-colors hover:bg-bg-subtle hover:text-fg focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              <X size={18} aria-hidden />
+            </button>
+          </form>
+        </header>
+
+        <div className="custom-scrollbar min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain p-5 text-sm leading-relaxed text-fg-muted sm:p-6">
+          <p>{course.description}</p>
+          {course.modules && (
+            <div>
+              <p className="font-semibold text-fg">{ui.academyCard.modules}</p>
+              <ul className="mt-2 list-disc space-y-1 pl-4 marker:text-accent">
+                {course.modules.map((m) => (
+                  <li key={m}>{m}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <div>
+            <p className="font-semibold text-fg">{ui.academyCard.skills}</p>
+            <p className="mt-2">{course.skills.join(", ")}</p>
           </div>
         </div>
 
-        <Image
-          src={course.image}
-          alt=""
-          width={BADGE_SIZE}
-          height={BADGE_SIZE}
-          sizes="128px"
-          className="hidden h-auto w-32 shrink-0 sm:block"
-        />
-      </div>
-
-      {course.modules && (
-        <div className="mt-6 border-t border-border pt-5">
-          <p className="text-xs font-semibold text-fg">{ui.academyCard.modules}</p>
-          <ul className="mt-2.5 list-disc gap-x-8 pl-4 text-xs leading-relaxed text-fg-muted marker:text-accent sm:columns-2">
-            {course.modules.map((m) => (
-              <li key={m} className="mb-1.5 break-inside-avoid">
-                {m}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      <div className="mt-6 border-t border-border pt-5">
-        <p className="text-xs font-semibold text-fg">{ui.academyCard.skills}</p>
-        <ul className="mt-2.5 flex flex-wrap gap-1.5">
-          {course.skills.map((skill) => (
-            <li
-              key={skill}
-              className="rounded-md border border-border px-2 py-1 text-xs text-fg-muted"
+        <footer className="flex items-center gap-5 border-t border-border px-5 py-4 sm:px-6">
+          <a
+            href={course.certificateUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={ui.certification.openCertificate(course.name, course.issuer)}
+            className="inline-flex min-h-10 items-center gap-2 rounded-md border border-border px-3.5 text-sm font-medium text-fg transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <FileText size={15} aria-hidden />
+            {ui.academyCard.certificatePdf}
+          </a>
+          {course.verifyUrl && (
+            <a
+              href={course.verifyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={ui.certification.verifyBadge(course.name)}
+              className="inline-flex min-h-10 items-center gap-1 rounded text-sm font-medium text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              {skill}
-            </li>
-          ))}
-        </ul>
+              {ui.academyCard.verifyCredly}
+              <ArrowUpRight size={15} aria-hidden />
+            </a>
+          )}
+        </footer>
       </div>
-    </>
+    </dialog>
   );
 }
 
-// One row per course, grouped by topic, with a single course open at a time.
-// From md up the details sit beside the list; on phones they open under the
-// row. Built to grow: a new course adds one row, not another card.
+// A wall of equal tiles: badge, area and name. Opening one never moves the page,
+// and a new course is just one more tile.
 export function AcademyShelf({ courses }: { courses: AcademyCourse[] }) {
   const { ui } = useContent();
-  const groups = COURSE_TOPICS.map((topic) => ({
-    topic,
-    items: courses.filter((c) => c.topic === topic),
-  })).filter((g) => g.items.length > 0);
-  const [active, setActive] = useState(groups[0].items[0].slug);
-  const tapped = useRef<{ row: HTMLElement; top: number } | null>(null);
-
-  // On phones the course that closes may sit above the tapped row; keep that
-  // row where the finger is instead of letting the page jump.
-  useLayoutEffect(() => {
-    if (!tapped.current) return;
-    const { row, top } = tapped.current;
-    tapped.current = null;
-    const moved = row.getBoundingClientRect().top - top;
-    if (moved) window.scrollBy({ top: moved, behavior: "instant" });
-  }, [active]);
+  const dialogs = useRef(new Map<string, HTMLDialogElement | null>());
+  const ordered = COURSE_TOPICS.flatMap((topic) => courses.filter((c) => c.topic === topic));
+  // Four across only when that leaves no nearly empty last row.
+  const fourAcross = courses.length === 4 || courses.length > 6;
 
   return (
-    <motion.div
-      variants={reveal}
-      // The last, flexible row takes the height the details have beyond the list.
-      style={{ "--rows": groups.length + courses.length } as CSSProperties}
-      className="overflow-hidden rounded-2xl border border-border bg-panel max-md:pb-2 md:grid md:grid-cols-[17rem_minmax(0,1fr)] md:grid-rows-[repeat(var(--rows),auto)_minmax(0.5rem,1fr)]"
+    <motion.ul
+      variants={stagger(0.06)}
+      className={`grid gap-3 sm:gap-4 ${
+        fourAcross ? "sm:grid-cols-2 md:grid-cols-4" : "sm:grid-cols-3"
+      }`}
     >
-      {groups.map(({ topic, items }) => (
-        <Fragment key={topic}>
-          <p className="px-5 pb-1.5 pt-5 text-xs font-medium text-fg-muted md:col-start-1">
-            {ui.academyCard.topics[topic]}
-          </p>
-          {items.map((course) => {
-            const open = course.slug === active;
-            return (
-              <Fragment key={course.slug}>
-                <h4 className="px-2 md:col-start-1">
-                  <button
-                    type="button"
-                    id={`aba-${course.slug}`}
-                    aria-expanded={open}
-                    aria-controls={`curso-${course.slug}`}
-                    onClick={(event) => {
-                      if (open) return;
-                      const row = event.currentTarget;
-                      tapped.current = { row, top: row.getBoundingClientRect().top };
-                      setActive(course.slug);
-                    }}
-                    className="group relative flex w-full items-center gap-3 rounded-lg p-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
-                  >
-                    {open && (
-                      <motion.span
-                        layoutId="curso-cisco-ativo"
-                        transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                        className="absolute inset-0 rounded-lg border border-accent/40 bg-accent-soft/50"
-                      />
-                    )}
-                    <Image
-                      src={course.image}
-                      alt=""
-                      width={BADGE_SIZE}
-                      height={BADGE_SIZE}
-                      sizes="44px"
-                      className={`relative h-auto w-11 shrink-0 transition-opacity duration-300 ${
-                        open ? "opacity-100" : "opacity-65 group-hover:opacity-100"
-                      }`}
-                    />
-                    <span className="relative min-w-0 flex-1">
-                      <span
-                        className={`block text-sm font-semibold leading-snug transition-colors ${
-                          open ? "text-fg" : "text-fg-muted group-hover:text-fg"
-                        }`}
-                      >
-                        {course.name}
-                      </span>
-                      <span className="mt-0.5 block font-mono text-[11px] font-normal text-fg-muted">
-                        {course.hours
-                          ? `${course.earnedOn} · ${ui.academyCard.hours(course.hours)}`
-                          : course.earnedOn}
-                      </span>
-                    </span>
-                    <ChevronDown
-                      size={16}
-                      aria-hidden
-                      className={`relative mr-1 shrink-0 text-fg-muted transition-transform duration-300 md:hidden ${
-                        open ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-                </h4>
-                <div
-                  role="region"
-                  id={`curso-${course.slug}`}
-                  aria-labelledby={`aba-${course.slug}`}
-                  hidden={!open}
-                  className="px-5 pb-5 pt-4 md:col-start-2 md:[grid-row:1/-1] md:border-l md:border-border md:p-8"
-                >
-                  <CourseDetails course={course} />
-                </div>
-              </Fragment>
-            );
-          })}
-        </Fragment>
+      {ordered.map((course) => (
+        <motion.li key={course.slug} variants={reveal}>
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            onClick={() => dialogs.current.get(course.slug)?.showModal()}
+            className="group flex h-full w-full items-center gap-4 rounded-2xl border border-border bg-panel p-3.5 text-left transition-colors hover:border-accent/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:flex-col sm:gap-0 sm:px-4 sm:pb-6 sm:pt-8 sm:text-center"
+          >
+            <Image
+              src={course.image}
+              alt=""
+              width={BADGE_SIZE}
+              height={BADGE_SIZE}
+              sizes="(min-width: 640px) 128px, 64px"
+              className="h-auto w-16 shrink-0 transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1 sm:w-32"
+            />
+            <span className="min-w-0 flex-1 sm:mt-6">
+              <span className="block text-xs text-fg-muted">
+                {ui.academyCard.topics[course.topic]}
+              </span>
+              <span className="mt-1 block text-balance font-display text-base font-semibold leading-snug text-fg">
+                {course.name}
+              </span>
+            </span>
+            <ChevronRight size={18} aria-hidden className="shrink-0 text-fg-muted sm:hidden" />
+          </button>
+          <CourseDialog
+            course={course}
+            dialogRef={(node) => {
+              dialogs.current.set(course.slug, node);
+            }}
+          />
+        </motion.li>
       ))}
-    </motion.div>
+    </motion.ul>
   );
 }

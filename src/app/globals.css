@@ -111,3 +111,9 @@ body {
   background: #10b981;
 }
 
+/* A page behind an open window stays still, and keeps the scrollbar space so
+   nothing shifts sideways. */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}

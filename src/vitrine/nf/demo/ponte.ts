@@ -16,6 +16,10 @@ export function useMensagensDoPai() {
       }
     };
     window.addEventListener('message', ouvir);
+    // A tela só carrega perto de aparecer: o tema do site pode ter mudado depois que o endereço
+    // (?tema=) foi montado, então confere direto na página de fora.
+    const fora = window.parent !== window ? window.parent.document.documentElement : null;
+    if (fora) document.documentElement.classList.toggle('dark', fora.getAttribute('data-theme') !== 'light');
     return () => window.removeEventListener('message', ouvir);
   }, []);
 }
