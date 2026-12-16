@@ -661,6 +661,12 @@ export const ciscoCourses: AcademyCourse[] = [
       "Generators",
       "Python",
     ],
+    modules: [
+      "Módulos, pacotes e PIP",
+      "Strings, métodos de strings e listas e exceções",
+      "Programação orientada a objetos",
+      "Tópicos diversos",
+    ],
     certificateUrl: "/certificados/cisco-python-essentials-2-certificado.pdf",
     verifyUrl:
       "https://www.credly.com/badges/44471e71-fe7e-4880-93af-8c3ffecfbbad/public_url",

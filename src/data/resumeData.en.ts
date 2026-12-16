@@ -360,6 +360,12 @@ const ciscoText: Record<string, Pick<AcademyCourse, "description" | "earnedOn" |
     description:
       "Intermediate Python, in partnership with the OpenEDG Python Institute: modules, packages and PIP, exceptions, file processing and object-oriented programming. Prepares for the PCAP certification.",
     earnedOn: "Dec 2026",
+    modules: [
+      "Modules, packages and PIP",
+      "Strings, string and list methods, exceptions",
+      "Object-oriented programming",
+      "Miscellaneous",
+    ],
   },
 };
 
